@@ -63,15 +63,16 @@ sequence is below.
 
 ## 3. Motion vocabulary
 
-Five verbs. Each section uses at most one. No two consecutive sections share an **ambient**
-verb (Flow, Scrub, Enter), meaning motion the visitor didn't ask for. Switch and Respond move only
+Six verbs. Each section uses at most one. No two consecutive sections share an **ambient**
+verb (Flow, Play, Scrub, Enter), meaning motion the visitor didn't ask for. Switch and Respond move only
 when the visitor acts, so they may sit next to each other (FAQ → Final CTA). Everything not
 listed here is **still**.
 
 | Verb | Meaning | Implementation |
 | --- | --- | --- |
 | **Flow** | a process running (continuous loop) | `JourneyLine mode="flow"`, narrated illustrations; stops under reduced motion |
-| **Scrub** | scroll drives a sequence | pinned scene; **one per page** (`ConversionMachine`), with a progress indicator, stage buttons and a skip link |
+| **Play** | a short narrated sequence, once, while in view | `ConversionMachine`: per-step progress bars, whole-journey rail, sliding `layoutId` highlight; pauses on mouse hover, on pick and on the pause button; Replay at the end |
+| **Scrub** | scroll drives a sequence (pinned) | **not on the homepage**: page length is a cost on a landing page. Inner pages only, and only when Play or Switch can't tell it |
 | **Switch** | state changes on user action | tabs, stage buttons, accordion, GapPicker |
 | **Enter** | one opt-in entrance where order is the content | `<RevealGroup enter>` (stagger 60–90ms, 0.5–0.7s, `EASE_CLEAN`, once) |
 | **Respond** | hover/focus feedback | 150–300ms; button glow, arrow nudge, Spotlight inside a card |
@@ -82,7 +83,7 @@ hero text is static (only the illustration aside may fade in, `motion-safe:`).
 
 Under reduced motion:
 - every loop stops;
-- the pinned scene becomes a stacked list;
+- players don't autoplay (the button steps forward);
 - `enter` renders static;
 - `motion-safe:` CSS animations don't run.
 
@@ -91,8 +92,8 @@ Under reduced motion:
 | # | Section | Tone | Verb | Idea |
 | --- | --- | --- | --- | --- |
 | 1 | Hero | night | **Flow** | customers leak out of the journey |
-| 2 | Gaps — Recognise | canvas | *still* | a still map of six open gaps, then six numbered rows in the visitor's own words |
-| 3 | ConversionMachine — Envision | night | **Scrub** | the same line, gaps closing one by one |
+| 2 | Gaps — Recognise | canvas | **Respond** | six gaps as quote cards (grid on desktop, swipe row on phones); the journey line inspects whichever gap is hovered or swiped to |
+| 3 | ConversionMachine — Envision | night | **Play** | one enquiry through five stations, the same line closing as it plays |
 | 4 | Chapters | canvas | **Switch** | what we build, per pillar |
 | 5 | Proof — Trust | paper | *still* | two real projects, labelled |
 | 6 | Demos | night | **Switch** | try the systems |

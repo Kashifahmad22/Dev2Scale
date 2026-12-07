@@ -1,18 +1,19 @@
 "use client";
 
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AnimatePresence,
+  MotionConfig,
+  animate,
   motion,
-  useMotionValueEvent,
-  useScroll,
-  useSpring,
+  useInView,
+  useMotionValue,
   useTransform,
+  type MotionValue,
 } from "framer-motion";
 import {
-  ArrowDown,
   ArrowUpRight,
   BadgeCheck,
   CalendarCheck,
@@ -20,6 +21,9 @@ import {
   Megaphone,
   MessageCircle,
   MousePointerClick,
+  Pause,
+  Play,
+  RotateCcw,
   Tag,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -30,11 +34,13 @@ import { EASE_CLEAN } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 
 /**
- * The conversion machine: one lead travels Attract → Convert → Respond →
- * Qualify → Close as the visitor scrolls. Desktop pins the section and
- * drives the active station from scroll progress; mobile and reduced
- * motion get a stacked, static version with every station visible.
- * Fictional business; no metrics.
+ * Chapter 3 — Envision. One lead travels Attract → Convert → Respond →
+ * Qualify → Close, and the journey's gaps close as it goes. A short narrated
+ * sequence, not a scroll scene: it plays once while the machine is in view
+ * (progress on every station; pauses on hover, on the pause button or when the
+ * visitor picks a station) and ends with every gap closed. Reduced motion: no
+ * autoplay, the visitor steps through. The same compact layout at every width
+ * keeps the section about one screen tall. Fictional business; no metrics.
  */
 
 type StageId = "attract" | "convert" | "respond" | "qualify" | "close";
@@ -103,270 +109,328 @@ const STAGES: {
   },
 ];
 
-/** Scrolls the window to the middle of step `i` of the pinned scene, so a click lands on it. */
-function scrollToSceneStep(el: HTMLElement | null, i: number, count: number) {
-  if (!el) return;
-  const top = el.getBoundingClientRect().top + window.scrollY;
-  const travel = el.offsetHeight - window.innerHeight;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top: top + travel * ((i + 0.5) / count), behavior: reduce ? "auto" : "smooth" });
-}
-
 /** Number of journey gaps closed once station i is reached. */
 const closedAt = (i: number) => Math.max(...STAGES[i].closes) + 1;
 const gapLabel = (closes: number[]) =>
   `Closes gap ${closes.map((c) => String(c + 1).padStart(2, "0")).join(" + ")}`;
 
+/** Seconds each station stays on screen while playing. */
+const STEP_SECONDS = 4.2;
+
 export function ConversionMachine() {
-  const reduce = useSafeReducedMotion();
   return (
     <section
       id="machine"
       aria-labelledby="machine-title"
-      className="relative z-10 -mt-6 rounded-t-[1.75rem] bg-night text-white lg:-mt-10 lg:rounded-t-[3rem]"
+      className="relative z-10 -mt-6 overflow-hidden rounded-t-[1.75rem] bg-night py-section-tight text-white lg:-mt-10 lg:rounded-t-[3rem] lg:py-24"
     >
       <div
         aria-hidden
         className="grid-paper-dark pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)]"
       />
-      <Container className="relative pt-section">
-        <Eyebrow tone="dark">The connected journey</Eyebrow>
-        <TextReveal
-          as="h2"
-          id="machine-title"
-          tone="dark"
-          className="mt-6 max-w-[22ch] font-display text-display-lg font-semibold"
-          text="Close the gaps, and the journey becomes one system."
-          muted="Website, replies, records and marketing — built to work together."
-        />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-40 top-1/3 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(closest-side,rgba(28,147,255,0.16),transparent)]"
+      />
+      <Container className="relative">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div className="lg:col-span-8">
+            <Eyebrow tone="dark">The connected journey</Eyebrow>
+            <TextReveal
+              as="h2"
+              id="machine-title"
+              tone="dark"
+              className="mt-5 max-w-[22ch] font-display text-display-md font-semibold"
+              text="Close the gaps, and the journey becomes one system."
+              muted="Website, replies, records and marketing — built to work together."
+            />
+          </div>
+          <p className="max-w-sm text-support text-white/65 lg:col-span-4 lg:justify-self-end">
+            Follow one enquiry through five stations. Each one closes a gap you just recognised.
+          </p>
+        </div>
+        <Player />
       </Container>
-
-      {reduce ? (
-        <Stacked still />
-      ) : (
-        <>
-          <div className="lg:hidden">
-            <Stacked />
-          </div>
-          <div className="hidden lg:block">
-            <Pinned />
-          </div>
-        </>
-      )}
     </section>
   );
 }
 
-/* ------------------------------- Pinned (lg) ------------------------------- */
+/* --------------------------------- Player --------------------------------- */
 
-function Pinned() {
-  const ref = useRef<HTMLDivElement>(null);
+function Player() {
+  const reduce = useSafeReducedMotion();
+  const root = useRef<HTMLDivElement>(null);
+  const inView = useInView(root, { amount: 0.45 });
   const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end end"],
-  });
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 28,
-    mass: 0.4,
-  });
-  const rail = useTransform(progress, [0, 1], [0, 1]);
+  const [paused, setPaused] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const progress = useMotionValue(0);
+  const last = STAGES.length - 1;
+  /** Stations completed before the current one (all of them once finished). */
+  const step = useMotionValue(0);
+  useEffect(() => {
+    step.set(finished ? STAGES.length : active);
+  }, [step, active, finished]);
+  /** Whole-journey progress for the top rail: stations done + the current one's share. */
+  const overall = useTransform([progress, step], ([p, s]: number[]) =>
+    s >= STAGES.length ? 1 : (s + p) / STAGES.length,
+  );
 
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    setActive(
-      Math.min(STAGES.length - 1, Math.max(0, Math.floor(p * STAGES.length))),
-    );
-  });
+  const playing = !reduce && !paused && !finished && !hover && inView;
+
+  // Fill the current station's bar; on completion move on, or finish after the last one.
+  useEffect(() => {
+    if (!playing) return;
+    const controls = animate(progress, 1, {
+      duration: STEP_SECONDS * (1 - progress.get()),
+      ease: "linear",
+      onComplete: () => {
+        if (active < last) {
+          progress.set(0);
+          setActive((a) => a + 1);
+        } else {
+          setFinished(true);
+        }
+      },
+    });
+    return () => controls.stop();
+  }, [playing, active, last, progress]);
+
+  // Reduced motion: no autoplay; the current station simply reads as complete.
+  useEffect(() => {
+    if (reduce) progress.set(1);
+  }, [reduce, progress]);
+
+  const select = useCallback(
+    (i: number) => {
+      progress.set(reduce ? 1 : 0);
+      setActive(i);
+      setPaused(true);
+      setFinished(false);
+    },
+    [progress, reduce],
+  );
+
+  const toggle = () => {
+    if (finished) {
+      progress.set(reduce ? 1 : 0);
+      setActive(0);
+      setFinished(false);
+      setPaused(!!reduce);
+      return;
+    }
+    if (reduce) {
+      // No autoplay under reduced motion: the control steps forward instead.
+      if (active < last) select(active + 1);
+      else setFinished(true);
+      return;
+    }
+    setPaused((p) => !p);
+  };
+
+  const stage = STAGES[active];
+  const closed = finished ? 6 : closedAt(active);
+  const controlLabel = finished
+    ? "Replay the journey"
+    : reduce
+      ? "Next station"
+      : paused
+        ? "Play the journey"
+        : "Pause the journey";
 
   return (
-    <div ref={ref} className="relative h-[360vh]">
-      <div className="sticky top-0 flex h-screen items-center">
-        <Container className="w-full">
-          <div className="grid grid-cols-12 items-center gap-10">
-            {/* Stage list */}
-            <ol className="relative col-span-5 pl-8">
-              <span
-                aria-hidden
-                className="absolute bottom-3 left-[0.4375rem] top-3 w-px bg-white/15"
-              />
-              <motion.span
-                aria-hidden
-                style={{ scaleY: rail }}
-                className="absolute bottom-3 left-[0.4375rem] top-3 w-[2px] -translate-x-[0.5px] origin-top bg-gradient-to-b from-brand-amber via-brand-orange to-brand-sky"
-              />
-              {STAGES.map((s, i) => {
-                const on = i === active;
-                const past = i < active;
-                return (
-                  <li key={s.id} className="relative py-3.5">
-                    <span
+    <MotionConfig reducedMotion="user">
+      <div
+        ref={root}
+        // Pause while a mouse rests on the player (touch taps don't count: they never "leave").
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && setHover(false)}
+        className="mt-10 grid gap-5 lg:mt-12 lg:grid-cols-12 lg:gap-10"
+      >
+        {/* Stations: compact tabs on phones and tablets, a vertical list on desktop */}
+        <div className="lg:col-span-5">
+          <ol className="grid grid-cols-5 gap-1.5 lg:hidden">
+            {STAGES.map((s, i) => (
+              <li key={s.id}>
+                <button
+                  type="button"
+                  onClick={() => select(i)}
+                  aria-current={i === active ? "step" : undefined}
+                  aria-label={`${s.verb}: ${gapLabel(s.closes)}`}
+                  className={cn(
+                    "w-full rounded-md pb-2 pt-1 text-left transition-colors duration-300",
+                    i === active ? "text-white" : "text-white/55",
+                  )}
+                >
+                  <StepBar i={i} active={active} finished={finished} progress={progress} />
+                  <span className="mt-2 block font-mono text-[0.625rem] tabular-nums text-white/55">0{i + 1}</span>
+                  <span className="block truncate text-[0.8125rem] font-semibold tracking-[-0.01em]">{s.verb}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+
+          <ol className="relative hidden lg:block">
+            {STAGES.map((s, i) => {
+              const on = i === active;
+              return (
+                <li key={s.id} className="relative">
+                  {on ? (
+                    <motion.span
+                      layoutId="machine-active"
                       aria-hidden
-                      className={cn(
-                        "absolute -left-8 top-[1.375rem] h-[0.9375rem] w-[0.9375rem] rounded-full border-2 transition-all duration-500",
-                        on
-                          ? "scale-110 border-signal-bright bg-signal-bright shadow-[0_0_0_6px_rgba(92,208,227,0.15)]"
-                          : past
-                            ? "border-signal-bright bg-night"
-                            : "border-white/25 bg-night",
-                      )}
+                      transition={{ type: "spring", stiffness: 380, damping: 34 }}
+                      className="absolute inset-0 rounded-xl border border-white/10 bg-white/[0.04]"
                     />
-                    <button
-                      type="button"
-                      onClick={() => scrollToSceneStep(ref.current, i, STAGES.length)}
-                      aria-current={on ? "step" : undefined}
-                      className={cn(
-                        "flex items-baseline gap-3 rounded-md text-left transition-colors duration-500",
-                        on ? "text-white" : "text-white/35 hover:text-white/70",
-                      )}
-                    >
-                      <span className="font-mono text-[0.75rem]">0{i + 1}</span>
-                      <span className="font-display text-[1.75rem] font-semibold tracking-[-0.03em] xl:text-[2rem]">
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={() => select(i)}
+                    aria-current={on ? "step" : undefined}
+                    className={cn(
+                      "relative w-full rounded-xl px-5 py-4 text-left transition-colors duration-300",
+                      on ? "text-white" : "text-white/55 hover:text-white/80",
+                    )}
+                  >
+                    <span className="flex items-baseline gap-3">
+                      <span className="font-mono text-[0.75rem] tabular-nums">0{i + 1}</span>
+                      <span className="font-display text-[1.5rem] font-semibold tracking-[-0.03em] xl:text-[1.75rem]">
                         {s.verb}
                       </span>
                       <span
                         className={cn(
-                          "font-mono text-[0.625rem] uppercase tracking-[0.14em]",
-                          on ? "text-signal-bright" : "text-white/25",
+                          "ml-auto font-mono text-[0.625rem] uppercase tracking-[0.14em]",
+                          on || i < active || finished ? "text-signal-bright" : "text-white/55",
                         )}
                       >
                         {gapLabel(s.closes)}
                       </span>
-                    </button>
-                    <div
-                      className={cn(
-                        "grid transition-all duration-500 ease-clean",
-                        on
-                          ? "grid-rows-[1fr] opacity-100"
-                          : "grid-rows-[0fr] opacity-0",
-                      )}
-                    >
-                      <div className="overflow-hidden">
-                        <p className="mt-2 text-lg font-medium text-white">
-                          {s.title}
-                        </p>
-                        <p className="text-support mt-1 max-w-sm text-white/65">
-                          {s.body}
-                        </p>
-                        <Link
-                          href={s.href}
-                          tabIndex={on ? 0 : -1}
-                          className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-signal-bright hover:text-white"
-                        >
-                          {s.service} <ArrowUpRight size={14} aria-hidden />
-                        </Link>
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
+                    </span>
+                    <StepBar i={i} active={active} finished={finished} progress={progress} className="mt-3" />
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
 
-            {/* Machine */}
-            <div className="col-span-7">
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-night-soft">
-                {/* Station track */}
-                <div className="relative border-b border-white/10 px-7 pb-1 pt-5">
-                  <JourneyLine mode="connect" tone="dark" closed={closedAt(active)} denseLabels compact />
-                </div>
+        {/* The machine */}
+        <div className="lg:col-span-7">
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-night-soft shadow-[0_40px_120px_-50px_rgba(11,95,232,0.55)]">
+            {/* Whole-journey progress */}
+            <motion.span
+              aria-hidden
+              style={{ scaleX: overall }}
+              className="absolute inset-x-0 top-0 z-10 h-[2px] origin-left bg-gradient-to-r from-brand-amber via-brand-orange to-brand-sky"
+            />
+            <div className="relative border-b border-white/10 px-4 pb-1 pt-4 sm:px-7 sm:pt-5">
+              <JourneyLine mode="connect" tone="dark" closed={closed} compact />
+            </div>
 
-                {/* Station screen */}
-                <div className="relative grid h-[22rem] place-items-center overflow-hidden p-8">
-                  <div
-                    aria-hidden
-                    className="grid-paper-dark pointer-events-none absolute inset-0 opacity-50"
-                  />
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={STAGES[active].id}
-                      initial={{ opacity: 0, y: 24, scale: 0.97 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -16, scale: 0.98 }}
-                      transition={{ duration: 0.45, ease: EASE_CLEAN }}
-                      className="relative w-full max-w-sm"
-                    >
-                      <StationScreen id={STAGES[active].id} />
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-
-                <div className="flex items-center justify-between border-t border-white/10 px-5 py-3 font-mono text-[0.625rem] text-white/60">
-                  <span className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-signal-bright" />
-                    {STAGES[active].craft}
-                  </span>
-                  <span>Illustration · fictional business</span>
-                </div>
-              </div>
-              <div className="mt-4 flex items-center justify-between gap-6 text-sm">
-                <p className="text-white/45">
-                  Keep scrolling — or pick a stage — to follow one lead as each gap closes.
-                </p>
-                <a
-                  href="#services"
-                  className="group inline-flex flex-none items-center gap-1.5 rounded-full font-medium text-white/60 transition-colors hover:text-white"
+            <div className="relative grid h-[19.5rem] place-items-center overflow-hidden p-5 sm:h-[21rem] sm:p-8">
+              <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 opacity-50" />
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={stage.id}
+                  initial={{ opacity: 0, y: 28, scale: 0.96, rotateX: 8 }}
+                  animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+                  exit={{ opacity: 0, y: -18, scale: 0.98 }}
+                  transition={{ duration: 0.5, ease: EASE_CLEAN }}
+                  style={{ transformPerspective: 900 }}
+                  className="relative w-full max-w-sm"
                 >
-                  Skip ahead
-                  <ArrowDown size={14} aria-hidden className="transition-transform duration-200 group-hover:translate-y-0.5" />
-                </a>
-              </div>
+                  <StationScreen id={stage.id} />
+                </motion.div>
+              </AnimatePresence>
+              <AnimatePresence>
+                {finished ? (
+                  <motion.p
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.4, ease: EASE_CLEAN }}
+                    className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-signal-bright px-3 py-1 text-[0.6875rem] font-semibold text-night"
+                  >
+                    <Check size={12} strokeWidth={3} aria-hidden /> All six gaps closed
+                  </motion.p>
+                ) : null}
+              </AnimatePresence>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-2.5 font-mono text-[0.625rem] text-white/60 sm:px-5">
+              <span className="flex min-w-0 items-center gap-2">
+                <span className="h-1.5 w-1.5 flex-none rounded-full bg-signal-bright" />
+                <span className="truncate">{stage.craft}</span>
+              </span>
+              <span className="flex-none">Illustration · fictional business</span>
             </div>
           </div>
-        </Container>
+
+          {/* The current station, in words */}
+          <div className="mt-5 flex items-start justify-between gap-5">
+            <div className="min-h-[6.5rem] sm:min-h-[5.5rem]">
+              <p className="text-lg font-medium text-white">{stage.title}</p>
+              <p className="mt-1 max-w-md text-support text-white/65">{stage.body}</p>
+              <Link
+                href={stage.href}
+                className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-signal-bright hover:text-white"
+              >
+                {stage.service} <ArrowUpRight size={14} aria-hidden />
+              </Link>
+            </div>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={controlLabel}
+              className="flex h-11 w-11 flex-none items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-white/40 hover:text-white"
+            >
+              {finished ? (
+                <RotateCcw size={16} aria-hidden />
+              ) : paused || reduce ? (
+                <Play size={16} aria-hidden />
+              ) : (
+                <Pause size={16} aria-hidden />
+              )}
+            </button>
+          </div>
+        </div>
       </div>
-    </div>
+    </MotionConfig>
   );
 }
 
-/* ------------------------- Stacked (mobile / reduced) ---------------------- */
-
-/** `still`: reduced motion — items render visible, no scroll-triggered entrance. */
-function Stacked({ still = false }: { still?: boolean }) {
+/** A station's progress: full when done, filling while current, empty ahead. */
+function StepBar({
+  i,
+  active,
+  finished,
+  progress,
+  className,
+}: {
+  i: number;
+  active: number;
+  finished: boolean;
+  progress: MotionValue<number>;
+  className?: string;
+}) {
+  const done = finished || i < active;
   return (
-    <Container className="relative pb-section pt-12">
-      <ol className="relative grid gap-10 border-l border-white/15 pl-6 sm:pl-8">
-        {STAGES.map((s, i) => (
-          <motion.li
-            key={s.id}
-            initial={still ? false : { opacity: 0, y: 24 }}
-            whileInView={still ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, ease: EASE_CLEAN }}
-            className="relative"
-          >
-            <span
-              aria-hidden
-              className="absolute -left-[calc(1.5rem+0.4375rem)] top-2 h-3.5 w-3.5 rounded-full border-2 border-signal-bright bg-night sm:-left-[calc(2rem+0.4375rem)]"
-            />
-            <p className="flex items-baseline gap-3">
-              <span className="font-mono text-[0.75rem] text-white/45">
-                0{i + 1}
-              </span>
-              <span className="font-display text-[1.75rem] font-semibold tracking-[-0.03em]">
-                {s.verb}
-              </span>
-              <span className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-signal-bright">
-                {gapLabel(s.closes)}
-              </span>
-            </p>
-            <p className="mt-2 text-lg font-medium">{s.title}</p>
-            <p className="text-support mt-1 text-white/65">{s.body}</p>
-            <div className="mt-5 max-w-sm">
-              <StationScreen id={s.id} />
-            </div>
-            <Link
-              href={s.href}
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-signal-bright hover:text-white"
-            >
-              {s.service} <ArrowUpRight size={14} aria-hidden />
-            </Link>
-          </motion.li>
-        ))}
-      </ol>
-      <p className="mt-8 font-mono text-[0.625rem] text-white/45">
-        Illustration · fictional business
-      </p>
-    </Container>
+    <span aria-hidden className={cn("relative block h-[3px] overflow-hidden rounded-full bg-white/10", className)}>
+      {i === active && !finished ? (
+        <motion.span
+          style={{ scaleX: progress }}
+          className="absolute inset-0 origin-left rounded-full bg-gradient-to-r from-brand-orange to-brand-sky"
+        />
+      ) : (
+        <span
+          className={cn(
+            "absolute inset-0 origin-left rounded-full bg-signal-bright transition-transform duration-500 ease-clean",
+            done ? "scale-x-100" : "scale-x-0",
+          )}
+        />
+      )}
+    </span>
   );
 }
 

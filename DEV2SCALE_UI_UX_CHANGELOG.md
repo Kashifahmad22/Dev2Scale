@@ -1,4 +1,36 @@
-# Dev2Scale — UI/UX changelog (premium refinement pass)
+# Dev2Scale — UI/UX changelog
+
+## Round 2: shorter landing page, polished Recognise/Envision, compact mobile footer
+
+The request: Recognise took too much page length, Envision needed polish, the landing page
+should be as short as possible without repeated animation, and the mobile footer filled the
+whole screen (target ≤ 60–70%).
+
+| File | Change |
+| --- | --- |
+| `home/Gaps.tsx` | Six gaps as compact quote cards. **Desktop:** heading + journey map on the left, 2×3 card grid on the right. **Phones:** a snap swipe row (next card peeks) with position buttons. Hovering or swiping to a card drives `JourneyLine mode="inspect"`, so a customer drops through that gap. Columns are `min-w-0` so the swipe row can't widen the page |
+| `home/ConversionMachine.tsx` | **No more pinned scroll (was 360vh).** A narrated player in one screen: plays once while in view, ~4s per station; per-station progress bars, a whole-journey brand-gradient rail, a spring `layoutId` highlight sliding between stations, a 3D-tilt station transition, gaps closing on the journey line, then "All six gaps closed" + Replay. Pauses on mouse hover, on picking a station, and on the pause button. Reduced motion: no autoplay; the button steps forward. Same layout at all widths (5 compact tabs on phones) |
+| `visuals/JourneyLine.tsx` | First and last labels stay inside the card in `compact` mode |
+| `layout/Footer.tsx` | Below 1024px: logo + social icons on one row, collapsible Services/Company groups (native `<details>`), contact as pills, one-line © + legal. Statement hidden under 360px. Desktop unchanged |
+| motion-system skill, design system, `CLAUDE.md` | New verb **Play**; Scrub not on the homepage; player rules (pause control, mouse-only hover pause); height budgets in QA |
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Recognise, 390 / 1440 | 2.86 / 2.12 screens | **1.05 / 0.97** |
+| Envision, 390 / 1440 | 3.30 / 4.12 screens | **1.33 / 1.30** |
+| Homepage total, 390 / 1440 | 26.9 / 19.7 screens | **22.5 / 15.7** |
+| Footer: 375×667, 390×844, 430×932, 768×1024 | 121% at 390×844 | **70%, 55%, 50%, 39%** (320×568: 89%) |
+
+Verified on an isolated build:
+- typecheck, lint and build pass;
+- 0 overflow in 180 page-widths;
+- axe unchanged (only the two known P3s);
+- the player was tested by time at 390 and 1440 (advances, pause holds, finishes, Replay; no autoplay under reduced motion);
+- keyboard, reduced motion and the menus pass.
+
+---
+
+# Round 1: premium refinement pass
 
 Why: `DEV2SCALE_UI_UX_AUDIT.md`. Rules: `DEV2SCALE_DESIGN_SYSTEM.md`. Not committed, pushed or
 deployed. No dependencies added. No copy, prices, claims or metadata changed.
