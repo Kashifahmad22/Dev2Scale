@@ -1,101 +1,85 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Inter, Instrument_Serif, JetBrains_Mono, Montserrat } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { Footer } from "@/components/layout/Footer";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { siteConfig } from "@/config/site";
+import { organizationSchema, websiteSchema } from "@/lib/schema";
 import "./globals.css";
 
-// Body sans, serif display, and monospace — exposed as CSS variables for Tailwind.
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-// Plus Jakarta Sans: a confident geometric sans for bold, trustworthy headlines.
-// Variable font — omit `weight` to load the full range (CSS uses up to 800).
-const plusJakarta = Plus_Jakarta_Sans({
+// Display: a characterful grotesque for headings.
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+// Editorial accent: serif italic for one phrase per heading.
+const serif = Instrument_Serif({
   subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const sans = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+// Brand: the logo wordmark's geometric sans. Wordmark only (Logo component).
+const brand = Montserrat({
+  subsets: ["latin"],
+  weight: "700",
+  variable: "--font-brand",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
   variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: "Dev2Scale | Build. Automate. Grow.",
-  description:
-    "Dev2Scale builds websites, AI systems, automation, and performance marketing infrastructure that helps businesses grow.",
-  keywords: [
-    "website development",
-    "AI systems",
-    "business automation",
-    "performance marketing",
-    "digital growth systems",
-  ],
-  authors: [{ name: siteConfig.name }],
-  creator: siteConfig.name,
-  openGraph: {
-    title: "Dev2Scale | Build. Automate. Grow.",
-    description:
-      "Websites, AI systems, automation, and performance marketing built to help businesses grow.",
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    type: "website",
-    locale: "en_US",
-    // Add public/og-image.png (1200×630) to enable rich link previews.
-    images: [
-      { url: "/og-image.png", width: 1200, height: 630, alt: siteConfig.name },
-    ],
+  title: {
+    default: `${siteConfig.name} — Websites, Automation & Performance Marketing`,
+    template: `%s | ${siteConfig.name}`,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Dev2Scale | Build. Automate. Grow.",
-    description:
-      "Websites, AI systems, automation, and performance marketing built to help businesses grow.",
-    images: ["/og-image.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
-
-// Organization structured data (JSON-LD) for richer search results.
-const orgJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: siteConfig.name,
-  url: siteConfig.url,
   description: siteConfig.description,
-  email: siteConfig.contact.email,
-  areaServed: siteConfig.company.serviceArea,
-  foundingDate: siteConfig.company.foundedYear,
-  sameAs: [
-    siteConfig.social.linkedin,
-    siteConfig.social.instagram,
-    siteConfig.social.twitter,
-  ].filter(Boolean),
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  formatDetection: { telephone: false, email: false, address: false },
+  openGraph: {
+    siteName: siteConfig.name,
+    locale: siteConfig.locale,
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export const viewport: Viewport = {
+  themeColor: "#FAF8F4",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
-      lang="en"
-      className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      lang="en-IN"
+      className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable} ${brand.variable}`}
     >
-      <body className="bg-background font-sans text-content antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-        />
+      <body className="bg-canvas font-sans text-ink antialiased">
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <ScrollProgress />
         <Navbar />
         {children}
         <Footer />

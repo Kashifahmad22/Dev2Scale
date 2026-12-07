@@ -1,89 +1,56 @@
+import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+
+export type SectionTone = "canvas" | "paper" | "night" | "card";
 
 interface SectionProps {
   children: React.ReactNode;
   id?: string;
+  tone?: SectionTone;
+  spacing?: "default" | "tight" | "none";
+  /** Hairline at the top edge — used between same-tone sections. */
+  divider?: boolean;
   className?: string;
-  /** Inner container className override (max-width / padding tweaks). */
   containerClassName?: string;
-  /** Background tone — maps to the design-system surfaces. */
-  tone?: "primary" | "secondary";
-  /** Removes default vertical padding when a section needs custom spacing. */
-  flush?: boolean;
-  /** Optional integrated section header for new agency sections. */
-  heading?: {
-    eyebrow?: string;
-    title: string;
-    description?: string;
-    align?: "center" | "left";
-    maxWidthClass?: string;
-  };
-  /** Optional content aligned alongside the integrated heading. */
-  headerAside?: React.ReactNode;
-  /** Lets a child deliberately span the normal container width. */
-  fullWidthContent?: boolean;
+  /** Skip the inner Container for full-bleed layouts. */
+  bleed?: boolean;
+  "aria-labelledby"?: string;
 }
 
-/**
- * Standard section shell: full-width tone background + a centered, padded
- * container. Keeps horizontal padding consistent (min ~5–6% each side) and
- * vertical rhythm uniform across all 12 sections.
- */
+const TONES: Record<SectionTone, string> = {
+  canvas: "bg-canvas text-ink",
+  paper: "bg-paper text-ink",
+  card: "bg-card text-ink",
+  night: "bg-night text-white",
+};
+
+/** Standard section shell: tone background + vertical rhythm + container. */
 export function Section({
   children,
   id,
+  tone = "canvas",
+  spacing = "default",
+  divider = false,
   className,
   containerClassName,
-  tone = "primary",
-  flush = false,
-  heading,
-  headerAside,
-  fullWidthContent = false,
+  bleed = false,
+  ...rest
 }: SectionProps) {
   return (
     <section
       id={id}
+      aria-labelledby={rest["aria-labelledby"]}
       className={cn(
         "relative w-full",
-        tone === "secondary" ? "bg-background-secondary" : "bg-background",
-        !flush && "py-20 sm:py-24 lg:py-32",
-        // scroll-margin so anchored sections clear the sticky navbar
-        id && "scroll-mt-24",
+        TONES[tone],
+        spacing === "default" && "py-section",
+        spacing === "tight" && "py-section-tight",
+        divider && (tone === "night" ? "border-t border-line-dark" : "border-t"),
+        id && "scroll-mt-20",
         className,
       )}
     >
-      <div
-        className={cn(
-          "mx-auto w-full max-w-[var(--container-width)] px-5 sm:px-8 lg:px-10",
-          containerClassName,
-        )}
-      >
-        {heading ? (
-          <div
-            className={cn(
-              "mb-12 gap-8 lg:mb-16",
-              headerAside
-                ? "lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end"
-                : "",
-            )}
-          >
-            <SectionHeading
-              eyebrow={heading.eyebrow}
-              title={heading.title}
-              subtitle={heading.description}
-              align={heading.align}
-              maxWidthClass={heading.maxWidthClass}
-            />
-            {headerAside ? (
-              <div className="mt-6 lg:mt-0">{headerAside}</div>
-            ) : null}
-          </div>
-        ) : null}
-        <div className={cn(fullWidthContent && "-mx-5 sm:-mx-8 lg:-mx-10")}>
-          {children}
-        </div>
-      </div>
+      {bleed ? children : <Container className={containerClassName}>{children}</Container>}
     </section>
   );
 }

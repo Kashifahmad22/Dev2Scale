@@ -1,98 +1,163 @@
-"use client";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { cn, isExternalHref, opensNewTab } from "@/lib/utils";
 
-import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion";
-import { EASE_CLEAN } from "@/lib/animations";
-import { cn } from "@/lib/utils";
-
-type Variant = "primary" | "secondary" | "dark" | "inverse" | "ghost";
+type Variant = "primary" | "secondary" | "ghost" | "inverse" | "outline-inverse";
 type Size = "sm" | "md" | "lg";
 
-interface StyleProps {
+const VARIANTS: Record<Variant, string> = {
+  primary: "bg-accent text-white hover:bg-accent-hover hover:shadow-[0_14px_30px_-18px_rgba(11,95,232,0.9)]",
+  secondary: "border border-strong bg-transparent text-ink hover:border-ink hover:bg-ink/[0.03]",
+  ghost: "text-ink hover:text-accent px-0",
+  inverse: "bg-white text-ink hover:bg-paper hover:shadow-[0_16px_34px_-18px_rgba(250,90,30,0.7)]",
+  "outline-inverse": "border border-white/25 text-white hover:border-white/60 hover:bg-white/[0.06]",
+};
+
+const SIZES: Record<Size, string> = {
+  sm: "h-10 px-4 text-sm",
+  md: "h-12 px-6 text-[0.9375rem]",
+  lg: "h-14 px-7 text-base",
+};
+
+interface BaseProps {
   variant?: Variant;
   size?: Size;
+  className?: string;
+  children: React.ReactNode;
+  /** Trailing arrow: "right" (default for primary), "external", or none. */
+  arrow?: "right" | "external" | false;
 }
 
-/** Anchor variant (external links / Calendly / smooth-scroll targets). */
-type AnchorProps = StyleProps & HTMLMotionProps<"a"> & { href: string };
-/** Native button variant (onClick handlers, e.g. tab toggles). */
-type ButtonElProps = StyleProps & HTMLMotionProps<"button"> & { href?: undefined };
-
-type ButtonProps = AnchorProps | ButtonElProps;
-
-const VARIANT_CLASSES: Record<Variant, string> = {
-  // Signature cyan→indigo gradient pill
-  primary:
-    "rounded-full bg-accent-gradient text-white shadow-[0_12px_30px_-12px_rgba(47,87,226,0.55)] hover:opacity-95",
-  // White outline pill
-  secondary:
-    "rounded-full border bg-white text-content hover:border-strong hover:bg-background-secondary",
-  // Solid navy pill (nav CTA)
-  dark: "rounded-lg bg-content text-white hover:bg-content/90",
-  // White pill for use on dark / gradient bands
-  inverse:
-    "rounded-full bg-white text-accent shadow-[0_12px_30px_-12px_rgba(13,18,40,0.35)] hover:bg-white/92",
-  ghost: "text-content-secondary hover:text-content",
+type LinkButtonProps = BaseProps & {
+  href: string;
+  "aria-label"?: string;
 };
 
-const SIZE_CLASSES: Record<Size, string> = {
-  sm: "h-9 px-4 text-sm",
-  md: "h-11 px-5 text-sm",
-  lg: "h-12 px-7 text-base",
-};
+type NativeButtonProps = BaseProps &
+  Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children"> & {
+    href?: undefined;
+  };
+
+export type ButtonProps = LinkButtonProps | NativeButtonProps;
 
 /**
- * Custom button with primary / secondary / ghost variants. Renders as an <a>
- * when `href` is supplied, otherwise a native <button>. Hover lift uses the
- * design-system scale(1.01) and collapses to a no-op under reduced motion.
- * Typed against Framer Motion's HTMLMotionProps so all native attributes pass
- * through without DOM/motion event-handler conflicts.
+ * Site-wide button. With `href` it renders next/link for internal routes and
+ * an <a> (new tab for web URLs) for external ones; otherwise a <button>.
+ * No client JS required — hover motion is CSS only.
  */
 export function Button(props: ButtonProps) {
-  const {
-    variant = "primary",
-    size = "md",
-    className,
-    children,
-    ...rest
-  } = props;
-  const reduce = useReducedMotion();
+  const { variant = "primary", size = "md", className, children } = props;
+  const arrow = props.arrow ?? (variant === "primary" || variant === "inverse" ? "right" : false);
+  const ghost = variant === "ghost";
 
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 font-medium",
-    "transition-all duration-150 ease-clean",
-    "focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
-    VARIANT_CLASSES[variant],
-    SIZE_CLASSES[size],
+    "group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium",
+    !ghost && "rounded-full",
+    "transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-clean active:translate-y-px",
+    "disabled:pointer-events-none disabled:opacity-50",
+    VARIANTS[variant],
+    !ghost && SIZES[size],
+    ghost && "h-auto text-[0.9375rem]",
     className,
   );
 
-  const hover = reduce ? undefined : { scale: 1.01 };
-  const tap = reduce ? undefined : { scale: 0.99 };
-  const transition = { duration: 0.15, ease: EASE_CLEAN };
+  const icon =
+    arrow === "right" ? (
+      <ArrowRight
+        size={17}
+        strokeWidth={2}
+        aria-hidden
+        className="transition-transform duration-200 ease-clean group-hover:translate-x-0.5"
+      />
+    ) : arrow === "external" ? (
+      <ArrowUpRight
+        size={17}
+        strokeWidth={2}
+        aria-hidden
+        className="transition-transform duration-200 ease-clean group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+      />
+    ) : null;
 
   if (typeof props.href === "string") {
+    const { href } = props;
+    const label = props["aria-label"];
+    if (isExternalHref(href)) {
+      const newTab = opensNewTab(href);
+      return (
+        <a
+          href={href}
+          className={classes}
+          aria-label={label}
+          {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          {children}
+          {icon}
+        </a>
+      );
+    }
     return (
-      <motion.a
-        className={classes}
-        whileHover={hover}
-        whileTap={tap}
-        transition={transition}
-        {...(rest as HTMLMotionProps<"a">)}
-      >
+      <Link href={href} className={classes} aria-label={label}>
         {children}
-      </motion.a>
+        {icon}
+      </Link>
     );
   }
 
+  const rest: React.ButtonHTMLAttributes<HTMLButtonElement> = { ...props };
+  for (const key of ["variant", "size", "className", "children", "arrow", "href"] as const) {
+    delete (rest as Record<string, unknown>)[key];
+  }
   return (
-    <motion.button
-      className={classes}
-      whileHover={hover}
-      whileTap={tap}
-      transition={transition}
-      {...(rest as HTMLMotionProps<"button">)}
-    >
+    <button type={rest.type ?? "button"} className={classes} {...rest}>
       {children}
-    </motion.button>
+      {icon}
+    </button>
+  );
+}
+
+/** Inline text link with an animated underline. */
+export function TextLink({
+  href,
+  children,
+  className,
+  tone = "accent",
+}: {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+  tone?: "accent" | "ink" | "light";
+}) {
+  const classes = cn(
+    "group inline-flex items-center gap-1.5 font-medium",
+    tone === "accent" && "text-accent hover:text-accent-hover",
+    tone === "ink" && "text-ink hover:text-accent",
+    tone === "light" && "text-white hover:text-white",
+    className,
+  );
+  const inner = (
+    <>
+      <span className="link-underline">{children}</span>
+      <ArrowRight
+        size={15}
+        aria-hidden
+        className="transition-transform duration-200 ease-clean group-hover:translate-x-0.5"
+      />
+    </>
+  );
+  if (isExternalHref(href)) {
+    return (
+      <a
+        href={href}
+        className={classes}
+        {...(opensNewTab(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
+        {inner}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={classes}>
+      {inner}
+    </Link>
   );
 }

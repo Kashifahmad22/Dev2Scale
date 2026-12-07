@@ -1,48 +1,40 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Container } from "@/components/ui/Container";
 
 interface LegalShellProps {
   title: string;
   updated: string;
+  intro: React.ReactNode;
   children: React.ReactNode;
+  path: string;
 }
 
-/**
- * Shared layout for legal pages (Privacy, Terms). Provides the page heading,
- * a back link, and consistent prose styling tuned to the dark theme. Sits
- * below the global Navbar with top padding to clear it.
- */
-export function LegalShell({ title, updated, children }: LegalShellProps) {
+/** Shared layout for Privacy and Terms. */
+export function LegalShell({ title, updated, intro, children, path }: LegalShellProps) {
   return (
-    <main className="mx-auto max-w-3xl px-5 pb-24 pt-32 sm:px-8">
-      <Link
-        href="/"
-        className="inline-flex items-center gap-2 text-sm text-content-secondary transition-colors hover:text-content"
-      >
-        <ArrowLeft size={15} /> Back to home
-      </Link>
-
-      <h1 className="mt-8 text-4xl font-bold tracking-tight text-content">
-        {title}
-      </h1>
-      <p className="mt-3 text-sm text-content-muted">Last updated: {updated}</p>
-
-      <div className="legal-prose mt-10 space-y-8">{children}</div>
+    <main id="main" className="bg-canvas pb-24 pt-[calc(var(--header-height)+2.5rem)]">
+      <Container>
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: title, href: path }]} />
+        <div className="mt-10 grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h1 className="text-display-md text-ink">{title}</h1>
+            <p className="label mt-4 text-ink-muted">Last updated · {updated}</p>
+          </div>
+          <div className="lg:col-span-8">
+            <div className="max-w-prose text-[1.0625rem] leading-relaxed text-ink-soft">{intro}</div>
+            <div className="mt-12 max-w-prose space-y-10">{children}</div>
+          </div>
+        </div>
+      </Container>
     </main>
   );
 }
 
-interface LegalSectionProps {
-  heading: string;
-  children: React.ReactNode;
-}
-
-/** A titled section block within a legal page. */
-export function LegalSection({ heading, children }: LegalSectionProps) {
+export function LegalSection({ heading, children }: { heading: string; children: React.ReactNode }) {
   return (
-    <section>
-      <h2 className="text-xl font-semibold text-content">{heading}</h2>
-      <div className="mt-3 space-y-3 text-sm leading-relaxed text-content-secondary">
+    <section className="border-t pt-8">
+      <h2 className="text-xl font-semibold text-ink">{heading}</h2>
+      <div className="mt-3 space-y-3 text-[0.9375rem] leading-relaxed text-ink-soft [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-2 [&_li]:ml-5 [&_ul]:list-disc [&_ul]:space-y-1.5">
         {children}
       </div>
     </section>

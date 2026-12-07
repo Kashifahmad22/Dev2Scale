@@ -1,80 +1,73 @@
-import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
+import { PageHero } from "@/components/layout/PageHero";
+import { ProjectTracker } from "@/components/visuals/ProjectTracker";
+import { FinalCTA } from "@/components/sections/FinalCTA";
+import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { Button } from "@/components/ui/Button";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { paymentTerms } from "@/content/agency";
+import { breadcrumbSchema } from "@/lib/schema";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Process | Dev2Scale",
+export const metadata = buildMetadata({
+  title: "Our Process — Discover, Strategize, Build, Launch, Optimize",
   description:
-    "The Dev2Scale process: understand, build, launch, measure and scale digital growth systems with a clear commercial objective.",
-};
+    "How a Dev2Scale project runs: a free discovery call, a written proposal with fixed scope, milestone-based build, a tested launch and ongoing optimisation.",
+  path: "/process",
+});
 
-const steps = [
-  {
-    title: "Understand",
-    text: "We begin with the business, audience, offer, friction points and growth goals. The right solution starts with context, not assumptions.",
-  },
-  {
-    title: "Build",
-    text: "We create the digital foundation, system logic, workflow, or acquisition setup required to support the growth effort.",
-  },
-  {
-    title: "Launch",
-    text: "We deploy, integrate and hand over a working foundation connected to the business operations and customer journey.",
-  },
-  {
-    title: "Measure",
-    text: "We monitor the signals that matter — form quality, response speed, leads, conversion, and commercial performance.",
-  },
-  {
-    title: "Optimize",
-    text: "We improve based on actual data, not guesswork, tightening the funnel and reducing friction over time.",
-  },
-  {
-    title: "Scale",
-    text: "Once the system is working, we double down on the channels, offers and processes that create repeatable growth.",
-  },
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Process", href: "/process" },
+];
+
+const commitments = [
+  { title: "Fixed scope before payment", body: "You see exactly what’s included, the price and the milestones in writing before paying anything." },
+  { title: "Approval gates", body: `Payments follow progress — ${paymentTerms.website.join(", ").toLowerCase()}.` },
+  { title: "Your accounts, your data", body: "Domains, hosting, ad accounts and automation tools are set up in your name with access you control." },
+  { title: "A proper hand-over", body: "A walkthrough of what was built, admin access, and support after launch." },
 ];
 
 export default function ProcessPage() {
   return (
-    <main className="pt-28">
-      <Section
-        heading={{
-          eyebrow: "Process",
-          title: "A clear operating system for growth.",
-          description:
-            "The process is intentionally simple: understand the business, build the systems, measure the commercial signals, then improve what is actually working.",
-          maxWidthClass: "max-w-3xl",
-        }}
-      >
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {steps.map((step, index) => (
-            <div key={step.title} className="rounded-card border bg-background-secondary/60 p-6">
-              <p className="meta-label text-accent">0{index + 1}</p>
-              <p className="mt-4 text-xl font-semibold text-content">{step.title}</p>
-              <p className="mt-3 text-sm leading-relaxed text-content-secondary">{step.text}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        heading={{
-          eyebrow: "Working approach",
-          title: "The goal is not more tools. It is a better operating model.",
-          description:
-            "We look at the business model, customer journey and growth constraints together so the system is aligned with the commercial reality.",
-          maxWidthClass: "max-w-3xl",
-        }}
-      >
-        <div className="flex flex-wrap gap-3">
-          <Button href="/contact">Start with a conversation</Button>
-          <Button href="/services" variant="secondary">
-            Explore services <ArrowRight size={16} />
+    <main id="main">
+      <JsonLd data={breadcrumbSchema(crumbs)} />
+      <PageHero
+        breadcrumbs={crumbs}
+        eyebrow="Process"
+        title="Five steps from first call"
+        accent="to a working system."
+        intro="The same process for a website, an automation or a campaign. It’s designed so you always know what’s happening, what you’re approving and what you’re paying for."
+        actions={
+          <Button href="/contact" size="lg">
+            Start with a free consultation
           </Button>
-        </div>
+        }
+        aside={
+          <figure aria-label="Illustration: a project view showing completed steps and a design waiting for the client’s approval">
+            <ProjectTracker />
+            <figcaption className="label mt-4 text-ink-muted">Illustration · a project mid-build, fictional client</figcaption>
+          </figure>
+        }
+      />
+      <Section tone="canvas">
+        <SectionHeading index="01" eyebrow="The process" title="Discover → Strategize → Build →" accent="Launch → Optimize." />
+        <ProcessSteps layout="timeline" />
       </Section>
+      <Section tone="paper">
+        <SectionHeading index="02" eyebrow="What you can count on" title="Commitments that" accent="protect you." />
+        <ol className="grid gap-x-10 sm:grid-cols-2">
+          {commitments.map((c, i) => (
+            <li key={c.title} className="border-t border-ink/15 py-6">
+              <p className="label text-accent">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-3 text-xl font-semibold text-ink">{c.title}</h3>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">{c.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+      <FinalCTA />
     </main>
   );
 }

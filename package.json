@@ -2,13 +2,14 @@
   "name": "dev2scale",
   "version": "1.0.0",
   "private": true,
-  "description": "Dev2Scale — AI-powered lead conversion systems. Production marketing site.",
+  "description": "Dev2Scale — websites, automation and performance marketing. Production marketing site.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css}\""
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "framer-motion": "^11.3.19",
