@@ -95,8 +95,8 @@ Type: `font-display` Bricolage Grotesque (headings), `font-sans` Inter (body),
 Direction (see `DEV2SCALE_DESIGN_DIRECTION.md`): the site is a **conversion machine** —
 "one enquiry, followed end to end". The homepage is **one story** —
 Understand → Recognise → Envision → Trust → Act (`DEV2SCALE_STORYBOARD.md`) — carried by
-one motif, the customer journey line (`visuals/JourneyLine`): leaking in the hero, mapped (still)
-in `home/Gaps`, closed in `home/ConversionMachine`, chosen in the final CTA's
+one motif, the customer journey line (`visuals/JourneyLine`): leaking in the hero, inspected
+in `home/Gaps` (follows hover/swipe), closed as a short narrated player in `home/ConversionMachine`, chosen in the final CTA's
 `home/GapPicker`. Dark-led home (night hero, night connected journey, night demos, night closing CTA);
 poster-scale type; realistic, labelled product visuals instead of icons or skeleton
 bars; motion only where it narrates a sequence, always with a reduced-motion final

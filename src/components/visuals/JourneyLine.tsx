@@ -146,7 +146,7 @@ export function JourneyLine({ mode, tone = "dark", active = 0, closed = 0, dense
                 className={cn(
                   "absolute top-0 whitespace-nowrap font-mono uppercase",
                   compact ? "text-[0.5625rem] tracking-[0.04em]" : "text-[0.625rem] tracking-[0.12em]",
-                  compact || (!first && !last) ? "-translate-x-1/2" : last ? "-translate-x-full" : "",
+                  !first && !last ? "-translate-x-1/2" : last ? "-translate-x-full" : "",
                   !first && !last && !denseLabels && "hidden sm:block",
                   dark ? (last ? "text-white" : "text-white/55") : last ? "text-ink" : "text-ink-muted",
                 )}

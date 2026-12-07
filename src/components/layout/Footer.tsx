@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
+import { ChevronDown, Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { footerContent, getWhatsAppUrl, siteConfig } from "@/config/site";
@@ -26,7 +26,82 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line-dark bg-night text-white/70">
-      <Container className="py-16 sm:py-20">
+      {/* Phones: compact — link groups collapse, contact as pills, one-line legal bar. */}
+      <Container className="py-9 lg:hidden">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          <Logo tone="inverse" />
+          {socials.length ? (
+            <ul className="flex gap-1.5">
+              {socials.map(({ href, icon: Icon, label }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/75 hover:border-white/40 hover:text-white"
+                  >
+                    <Icon size={16} aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+        <p className="mt-4 max-w-md text-sm leading-snug text-white/60 max-[359px]:hidden">{footerContent.statement}</p>
+
+        <div className="mt-5 divide-y divide-line-dark border-y border-line-dark">
+          {footerContent.columns.map((col) => (
+            <details key={col.heading} className="group">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-white/60 [&::-webkit-details-marker]:hidden">
+                {col.heading}
+                <ChevronDown size={16} aria-hidden className="transition-transform duration-200 group-open:rotate-180" />
+              </summary>
+              <ul className="grid grid-cols-2 gap-x-4 pb-3 sm:grid-cols-3">
+                {col.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="block py-2 text-[0.9375rem] text-white/75 hover:text-white">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+
+        {contactLinks.length ? (
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Contact">
+            {contactLinks.map((link) => {
+              const web = link.href.startsWith("http");
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    {...(web ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="inline-flex min-h-10 items-center rounded-full border border-white/15 px-3.5 text-sm text-white/80 hover:border-white/40 hover:text-white"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
+
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/55">
+          <p>
+            © {year} {siteConfig.company.legalName}
+          </p>
+          {footerContent.legal.map((link) => (
+            <Link key={link.href} href={link.href} className="py-1.5 hover:text-white">
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      </Container>
+
+      <Container className="hidden py-20 lg:block">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo tone="inverse" />
