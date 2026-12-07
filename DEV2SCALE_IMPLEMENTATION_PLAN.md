@@ -1,0 +1,66 @@
+# Dev2Scale Implementation Plan
+
+Companion to `DEV2SCALE_WEBSITE_AUDIT.md`. Decisions recorded here are binding
+for the rebuild; deviations are noted in `DEV2SCALE_FINAL_QA_REPORT.md`.
+
+## Guiding decisions
+
+| Decision | Choice | Why |
+| --- | --- | --- |
+| Stack | Keep Next.js 14 / React 18 / TS / Tailwind / Framer Motion / Lucide. **No new runtime dependencies.** | Works; brief asks to preserve it. Email delivery uses `fetch` against the Resend REST API, OG images use the built-in `next/og`. |
+| Content model | One content layer under `src/content/` (agency, services, home, demos) + slim `src/config/site.ts` (identity, contact, nav, footer). Legacy landing-page content deleted. | Removes the two-sources-of-truth problem and the dead USD/placeholder copy. |
+| Dead components | Delete the 17 unused legacy components (recoverable from git history). | They only exist to render content that contradicts the current business. |
+| Typography | Display: **Bricolage Grotesque** (variable). Editorial accent: **Instrument Serif** italic, used sparingly. Body: **Inter**. Labels: **JetBrains Mono**. All via `next/font`. | Distinctive but legible; avoids the generic "Jakarta + gradient" SaaS look. |
+| Palette | Warm white `#FAF8F4`, paper `#F3F0E9`, ink navy `#0B1533`, royal blue `#2346D8`, restrained cyan `#08788C`, night band `#0A1128`. | Matches the brief: warm editorial light theme, navy type, royal-blue primary, restrained cyan. |
+| Pillar coding | Build = royal blue, Automate = cyan, Grow = ink navy. Used for small markers only, never full-bleed gradients. | Gives each pillar identity without colour noise. |
+| Forms | `POST /api/contact` (server). Channels: Resend email and/or a generic webhook (n8n, CRM). Form is **disabled with an honest notice** when neither is configured. | Never show success unless a channel accepted the enquiry. |
+| Spam | Honeypot + minimum fill time + per-instance rate limit + strict length/format validation. | No third-party captcha dependency; documented limits. |
+| WhatsApp | Rendered only when `siteConfig.contact.whatsapp` is a valid `wa.me` URL. | Brief requirement. |
+| Proof | Patna Fashion presented as *client-reported sales during the campaign window*, with an attribution note. No other outcomes, logos or testimonials. | Case-study integrity. |
+| Demos | Four interactive, client-side demonstrations, each labelled "Demonstration · illustrative data". | Shows capability without implying a live client system. |
+| Founder | Config fields default to empty; section renders founder-led working model without a name until real details are added. | No invented biography. |
+| Prices | Existing INR figures retained verbatim. No new prices. AI/automation stays "Custom scope". | Business accuracy. |
+
+## Phases
+
+1. **Understand** — audit (done), plan (this file).
+2. **Claude Code setup** — `.claude/skills/*/SKILL.md` ×10, root `CLAUDE.md`.
+3. **Design system** — Tailwind tokens + CSS variables, fonts, `Container`,
+   `Section`, `SectionHeading` (editorial, indexed), `Button` (Link-aware),
+   `Eyebrow`, `Reveal`, `Accordion`, `Breadcrumbs`, `JsonLd`, `PageHero`.
+4. **Homepage** — Hero with animated Build→Automate→Grow system composition;
+   capability strip; problems; three pillars; services index; interactive demos;
+   selected work; industries; process; pricing overview; founder; FAQ; final CTA.
+5. **Inner pages** — `ServicePage` template driven by `content/services.ts` with
+   a per-service signature block (packages, demo, case study, funnel); rebuilt
+   Services index, new Solutions page, Work, About, Pricing, Process, Contact,
+   rewritten Privacy and Terms, custom 404.
+6. **Functionality** — Navbar (Escape, scroll lock, active state, focus),
+   contact API + form states, WhatsApp gating, no dead links.
+7. **SEO & performance** — `lib/seo.ts` metadata builder (canonical, OG,
+   Twitter, `en_IN`), dynamic OG image, `icon.svg`, full sitemap, JSON-LD
+   (ProfessionalService, Service, BreadcrumbList, FAQPage only where FAQs are
+   visible). Server components by default; client islands only for motion and
+   interactivity.
+8. **QA** — `tsc --noEmit`, `next lint`, `next build`; headless-browser
+   screenshots at 375/390/768/1024/1440/1920 for key routes; overflow and
+   console checks; API validation tests with curl.
+9. **Report** — `DEV2SCALE_FINAL_QA_REPORT.md`, README refresh, `.env.example`.
+
+## File map (target)
+
+```
+src/
+  app/
+    api/contact/route.ts        enquiry endpoint
+    (pages…)                    all existing routes + /solutions + not-found
+    icon.svg, opengraph-image.tsx
+  components/
+    layout/   Navbar, Footer, LegalShell, PageHero
+    ui/       Button, Container, Section, SectionHeading, Reveal, Accordion,
+              Breadcrumbs, JsonLd, Logo, PricingCard, CaseStudyFeature
+    sections/ home/*, demos/*, ContactForm, FAQSection, FinalCTA, …
+  content/    agency.ts, home.ts, services.ts, demos.ts
+  config/     site.ts
+  lib/        seo.ts, schema.ts, contact.ts, animations.ts, utils.ts
+```
