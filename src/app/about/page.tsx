@@ -1,91 +1,94 @@
-import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
+import { PageHero } from "@/components/layout/PageHero";
+import { ConnectedParts } from "@/components/visuals/ConnectedParts";
+import { FinalCTA } from "@/components/sections/FinalCTA";
+import { FounderNote } from "@/components/sections/FounderNote";
+import { PillarsTriptych } from "@/components/sections/home/Pillars";
 import { Button } from "@/components/ui/Button";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { siteConfig } from "@/config/site";
+import { breadcrumbSchema } from "@/lib/schema";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About | Dev2Scale",
+export const metadata = buildMetadata({
+  title: "About Dev2Scale",
   description:
-    "About Dev2Scale: a premium digital growth partner building systems that connect websites, automation and performance marketing.",
-};
+    "Dev2Scale is a founder-led digital growth and automation partner for businesses in India and beyond — combining web development, automation and performance marketing.",
+  path: "/about",
+});
 
-const principles = [
-  "Connected thinking over disconnected vendors",
-  "Commercial clarity over vanity metrics",
-  "Systems that fit the business, not the other way around",
-  "Proof, not empty claims",
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+];
+
+const notThis = [
+  "We don’t sell AI for its own sake. If a simple form and a spreadsheet solve it, we’ll say so.",
+  "We don’t report reach and impressions as success. We report enquiries, sales and cost per result.",
+  "We don’t lock you in. Accounts, code and data are set up in your name.",
+  "We don’t publish numbers we can’t source.",
 ];
 
 export default function AboutPage() {
   return (
-    <main className="pt-28">
-      <Section
-        heading={{
-          eyebrow: "About Dev2Scale",
-          title: "We build the systems that help businesses grow.",
-          description:
-            "Dev2Scale sits at the intersection of website infrastructure, AI and automation, and performance marketing. We create connected growth systems rather than isolated deliverables.",
-          maxWidthClass: "max-w-3xl",
-        }}
-      >
-        <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="rounded-card border bg-background-secondary/60 p-6 sm:p-7">
-            <p className="text-lg font-semibold text-content">
-              Businesses do not need another generic vendor. They need a partner who understands how digital presence, operations and acquisition all work together.
-            </p>
-            <p className="mt-5 text-sm leading-relaxed text-content-secondary">
-              Dev2Scale focuses on the parts of the business that determine whether a website becomes a sales asset, whether a lead gets followed up with speed, and whether marketing turns into measurable commercial growth.
-            </p>
-          </div>
-          <div className="rounded-card border bg-background-card p-6 sm:p-7">
-            <p className="meta-label text-accent">Our approach</p>
-            <div className="mt-5 space-y-3 text-sm text-content-secondary">
-              <p>Understand</p>
-              <p>Build</p>
-              <p>Automate</p>
-              <p>Launch</p>
-              <p>Measure</p>
-              <p>Scale</p>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      <Section
-        tone="secondary"
-        heading={{
-          eyebrow: "Principles",
-          title: "What drives the work.",
-          description:
-            "The work should always support the business objective — clarity, speed, conversion, and sustainable growth.",
-          maxWidthClass: "max-w-3xl",
-        }}
-      >
-        <div className="grid gap-5 md:grid-cols-2">
-          {principles.map((item) => (
-            <div key={item} className="rounded-card border bg-background-card p-5 text-sm text-content-secondary">
-              {item}
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        heading={{
-          eyebrow: "Ready to work together?",
-          title: "A business problem is a good place to start.",
-          description:
-            "Whether you need a sharper website, a better funnel, or an operational system built around your customer journey, the conversation starts there.",
-          maxWidthClass: "max-w-3xl",
-        }}
-      >
-        <div className="flex flex-wrap gap-3">
-          <Button href="/contact">Let’s talk</Button>
-          <Button href="/work" variant="secondary">
-            See our work <ArrowRight size={16} />
+    <main id="main">
+      <JsonLd data={breadcrumbSchema(crumbs)} />
+      <PageHero
+        breadcrumbs={crumbs}
+        eyebrow="About"
+        title="We connect the parts of a business"
+        accent="that usually work alone."
+        intro={`${siteConfig.name} combines web development, automation and performance marketing for small and medium-sized businesses — primarily in India, and open to clients anywhere. Our view is simple: the website, the inbox and the ad account are usually built by different people who never talk to each other, and the business loses customers in between.`}
+        actions={
+          <Button href="/contact" size="lg">
+            Talk to us
           </Button>
-        </div>
+        }
+        aside={
+          <figure aria-label="Illustration: a website, a WhatsApp inbox and an ad account joined into one customer record">
+            <ConnectedParts />
+            <figcaption className="label mt-4 text-ink-muted">Illustration · what we connect</figcaption>
+          </figure>
+        }
+      />
+
+      <Section tone="paper">
+        <SectionHeading
+          index="01"
+          eyebrow="How we work"
+          title="Founder-led,"
+          accent="hands‑on, accountable."
+          description="You work directly with the people building your system."
+        />
+        <FounderNote />
       </Section>
+
+      <Section tone="canvas">
+        <SectionHeading
+          index="02"
+          eyebrow="What we bring"
+          title="Three disciplines that"
+          accent="rarely share a room."
+          description="Development, automation and marketing are usually separate vendors. Having them together means the campaign, the landing page and the follow-up are designed as one journey."
+        />
+        <PillarsTriptych />
+      </Section>
+
+      <Section tone="paper">
+        <SectionHeading index="03" eyebrow="What we don’t do" title="A few things" accent="we’ll never do." layout="stacked" />
+        <RevealGroup as="ul" className="grid gap-x-12 md:grid-cols-2">
+          {notThis.map((t, i) => (
+            <RevealItem as="li" key={t} className="flex gap-5 border-t border-ink/15 py-7">
+              <span className="font-mono text-xs text-ink-muted">{String(i + 1).padStart(2, "0")}</span>
+              <p className="font-display text-xl font-medium leading-snug tracking-[-0.015em] text-ink sm:text-[1.375rem]">{t}</p>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </Section>
+
+      <FinalCTA />
     </main>
   );
 }

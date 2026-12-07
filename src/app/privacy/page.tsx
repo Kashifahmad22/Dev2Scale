@@ -1,88 +1,95 @@
-import type { Metadata } from "next";
-import { LegalShell, LegalSection } from "@/components/layout/LegalShell";
+import { LegalSection, LegalShell } from "@/components/layout/LegalShell";
 import { siteConfig } from "@/config/site";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Dev2Scale",
-  description: "How Dev2Scale collects, uses, and protects your information.",
-  robots: { index: true, follow: true },
-};
+export const metadata = buildMetadata({
+  title: "Privacy Policy",
+  description: "How Dev2Scale collects, uses and protects the information you share through this website.",
+  path: "/privacy",
+});
 
 /**
- * Privacy Policy. This is a clear, professional starting template — review it
- * with legal counsel and tailor it to your jurisdiction before launch.
+ * Plain-language privacy policy reflecting what this website actually does.
+ * Have it reviewed by a qualified professional before relying on it legally.
  */
 export default function PrivacyPage() {
+  const { contact, name } = siteConfig;
   return (
-    <LegalShell title="Privacy Policy" updated="June 2026">
-      <p className="text-sm leading-relaxed text-content-secondary">
-        This Privacy Policy explains how {siteConfig.name} (&ldquo;we&rdquo;,
-        &ldquo;us&rdquo;) collects, uses, and safeguards information when you
-        visit our website or engage our services. By using our site, you agree
-        to the practices described here.
-      </p>
-
-      <LegalSection heading="Information We Collect">
+    <LegalShell
+      title="Privacy Policy"
+      updated="December 2026"
+      path="/privacy"
+      intro={
         <p>
-          We collect information you provide directly — such as your name,
-          email address, phone number, and business details — when you book a
-          call, complete a form, or contact us. We also collect limited
-          technical data (such as device and usage information) automatically
-          to operate and improve the site.
+          This policy explains what information {name} (“we”, “us”) collects through this website, why, and what you can
+          ask us to do with it. We aim to collect as little as possible.
+        </p>
+      }
+    >
+      <LegalSection heading="What we collect">
+        <p>
+          <strong>Information you send us.</strong> When you use the enquiry form, we receive the details you enter: your
+          name, email address and/or phone number, business name, the service you’re interested in, an approximate budget
+          and your message. If you email, call, message us on WhatsApp or book a call, we receive the details you share
+          through that channel.
+        </p>
+        <p>
+          <strong>Technical information.</strong> Our hosting provider may record standard server logs (such as IP address,
+          browser type and pages requested) for security and reliability. We use your IP address briefly to limit repeated
+          form submissions.
+        </p>
+        <p>
+          The interactive demonstrations on this site run entirely in your browser. Nothing you type into a demo is sent to
+          us.
         </p>
       </LegalSection>
 
-      <LegalSection heading="How We Use Information">
+      <LegalSection heading="How we use it">
+        <ul>
+          <li>To reply to your enquiry and discuss your project.</li>
+          <li>To prepare proposals and, if you become a client, to deliver our services.</li>
+          <li>To keep the website secure and prevent spam.</li>
+        </ul>
+        <p>We do not sell your personal information, and we do not add you to marketing lists without your permission.</p>
+      </LegalSection>
+
+      <LegalSection heading="Services that process data for us">
         <p>
-          We use your information to respond to enquiries, schedule and deliver
-          services, send relevant communications, and improve our offering. We
-          do not sell your personal information.
+          Enquiry form submissions are delivered to our inbox through an email-delivery provider and/or an automation tool
+          that records the enquiry. Booking a call uses Calendly, and WhatsApp conversations are subject to WhatsApp’s own
+          terms and privacy policy. These providers process data on our behalf to provide their service.
+        </p>
+        <p>
+          If you click to play a recorded walkthrough, the video loads from Loom, which applies its own privacy policy.
         </p>
       </LegalSection>
 
-      <LegalSection heading="WhatsApp & Messaging">
+      <LegalSection heading="How long we keep it">
         <p>
-          Where you interact with our automated WhatsApp systems, message
-          content is processed to qualify enquiries and book appointments.
-          Messaging runs on the official WhatsApp Business API and is subject to
-          WhatsApp&rsquo;s own terms and privacy practices.
+          We keep enquiries for as long as needed to respond and follow up on a potential project, and client records for as
+          long as needed to deliver services and meet legal obligations. You can ask us to delete your enquiry at any time.
         </p>
       </LegalSection>
 
-      <LegalSection heading="Third-Party Services">
+      <LegalSection heading="Your choices">
         <p>
-          We rely on trusted third-party providers (for example, scheduling,
-          messaging, and analytics platforms) to deliver our services. These
-          providers process data on our behalf under their respective terms.
+          You can ask us to access, correct or delete the personal information we hold about you, or to stop contacting you.
+          Email{" "}
+          <a href={`mailto:${contact.email}`}>{contact.email}</a> and we’ll respond within a reasonable time.
         </p>
       </LegalSection>
 
-      <LegalSection heading="Data Retention & Security">
+      <LegalSection heading="Cookies">
         <p>
-          We retain information only as long as necessary for the purposes set
-          out in this policy and apply reasonable safeguards to protect it. No
-          method of transmission or storage is completely secure.
+          This website does not use advertising or analytics cookies. If that changes, we will update this policy and ask for
+          consent where required.
         </p>
       </LegalSection>
 
-      <LegalSection heading="Your Rights">
+      <LegalSection heading="Changes and contact">
         <p>
-          Depending on your location, you may have rights to access, correct, or
-          delete your personal information. To exercise these rights, contact us
-          using the details below.
-        </p>
-      </LegalSection>
-
-      <LegalSection heading="Contact">
-        <p>
-          Questions about this policy? Email us at{" "}
-          <a
-            href={`mailto:${siteConfig.contact.email}`}
-            className="text-accent underline-offset-4 hover:underline"
-          >
-            {siteConfig.contact.email}
-          </a>
-          .
+          We may update this policy as the website changes; the date above shows the latest version. Questions? Email{" "}
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>.
         </p>
       </LegalSection>
     </LegalShell>

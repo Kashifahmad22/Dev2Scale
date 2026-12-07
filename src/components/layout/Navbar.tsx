@@ -1,144 +1,279 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-} from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
-import { useScrollDetection } from "@/hooks/useScrollDetection";
-import { navLinks } from "@/config/site";
-import { EASE_CLEAN } from "@/lib/animations";
-import { cn, smoothScrollToId } from "@/lib/utils";
+import { navLinks, primaryCta, getWhatsAppUrl, siteConfig } from "@/config/site";
+import { services } from "@/content/services";
+import { pillarStyles } from "@/lib/pillars";
+import { cn } from "@/lib/utils";
+
+function isActive(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+}
 
 /**
- * Sticky navigation. Transparent over the hero, then switches to a dark-glass
- * bar with a hairline border once the user scrolls. Includes an animated
- * mobile drawer. All links and the CTA come from siteConfig.
+ * Sticky site header. Desktop: links with a Services menu + primary CTA.
+ * Mobile: full-height sheet with scroll lock, Escape to close, focus handling.
  */
+const DARK_HERO_ROUTES = [
+  "/",
+  "/solutions",
+  "/services/automation",
+  "/services/ai-systems",
+  "/work/patna-fashion",
+  "/work/ai-receptionist-prototype",
+];
+
 export function Navbar() {
-  const scrolled = useScrollDetection(24);
-  const [open, setOpen] = useState(false);
-  const reduce = useReducedMotion();
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const servicesButton = useRef<HTMLButtonElement>(null);
+  const servicesPanel = useRef<HTMLDivElement>(null);
+  const mobileToggle = useRef<HTMLButtonElement>(null);
+  const mobilePanel = useRef<HTMLDivElement>(null);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout>>();
 
-  // Scroll-progress bar across the top of the nav.
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 30,
-    mass: 0.3,
-  });
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  const handleNav = (href: string): void => {
-    setOpen(false);
-    if (href.startsWith("#")) smoothScrollToId(href);
-  };
+  // Close menus on navigation.
+  useEffect(() => {
+    setMobileOpen(false);
+    setServicesOpen(false);
+  }, [pathname]);
+
+  // Mobile sheet: lock scroll, focus first link, Escape closes.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    mobilePanel.current?.querySelector<HTMLElement>("a,button")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        mobileToggle.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [mobileOpen]);
+
+  // Services menu: Escape and outside click close it.
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setServicesOpen(false);
+        servicesButton.current?.focus();
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      const t = e.target as Node;
+      if (!servicesPanel.current?.contains(t) && !servicesButton.current?.contains(t)) setServicesOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("mousedown", onClick);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("mousedown", onClick);
+    };
+  }, [servicesOpen]);
+
+  const openOnHover = useCallback(() => {
+    clearTimeout(hoverTimer.current);
+    setServicesOpen(true);
+  }, []);
+  const closeOnLeave = useCallback(() => {
+    clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => setServicesOpen(false), 160);
+  }, []);
+
+  const whatsapp = getWhatsAppUrl();
+  const solid = scrolled || mobileOpen;
+  // Routes whose hero is dark: the transparent header uses light text there.
+  const onDark = !solid && DARK_HERO_ROUTES.includes(pathname);
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-clean",
-        scrolled
-          ? "glass border-b shadow-nav"
-          : "border-b border-transparent bg-transparent",
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ease-clean",
+        solid ? "border-b bg-canvas/95 shadow-nav backdrop-blur-md" : "border-b border-transparent bg-transparent",
       )}
     >
-      {/* Scroll-progress indicator */}
-      <motion.div
-        aria-hidden
-        style={{ scaleX: progress }}
-        className="absolute inset-x-0 top-0 h-0.5 origin-left bg-accent-gradient"
-      />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+      >
+        Skip to content
+      </a>
+      <nav aria-label="Main" className="mx-auto flex h-[var(--header-height)] max-w-container items-center justify-between gap-6 px-5 sm:px-8 lg:px-10">
+        <Logo tone={onDark ? "inverse" : "default"} />
 
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-        <Logo />
-
-        {/* Desktop links */}
-        <ul className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              {link.href.startsWith("#") ? (
+        {/* Desktop */}
+        <ul className="hidden items-center gap-6 lg:flex">
+          {navLinks.map((link) =>
+            link.href === "/services" ? (
+              <li key={link.href} className="relative" onMouseEnter={openOnHover} onMouseLeave={closeOnLeave}>
                 <button
-                  onClick={() => handleNav(link.href)}
-                  className="text-sm text-content-secondary transition-colors duration-150 hover:text-content"
+                  ref={servicesButton}
+                  type="button"
+                  aria-expanded={servicesOpen}
+                  aria-controls="services-menu"
+                  onClick={() => setServicesOpen((v) => !v)}
+                  className={cn(
+                    "inline-flex items-center gap-1 py-2 text-sm transition-colors",
+                    onDark
+                      ? "text-white/75 hover:text-white"
+                      : cn("hover:text-ink", isActive(pathname, link.href) ? "text-ink" : "text-ink-soft"),
+                  )}
                 >
                   {link.label}
+                  <ChevronDown
+                    size={15}
+                    aria-hidden
+                    className={cn("transition-transform duration-200", servicesOpen && "rotate-180")}
+                  />
                 </button>
-              ) : (
+                <div
+                  ref={servicesPanel}
+                  id="services-menu"
+                  hidden={!servicesOpen}
+                  className="absolute left-1/2 top-full w-[34rem] -translate-x-1/2 pt-3"
+                >
+                  <div className="overflow-hidden rounded-xl border bg-card shadow-soft">
+                    <ul className="grid grid-cols-2 gap-1 p-2">
+                      {services.map((s) => (
+                        <li key={s.slug}>
+                          <Link
+                            href={`/services/${s.slug}`}
+                            className="group block rounded-lg p-3 transition-colors hover:bg-paper focus-visible:bg-paper"
+                          >
+                            <span className="flex items-center gap-2 text-sm font-medium text-ink">
+                              <span className={cn("h-2 w-2 rounded-[2px]", pillarStyles[s.pillar].dot)} aria-hidden />
+                              {s.name}
+                            </span>
+                            <span className="mt-1 block text-[0.8125rem] leading-snug text-ink-muted">{s.tagline}</span>
+                          </Link>
+                        </li>
+                      ))}
+                      <li>
+                        <Link
+                          href="/services"
+                          className="flex h-full items-center justify-between rounded-lg bg-paper p-3 text-sm font-medium text-ink transition-colors hover:text-accent"
+                        >
+                          All services <ArrowRight size={15} aria-hidden />
+                        </Link>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </li>
+            ) : (
+              <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-content-secondary transition-colors duration-150 hover:text-content"
+                  aria-current={isActive(pathname, link.href) ? "page" : undefined}
+                  className={cn(
+                    "py-2 text-sm transition-colors",
+                    onDark
+                      ? cn("hover:text-white", isActive(pathname, link.href) ? "text-white" : "text-white/75")
+                      : cn("hover:text-ink", isActive(pathname, link.href) ? "text-ink" : "text-ink-soft"),
+                  )}
                 >
                   {link.label}
                 </Link>
-              )}
-            </li>
-          ))}
+              </li>
+            ),
+          )}
         </ul>
 
-        <div className="hidden md:block">
-          <Button href="/contact" variant="dark" size="sm">
-            Let’s Talk
+        <div className="hidden lg:block">
+          <Button href={primaryCta.href} size="sm" arrow={false} variant={onDark ? "inverse" : "primary"}>
+            {primaryCta.label}
           </Button>
         </div>
 
         {/* Mobile toggle */}
         <button
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          className="flex h-10 w-10 items-center justify-center rounded text-content md:hidden"
+          ref={mobileToggle}
+          type="button"
+          onClick={() => setMobileOpen((v) => !v)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
+          className={cn("-mr-2 flex h-11 w-11 items-center justify-center rounded-full lg:hidden", onDark ? "text-white" : "text-ink")}
         >
-          {open ? <X size={20} /> : <Menu size={20} />}
+          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </nav>
 
-      {/* Mobile drawer */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={reduce ? false : { opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: EASE_CLEAN }}
-            className="glass overflow-hidden border-b md:hidden"
-          >
-            <ul className="space-y-1 px-5 py-4">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  {link.href.startsWith("#") ? (
-                    <button
-                      onClick={() => handleNav(link.href)}
-                      className="block w-full rounded px-2 py-2.5 text-left text-sm text-content-secondary transition-colors hover:bg-content/[0.04] hover:text-content"
-                    >
-                      {link.label}
-                    </button>
-                  ) : (
-                    <Link
-                      href={link.href}
-                      onClick={() => setOpen(false)}
-                      className="block w-full rounded px-2 py-2.5 text-left text-sm text-content-secondary transition-colors hover:bg-content/[0.04] hover:text-content"
-                    >
-                      {link.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-              <li className="pt-2">
-                <Button href="/contact" size="md" className="w-full">
-                  Let’s Talk
-                </Button>
+      {/* Mobile sheet */}
+      <div
+        ref={mobilePanel}
+        id="mobile-menu"
+        hidden={!mobileOpen}
+        className="h-[calc(100dvh-var(--header-height))] overflow-y-auto border-t bg-canvas lg:hidden"
+      >
+        <div className="flex min-h-full flex-col px-5 pb-8 pt-4 sm:px-8">
+          <ul>
+            {navLinks.map((link) => (
+              <li key={link.href} className="border-b">
+                <Link
+                  href={link.href}
+                  aria-current={isActive(pathname, link.href) ? "page" : undefined}
+                  className="flex items-center justify-between py-4 font-display text-2xl font-medium tracking-tight text-ink"
+                >
+                  {link.label}
+                  <ArrowRight size={18} aria-hidden className="text-ink-muted" />
+                </Link>
+                {link.href === "/services" ? (
+                  <ul className="-mt-1 grid grid-cols-2 gap-x-4 gap-y-1 pb-4">
+                    {services.map((s) => (
+                      <li key={s.slug}>
+                        <Link
+                          href={`/services/${s.slug}`}
+                          className="flex items-center gap-2 py-1.5 text-[0.9375rem] text-ink-soft"
+                        >
+                          <span className={cn("h-1.5 w-1.5 rounded-[2px]", pillarStyles[s.pillar].dot)} aria-hidden />
+                          {s.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </li>
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            ))}
+          </ul>
+          <div className="mt-auto space-y-3 pt-8">
+            <Button href={primaryCta.href} size="lg" className="w-full">
+              {primaryCta.label}
+            </Button>
+            {whatsapp ? (
+              <Button href={whatsapp} variant="secondary" size="lg" className="w-full">
+                WhatsApp us
+              </Button>
+            ) : null}
+            <p className="pt-2 text-center text-sm text-ink-muted">
+              <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-accent">
+                {siteConfig.contact.email}
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
     </header>
   );
 }

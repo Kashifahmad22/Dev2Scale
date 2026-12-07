@@ -1,0 +1,88 @@
+import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
+import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/SectionHeading";
+import { cn } from "@/lib/utils";
+
+interface PageHeroProps {
+  breadcrumbs?: Crumb[];
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  intro: React.ReactNode;
+  actions?: React.ReactNode;
+  /** Right-hand column on large screens (illustration, facts, links). */
+  aside?: React.ReactNode;
+  /** Slim facts row under the actions, e.g. price and basis. */
+  facts?: { label: string; value: string }[];
+  /** Surface: canvas (default), paper, or night for automation-led pages. */
+  tone?: "canvas" | "paper" | "night";
+  /** Give the aside half the width (large product visuals). */
+  wideAside?: boolean;
+  className?: string;
+}
+
+/** Inner-page hero: breadcrumbs, indexed eyebrow, display h1 and intro. */
+export function PageHero({
+  breadcrumbs,
+  eyebrow,
+  title,
+  accent,
+  intro,
+  actions,
+  aside,
+  facts,
+  tone = "canvas",
+  wideAside = false,
+  className,
+}: PageHeroProps) {
+  const dark = tone === "night";
+  return (
+    <section
+      className={cn(
+        "relative overflow-hidden pb-16 pt-[calc(var(--header-height)+2.5rem)] sm:pb-20 lg:pb-24",
+        dark ? "bg-night text-white" : cn("border-b", tone === "paper" ? "bg-paper" : "bg-canvas"),
+        className,
+      )}
+    >
+      <div
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-0",
+          dark
+            ? "grid-paper-dark [mask-image:radial-gradient(70%_70%_at_70%_40%,black,transparent_85%)]"
+            : "grid-paper [mask-image:linear-gradient(to_bottom,black,transparent_85%)]",
+        )}
+      />
+      <Container className="relative">
+        {breadcrumbs ? <Breadcrumbs items={breadcrumbs} tone={dark ? "dark" : "light"} /> : null}
+        <div className={cn("mt-10 sm:mt-14", aside ? "lg:grid lg:grid-cols-12 lg:items-center lg:gap-12" : null)}>
+          <div className={cn(aside ? (wideAside ? "lg:col-span-6" : "lg:col-span-7") : "max-w-4xl")}>
+            <Eyebrow tone={dark ? "dark" : "light"}>{eyebrow}</Eyebrow>
+            <h1 className={cn("mt-6", aside ? "text-display-lg" : "max-w-[18ch] text-display-xl", dark ? "text-white" : "text-ink")}>
+              {title}
+              {accent ? (
+                <>
+                  {" "}
+                  <span className={dark ? "text-white/45" : "text-ink-muted"}>{accent}</span>
+                </>
+              ) : null}
+            </h1>
+            <div className={cn("mt-6 max-w-2xl text-lead", dark ? "text-white/75" : "text-ink-soft")}>{intro}</div>
+            {actions ? <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">{actions}</div> : null}
+            {facts?.length ? (
+              <dl className={cn("mt-10 grid max-w-2xl grid-cols-2 gap-6 border-t pt-6 sm:flex sm:gap-10", dark && "border-white/15")}>
+                {facts.map((f) => (
+                  <div key={f.label}>
+                    <dt className={cn("text-sm", dark ? "text-white/55" : "text-ink-muted")}>{f.label}</dt>
+                    <dd className={cn("mt-1 font-display text-lg font-semibold tracking-tight", dark ? "text-white" : "text-ink")}>{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+          </div>
+          {aside ? <div className={cn("mt-12 motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] lg:mt-0", wideAside ? "lg:col-span-6" : "lg:col-span-5")}>{aside}</div> : null}
+        </div>
+      </Container>
+    </section>
+  );
+}

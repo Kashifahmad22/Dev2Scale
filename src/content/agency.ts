@@ -1,38 +1,120 @@
 /**
- * Dev2Scale's future-facing content architecture.
- *
- * This file deliberately separates the agency's commercial offer and proof
- * model from the legacy WhatsApp-automation landing-page content in
- * `config/site.ts`. Phase 3+ components should consume this data rather than
- * hard-code package, service, or case-study content.
+ * Dev2Scale commercial model: pillars, packages, pricing terms, work and
+ * process. Prices are the business's stated prices — do not edit, round or
+ * extend them without the owner's approval (see CLAUDE.md).
  */
 
 export type PillarId = "build" | "automate" | "grow";
-export type WorkStatus = "placeholder" | "in-progress" | "published";
-export type MediaKind =
-  | "campaign"
-  | "analytics"
-  | "website"
-  | "crm"
-  | "ai-conversation"
-  | "video"
-  | "dashboard";
 
-export interface ServicePillar {
+export interface Pillar {
   id: PillarId;
-  number: string;
+  index: string;
   label: string;
+  verb: string;
   title: string;
-  description: string;
-  href: string;
-  cta: string;
+  summary: string;
+  value: string;
+  capabilities: string[];
+  outcomes: string[];
+  services: { label: string; href: string }[];
 }
+
+export const pillars: Pillar[] = [
+  {
+    id: "build",
+    index: "01",
+    label: "Build",
+    verb: "Build better",
+    title: "Digital experiences that earn trust and capture demand.",
+    summary:
+      "Business websites, landing pages, eCommerce stores and custom web apps — designed around what your customer needs to see before they enquire or buy.",
+    value:
+      "Your website becomes the place where interest turns into an enquiry, a call or an order — not just a brochure.",
+    capabilities: [
+      "Business websites",
+      "Landing pages",
+      "eCommerce stores",
+      "Custom web applications",
+      "Website redesigns",
+      "Conversion-focused UX",
+    ],
+    outcomes: [
+      "Looks established on every device",
+      "Clear routes to call, WhatsApp or enquire",
+      "Tracking in place from day one",
+    ],
+    services: [
+      { label: "Websites", href: "/services/websites" },
+      { label: "eCommerce", href: "/services/ecommerce" },
+    ],
+  },
+  {
+    id: "automate",
+    index: "02",
+    label: "Automate",
+    verb: "Automate smarter",
+    title: "Operations that answer, record and follow up on their own.",
+    summary:
+      "AI receptionists, WhatsApp automation, lead qualification, follow-ups, booking and CRM workflows — connected to the tools you already use.",
+    value:
+      "Every enquiry gets a timely reply and lands in one place, and your team stops copying details between apps.",
+    capabilities: [
+      "AI receptionists & voice agents",
+      "WhatsApp automation",
+      "Lead capture & qualification",
+      "Automated follow-ups",
+      "CRM integrations & booking",
+      "n8n workflow automation",
+    ],
+    outcomes: [
+      "No enquiry left sitting in an inbox",
+      "Less repetitive admin",
+      "A record of every lead and conversation",
+    ],
+    services: [
+      { label: "Automation", href: "/services/automation" },
+      { label: "AI Systems", href: "/services/ai-systems" },
+    ],
+  },
+  {
+    id: "grow",
+    index: "03",
+    label: "Grow",
+    verb: "Grow faster",
+    title: "Marketing measured in enquiries and sales, not clicks.",
+    summary:
+      "Meta Ads, lead generation, campaign strategy, conversion optimisation and marketing automation — tied to what happens after the click.",
+    value:
+      "Your ad budget is judged on the customers it brings in, with a clear view of what to scale and what to stop.",
+    capabilities: [
+      "Performance marketing",
+      "Meta Ads",
+      "Lead generation",
+      "Conversion optimisation",
+      "Marketing automation",
+      "Campaign strategy",
+    ],
+    outcomes: [
+      "Campaigns linked to real enquiries",
+      "Monthly read-out of what worked",
+      "Landing pages that match the ad",
+    ],
+    services: [{ label: "Performance Marketing", href: "/services/performance-marketing" }],
+  },
+];
+
+/* -------------------------------------------------------------------------- */
+/* Packages & pricing                                                          */
+/* -------------------------------------------------------------------------- */
+
+export type PriceType = "one-time" | "monthly" | "custom";
 
 export interface Package {
   id: string;
   pillar: Extract<PillarId, "build" | "grow">;
   name: string;
   price: string;
+  priceType: PriceType;
   billing: string;
   badge?: string;
   audience: string[];
@@ -43,104 +125,15 @@ export interface Package {
   notes?: string[];
 }
 
-export interface AiOffer {
-  pillar: "automate";
-  name: string;
-  price: "Custom";
-  description: string;
-  systems: string[];
-  cta: string;
-}
-
-export interface CaseStudyMetric {
-  label: string;
-  value: string;
-  unit?: string;
-  description?: string;
-  verified: boolean;
-}
-
-export interface WorkMedia {
-  kind: MediaKind;
-  src?: string;
-  alt: string;
-  caption?: string;
-}
-
-/**
- * A published entry must use verified metrics and supplied client/media data.
- * Placeholder entries intentionally omit those fields, so the UI can render a
- * complete, honest "work in progress" state without impersonating a client.
- */
-export interface CaseStudy {
-  id: string;
-  status: WorkStatus;
-  featured: boolean;
-  pillar?: PillarId;
-  client?: string;
-  clientLogo?: string;
-  industry?: string;
-  location?: string;
-  service?: string;
-  projectTitle?: string;
-  challenge?: string;
-  strategy?: string;
-  execution?: string;
-  resultSummary?: string;
-  metrics: CaseStudyMetric[];
-  media: WorkMedia[];
-  testimonial?: string;
-  loomUrl?: string;
-  placeholderTitle?: string;
-  placeholderDescription?: string;
-}
-
-export const servicePillars: ServicePillar[] = [
-  {
-    id: "build",
-    number: "01",
-    label: "Build",
-    title: "Websites & digital products",
-    description:
-      "Websites, e-commerce experiences, landing pages, and digital infrastructure built around real business goals.",
-    href: "#website-packages",
-    cta: "Explore website packages",
-  },
-  {
-    id: "automate",
-    number: "02",
-    label: "Automate",
-    title: "AI systems & business automation",
-    description:
-      "AI agents, voice systems, workflows, and automation that become useful parts of your operation.",
-    href: "#ai-systems",
-    cta: "Scope my AI system",
-  },
-  {
-    id: "grow",
-    number: "03",
-    label: "Grow",
-    title: "Performance marketing",
-    description:
-      "Acquisition and conversion systems designed around calls, leads, sales, revenue, and measurable improvement.",
-    href: "#marketing-packages",
-    cta: "Explore growth packages",
-  },
-];
-
 export const websitePackages: Package[] = [
   {
     id: "digital-presence",
     pillar: "build",
     name: "Digital Presence",
     price: "₹15,000–₹20,000",
+    priceType: "one-time",
     billing: "One-time website project",
-    audience: [
-      "Local businesses",
-      "Startups",
-      "Consultants",
-      "Service businesses",
-    ],
+    audience: ["Local businesses", "Startups", "Consultants", "Service businesses"],
     outcome: "Credibility, professional presence, and customer accessibility.",
     summary:
       "A clear, polished online presence for businesses ready to look established and easy to contact.",
@@ -153,13 +146,14 @@ export const websitePackages: Package[] = [
       "SSL, basic speed optimisation, and SEO structure",
       "30 days post-launch support",
     ],
-    cta: "Build My Website",
+    cta: "Build my website",
   },
   {
     id: "business-growth",
     pillar: "build",
     name: "Business Growth",
     price: "₹20,000–₹30,000",
+    priceType: "one-time",
     billing: "One-time website project",
     badge: "Recommended",
     audience: [
@@ -179,24 +173,19 @@ export const websitePackages: Package[] = [
       "Testimonials, FAQ, and conversion CTAs",
       "30 days post-launch support",
     ],
-    cta: "Let’s Build for Growth",
+    cta: "Let’s build for growth",
   },
   {
     id: "ecommerce-growth",
     pillar: "build",
     name: "Ecommerce Growth",
     price: "₹40,000–₹50,000",
-    billing: "One-time e-commerce project",
-    badge: "Premium e-commerce solution",
-    audience: [
-      "D2C brands",
-      "Fashion and jewellery brands",
-      "Lifestyle brands",
-      "Product businesses",
-    ],
+    priceType: "one-time",
+    billing: "One-time eCommerce project",
+    badge: "eCommerce",
+    audience: ["D2C brands", "Fashion and jewellery brands", "Lifestyle brands", "Product businesses"],
     outcome: "A store designed to generate online sales.",
-    summary:
-      "A full e-commerce foundation for product businesses selling directly online.",
+    summary: "A full eCommerce foundation for product businesses selling directly online.",
     includes: [
       "Store, product, collection, cart, and checkout architecture",
       "Payment, shipping, order, customer, and inventory setup",
@@ -204,10 +193,8 @@ export const websitePackages: Package[] = [
       "Up to 25 product uploads and admin training",
       "30 days premium post-launch support",
     ],
-    cta: "Build My Store",
-    notes: [
-      "Platform capabilities and paid subscriptions are confirmed in the project scope.",
-    ],
+    cta: "Build my store",
+    notes: ["Platform capabilities and paid subscriptions are confirmed in the project scope."],
   },
 ];
 
@@ -217,7 +204,8 @@ export const performancePackages: Package[] = [
     pillar: "grow",
     name: "Performance Launch",
     price: "₹12,000–₹15,000",
-    billing: "Per month · Dev2Scale management fee",
+    priceType: "monthly",
+    billing: "Per month · management fee",
     audience: [
       "Businesses new to advertising",
       "Local businesses",
@@ -235,7 +223,7 @@ export const performancePackages: Package[] = [
       "Basic conversion and lead tracking",
       "Monthly reporting",
     ],
-    cta: "Start Advertising",
+    cta: "Start advertising",
     notes: ["Advertising spend is separate from the Dev2Scale management fee."],
   },
   {
@@ -243,7 +231,8 @@ export const performancePackages: Package[] = [
     pillar: "grow",
     name: "Performance Growth",
     price: "₹18,000–₹25,000",
-    billing: "Per month · Dev2Scale management fee",
+    priceType: "monthly",
+    billing: "Per month · management fee",
     badge: "Recommended",
     audience: [
       "Active lead generators",
@@ -251,8 +240,7 @@ export const performancePackages: Package[] = [
       "Businesses ready to test and optimise",
     ],
     outcome: "Build a repeatable customer-acquisition system.",
-    summary:
-      "A full-funnel engagement that improves acquisition performance over time.",
+    summary: "A full-funnel engagement that improves acquisition performance over time.",
     includes: [
       "Everything in Performance Launch",
       "TOFU, MOFU, BOFU, and retargeting strategy",
@@ -260,7 +248,7 @@ export const performancePackages: Package[] = [
       "Landing-page performance analysis",
       "Regular analysis and monthly growth recommendations",
     ],
-    cta: "Scale My Acquisition",
+    cta: "Scale my acquisition",
     notes: ["Advertising spend is separate from the Dev2Scale management fee."],
   },
   {
@@ -268,12 +256,9 @@ export const performancePackages: Package[] = [
     pillar: "grow",
     name: "Ecommerce Scale",
     price: "₹25,000–₹30,000",
-    billing: "Per month · Dev2Scale management fee",
-    audience: [
-      "E-commerce and D2C brands",
-      "Fashion brands",
-      "Brands actively investing in advertising",
-    ],
+    priceType: "monthly",
+    billing: "Per month · management fee",
+    audience: ["eCommerce and D2C brands", "Fashion brands", "Brands actively investing in advertising"],
     outcome: "Find winning campaigns and scale them efficiently.",
     summary:
       "A performance programme built for product-led acquisition, conversion, and remarketing.",
@@ -284,123 +269,59 @@ export const performancePackages: Package[] = [
       "Add-to-cart and checkout analysis",
       "CPA, ROAS, AOV, conversion, and retention monitoring",
     ],
-    cta: "Scale My Store",
+    cta: "Scale my store",
     notes: ["Advertising spend is separate from the Dev2Scale management fee."],
   },
 ];
 
-export const aiOffer: AiOffer = {
-  pillar: "automate",
-  name: "Custom AI Systems",
-  price: "Custom",
+export const customAutomationOffer = {
+  name: "Automation & AI systems",
+  price: "Custom scope",
+  billing: "Quoted per project after a scoping call",
   description:
-    "AI agents, voice receptionists, lead qualification, customer support, CRM automation, and custom workflows scoped around the operation they need to support.",
+    "AI receptionists, WhatsApp automation, lead qualification, follow-ups, booking and CRM workflows are priced on the workflow, the tools involved and the volume — not from a menu.",
   systems: [
-    "AI Voice Receptionist",
-    "AI Lead Qualification",
-    "AI Customer Support",
-    "AI Follow-Up",
-    "Booking and CRM Automation",
-    "Custom Workflows",
+    "AI voice receptionist",
+    "WhatsApp lead qualification",
+    "Automated follow-ups",
+    "Booking and CRM automation",
+    "n8n business workflows",
+    "Custom AI agents & integrations",
   ],
-  cta: "Scope My AI System",
+  howWeQuote: [
+    "A free scoping call to map the current process",
+    "A written proposal with the workflow, tools and a fixed project fee",
+    "Any third-party running costs (AI, messaging, telephony) listed separately and billed to your accounts",
+  ],
+  cta: "Scope my automation",
 };
 
-export const workPlaceholders: CaseStudy[] = [
+/** How the four fee types differ — used on pricing surfaces. */
+export const feeTypes = [
   {
-    id: "work-placeholder-build",
-    status: "placeholder",
-    featured: false,
-    metrics: [],
-    media: [],
-    placeholderTitle: "Your next growth story could be here.",
-    placeholderDescription:
-      "Website projects will appear here as they are ready to be shared.",
+    id: "one-time",
+    label: "One-time project fee",
+    applies: "Websites & eCommerce",
+    body: "A fixed project price agreed before work starts, paid in three milestones.",
   },
   {
-    id: "work-placeholder-grow",
-    status: "placeholder",
-    featured: false,
-    metrics: [],
-    media: [],
-    placeholderTitle: "Results coming in.",
-    placeholderDescription:
-      "Verified performance work will be added with the business context behind every number.",
+    id: "monthly",
+    label: "Monthly management fee",
+    applies: "Performance marketing",
+    body: "Dev2Scale's fee for planning, running and optimising campaigns. Paid monthly in advance.",
   },
   {
-    id: "work-placeholder-automate",
-    status: "placeholder",
-    featured: false,
-    metrics: [],
-    media: [],
-    placeholderTitle: "Case study in progress.",
-    placeholderDescription:
-      "AI systems and automation walkthroughs will appear here when they can be shown responsibly.",
-  },
-];
-
-/** Only the supplied Patna Fashion headline result is published. No supporting
- * metrics, campaign screenshots, or testimonials are inferred. */
-export const workItems: CaseStudy[] = [
-  {
-    id: "patna-fashion-performance",
-    status: "published",
-    featured: true,
-    pillar: "grow",
-    client: "Patna Fashion",
-    service: "Performance Marketing",
-    projectTitle: "Local customer-acquisition campaign",
-    resultSummary:
-      "A performance marketing campaign generated ₹2L+ in sales in two days.",
-    metrics: [
-      {
-        label: "Sales in 2 days",
-        value: "₹2L+",
-        description: "Verified business result from the campaign.",
-        verified: true,
-      },
-    ],
-    media: [],
-  },
-  ...workPlaceholders,
-];
-
-export const growthProcess = [
-  {
-    number: "01",
-    title: "Understand",
-    description: "Clarify the business, offer, customer, and bottleneck.",
+    id: "ad-spend",
+    label: "Advertising spend",
+    applies: "Paid to Meta / Google",
+    body: "Your media budget. Never included in our fee — it is paid from your own ad account, which you control.",
   },
   {
-    number: "02",
-    title: "Build",
-    description:
-      "Create the website, system, automation, or campaign foundation.",
+    id: "custom",
+    label: "Custom project quote",
+    applies: "Automation & AI systems",
+    body: "Scoped per workflow after a call. Third-party running costs are listed separately.",
   },
-  {
-    number: "03",
-    title: "Launch",
-    description:
-      "Put the work into the real world with a clear operating plan.",
-  },
-  {
-    number: "04",
-    title: "Measure",
-    description: "Track the business signals that matter, not vanity metrics.",
-  },
-  {
-    number: "05",
-    title: "Scale",
-    description: "Improve what works and invest further with confidence.",
-  },
-] as const;
-
-export const consultationOptions = [
-  "Website",
-  "AI Systems",
-  "Performance Marketing",
-  "Automation",
-  "Not Sure Yet",
 ] as const;
 
 export const paymentTerms = {
@@ -414,8 +335,7 @@ export const paymentTerms = {
   support: {
     website:
       "30 days post-launch support for bug fixes, technical issues, minor corrections, and deployment-related support.",
-    performance:
-      "Ongoing communication, campaign updates, and technical campaign support.",
+    performance: "Ongoing communication, campaign updates, and technical campaign support.",
   },
   exclusions: [
     "Domain purchase and hosting",
@@ -428,3 +348,155 @@ export const paymentTerms = {
     "Major features added after approval",
   ],
 };
+
+/* -------------------------------------------------------------------------- */
+/* Work                                                                       */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * verified        — Dev2Scale holds platform data / documents.
+ * client-reported — the client told us; not independently audited.
+ * estimate        — a projection; never shown as a result.
+ */
+export type Evidence = "verified" | "client-reported" | "estimate";
+
+export interface CaseStudyMetric {
+  value: string;
+  label: string;
+  evidence: Evidence;
+  note: string;
+}
+
+export interface CaseStudy {
+  id: string;
+  client: string;
+  pillar: PillarId;
+  service: string;
+  serviceHref: string;
+  title: string;
+  summary: string;
+  whatWeDid: string[];
+  metrics: CaseStudyMetric[];
+  /** Plain-language caveats shown with the result. */
+  caveats: string[];
+}
+
+/**
+ * Only real, permissioned work belongs here. Patna Fashion is the one result on
+ * record: the headline figure was reported by the business; platform, spend and
+ * creative details have not been supplied, so they are not shown.
+ */
+export const workItems: CaseStudy[] = [
+  {
+    id: "patna-fashion",
+    client: "Patna Fashion",
+    pillar: "grow",
+    service: "Performance Marketing",
+    serviceHref: "/services/performance-marketing",
+    title: "A festive-season Meta campaign for a menswear showroom.",
+    summary:
+      "We ran Meta “Call now” ads for Patna Fashion, a men’s fashion showroom in Begusarai, during the Durga Puja season: ₹2 lakh+ in business-reported sales during the campaign period, alongside approximately ₹2,000 in Meta advertising spend.",
+    // Full case study and evidence: src/content/work.ts → /work/patna-fashion.
+    whatWeDid: [
+      "Planned a local, call-focused Meta campaign for the festive season",
+      "Directed in-store creatives around one offer: Buy 2 Get 1 Free",
+      "Optimised for calls placed — customers ringing the shop",
+    ],
+    metrics: [
+      {
+        value: "₹2L+",
+        label: "Sales during the campaign period",
+        evidence: "client-reported",
+        note: "Reported by the business, alongside approximately ₹2,000 in Meta ad spend.",
+      },
+    ],
+    caveats: [
+      "Sales were reported by the business during the campaign period. The full amount has not been independently attributed to advertising.",
+    ],
+  },
+];
+
+export const evidenceLabels: Record<Evidence, string> = {
+  verified: "Verified",
+  "client-reported": "Client-reported",
+  estimate: "Estimate",
+};
+
+/* -------------------------------------------------------------------------- */
+/* Process                                                                    */
+/* -------------------------------------------------------------------------- */
+
+export interface ProcessStep {
+  index: string;
+  title: string;
+  summary: string;
+  detail: string;
+  youGet: string;
+}
+
+export const processSteps: ProcessStep[] = [
+  {
+    index: "01",
+    title: "Discover",
+    summary: "Understand the business before recommending anything.",
+    detail:
+      "A free consultation about your customers, how enquiries arrive today, where they get stuck, and what you want to change.",
+    youGet: "A clear read of the problem and whether we are the right fit",
+  },
+  {
+    index: "02",
+    title: "Strategize",
+    summary: "Decide what to build, automate or run — and in what order.",
+    detail:
+      "We map the customer journey and the tools involved, then write a proposal with scope, deliverables, price and milestones.",
+    youGet: "A written proposal with a fixed scope and price",
+  },
+  {
+    index: "03",
+    title: "Build",
+    summary: "Design and develop in reviewable stages.",
+    detail:
+      "Design first, then development. You review and approve at each milestone, and the payment schedule follows those approvals.",
+    youGet: "Design approval before development starts",
+  },
+  {
+    index: "04",
+    title: "Launch",
+    summary: "Go live with tracking and a hand-over.",
+    detail:
+      "We deploy, connect domains, analytics and integrations, test enquiry routes end-to-end, and walk your team through what was built.",
+    youGet: "A working system, admin access, and a walkthrough",
+  },
+  {
+    index: "05",
+    title: "Optimize",
+    summary: "Improve from what the data shows.",
+    detail:
+      "Websites include 30 days of post-launch support. Marketing and automation engagements continue with monthly reviews of what is working.",
+    youGet: "Support after launch and a monthly read-out on retainers",
+  },
+];
+
+export const consultationOptions = [
+  "Website",
+  "eCommerce store",
+  "Automation / AI system",
+  "Performance marketing",
+  "Not sure yet",
+] as const;
+
+/** When the visitor wants to start — a qualification signal, not a commitment. */
+export const timelineOptions = [
+  "As soon as possible",
+  "Within a month",
+  "In 1–3 months",
+  "Just exploring",
+] as const;
+
+export const budgetOptions = [
+  "Under ₹20,000",
+  "₹20,000 – ₹50,000",
+  "₹50,000 – ₹2,00,000",
+  "Above ₹2,00,000",
+  "Not sure yet",
+] as const;
