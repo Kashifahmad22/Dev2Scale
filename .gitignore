@@ -8,6 +8,7 @@
 
 # next.js
 /.next/
+/.next-qa/
 /out/
 
 # production
@@ -35,3 +36,6 @@ next-env.d.ts
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# Original client evidence (may contain personal data) - never commit or publish
+/.evidence-private/
