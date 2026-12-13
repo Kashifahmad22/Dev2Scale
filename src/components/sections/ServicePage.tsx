@@ -22,6 +22,8 @@ import {
   workItems,
 } from "@/content/agency";
 import { getService, services, type ServiceContent, type ServiceSlug } from "@/content/services";
+import { BrowserFrame, PhoneFrame, StatusTag } from "@/components/ui/DeviceFrame";
+import { pshFrameUrl, pshLinkText, pshStore } from "@/content/work";
 import { pillarStyles } from "@/lib/pillars";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
@@ -208,6 +210,45 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
   );
 }
 
+/** eCommerce: a real store we built (PSH), shown before the package. No store numbers exist. */
+function StoreShowcase() {
+  const s = pshStore.summary;
+  return (
+    <article aria-labelledby="store-built" className="mb-20 border-b border-ink/15 pb-16 lg:mb-24 lg:pb-20">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink py-4 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-ink-muted">
+        <span>A store we built · {pshStore.launchStatus}</span>
+        <StatusTag status={s.status} />
+      </div>
+      <div className="grid gap-10 pt-8 lg:grid-cols-12 lg:gap-12 lg:pt-10">
+        <Reveal className="lg:col-span-4">
+          <h2 id="store-built" className="font-display text-display-md font-semibold text-ink">
+            {s.client}
+          </h2>
+          <p className="mt-4 text-xl font-medium leading-snug text-ink">{s.headline}</p>
+          <p className="mt-4 text-body text-ink-soft">{s.dek}</p>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {s.capabilities.map((c) => (
+              <li key={c} className="rounded-full border border-ink/15 px-3 py-1 text-sm text-ink-soft">
+                {c}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Button href={s.href}>See the store, screen by screen</Button>
+            <TextLink href={pshStore.previewUrl}>
+              {pshLinkText}
+            </TextLink>
+          </div>
+        </Reveal>
+        <Reveal delay={0.08} className="relative lg:col-span-8">
+          <BrowserFrame shot={pshStore.walkthrough[3].shot} url={pshFrameUrl} sizes="(min-width: 1024px) 60vw, 100vw" className="lg:mr-[10%]" />
+          <PhoneFrame shot={pshStore.mobile[2]} crop sizes="200px" className="absolute -bottom-8 right-0 hidden w-[22%] max-w-[13rem] sm:block" />
+        </Reveal>
+      </div>
+    </article>
+  );
+}
+
 /** The block that proves this particular service. */
 function Feature({ service, index, tone }: { service: ServiceContent; index: string; tone: SectionTone }) {
   switch (service.feature) {
@@ -242,6 +283,7 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
       const scale = performancePackages.find((p) => p.id === "ecommerce-scale")!;
       return (
         <Section tone={tone} id="packages">
+          <StoreShowcase />
           <SectionHeading
             index={index}
             eyebrow="Package"
@@ -318,6 +360,10 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
           <Reveal>
             <CaseStudyFeature study={workItems[0]} showCta={false} />
           </Reveal>
+          <p className="mt-5 text-sm text-ink-soft">
+            Same owner, online: we also built the store for {pshStore.summary.client}, the showroom’s saree sister brand.{" "}
+            <TextLink href={pshStore.summary.href}>See the store</TextLink>
+          </p>
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {performancePackages.map((p) => (
               <Reveal key={p.id}>

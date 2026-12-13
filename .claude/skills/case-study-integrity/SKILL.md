@@ -43,6 +43,21 @@ Source of truth: `src/content/work.ts`, traced in `DEV2SCALE_EVIDENCE_INVENTORY.
 - Live at gharbeyond.com. Screenshots are captured from the live site.
 - No traffic, enquiry or booking numbers exist.
 
+**PSH Sarees & Ethnic Wear — eCommerce store (client project)**
+- PSH (Patna Saree Handloom) is Patna Fashion's saree sister brand, with the same
+  owner (the user confirmed this on 13 Dec 2026).
+- Status: "Built · launching soon". The domain is `patnasarihandloom.com` (user,
+  13 Dec 2026). Links stay on the Vercel preview, labelled "Launching at …", until
+  `pshStore.domainLive` is true. Never show `psh.com`: it belongs to someone else.
+- Ad results (P4, verified): 92 calls placed and ₹1,517.33 spent across the three
+  ad sets visible in the screenshot. Always say "calls placed", "these ad sets",
+  never store sales or ROAS. The Chhath puja campaign (64 calls) is inside the
+  Patna Fashion account's 445 total and must not be added to it.
+- The admin screenshots show the store's first pre-launch order (₹2,940). Caption
+  it as not a result and never quote it in copy.
+- No store sales or traffic numbers exist. The ₹2L+ result belongs to the
+  showroom's campaign and must never be attached to the store.
+
 **Patna Fashion — AI call agent (client project)**
 - Capabilities and status are unverified, so `callAgent.capabilities` stays `[]`
   and `status` stays `null`.

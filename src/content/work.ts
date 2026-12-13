@@ -157,6 +157,198 @@ export const gharbeyond = {
 };
 
 /* -------------------------------------------------------------------------- */
+/* PSH Sarees & Ethnic Wear — eCommerce store                                 */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Same owner as Patna Fashion (confirmed by the user): a sister brand selling
+ * sarees and ethnic wear online. Built, not yet launched — the store's own
+ * contact page still says "coming soon" and its domain isn't connected.
+ * Every fact below is read off the store itself. No sales, order or traffic
+ * figures exist, and the Patna Fashion campaign result is NOT this store's.
+ */
+const psh = (name: string) => `/images/work/psh-sarees/${name}.webp`;
+
+export const pshStore = {
+  summary: {
+    slug: "psh-sarees",
+    href: "/work/psh-sarees",
+    client: "PSH Sarees & Ethnic Wear",
+    category: "eCommerce store",
+    status: "client-project",
+    headline: "An online saree store, built so a buyer can go from browsing to paying without a single message.",
+    dek: "We designed and built the online store for PSH (Patna Saree Handloom), the saree and ethnic-wear sister brand of Patna Fashion. Catalogue, filters, festive collections, Razorpay checkout and the admin behind it, and we run Meta campaigns for both brands.",
+    touchpoints: ["Discover", "Visit", "Enquire"],
+    capabilities: ["Store design", "Catalogue structure", "Filters & collections", "Cart & checkout", "Razorpay payments", "Store admin", "Meta campaigns"],
+    cta: { label: "Discuss a store like this", href: "/contact?need=ecommerce" },
+  } satisfies ProjectSummary,
+  /** Where the store is reachable today (preview deployment). */
+  previewUrl: "https://frontend-omega-red-85.vercel.app/",
+  /** The store's own domain (shown in frames and labels). */
+  displayDomain: "patnasarihandloom.com",
+  /**
+   * false until the domain resolves to the store: links keep pointing at
+   * `previewUrl`, and the label says the domain is launching.
+   */
+  domainLive: false,
+  launchStatus: "Built · launching soon",
+  facts: [
+    { label: "Client", value: "PSH Sarees & Ethnic Wear · sister brand of Patna Fashion" },
+    { label: "What we did", value: "Store design and development" },
+    { label: "Payments", value: "Razorpay: UPI, cards and netbanking · hosted on Vercel" },
+    { label: "Status", value: "Built · launching soon at patnasarihandloom.com" },
+  ],
+  hero: {
+    desktop: { src: psh("home-desktop"), alt: "PSH Sarees & Ethnic Wear homepage: “The wedding edit — Elegance redefined” beside a bride in a red and gold dupatta, with a Shop wedding wear button.", ...DESKTOP },
+    mobile: { src: psh("home-mobile"), alt: "PSH homepage on a phone.", ...MOBILE },
+  },
+  context:
+    "PSH is the saree and ethnic-wear brand from the owner of Patna Fashion, the menswear showroom in Begusarai. Banarasi, Kanjivaram, Tussar and art-silk sarees and bridal lehengas, with suits and kurtis planned as the catalogue grows.",
+  challenge: [
+    "A showroom sells to whoever walks in. Sarees sell to buyers across India, and most of them will never visit the shop.",
+    "Saree buyers shop by occasion, fabric and budget, not by product code. The store has to let them narrow a catalogue the way they already think about it.",
+    "Ordering over chat means typing prices, sizes and payment details for every buyer. The store had to take the order and the payment by itself.",
+  ],
+  walkthrough: [
+    {
+      id: "home",
+      stage: "Discover",
+      title: "A storefront that opens on the occasion",
+      body: "The homepage leads with the wedding edit and festive messaging, with search for sarees, fabrics and colours always in reach.",
+      shot: { src: psh("home-desktop"), alt: "PSH homepage hero: the wedding edit, Elegance redefined.", ...DESKTOP },
+    },
+    {
+      id: "browse",
+      stage: "Visit",
+      title: "Shop by category and by occasion",
+      body: "Category circles for sarees, lehengas and each fabric, then occasion edits: wedding, festive, haldi and mehendi. Lines not stocked yet say “Coming soon” rather than leading to empty pages.",
+      shot: { src: psh("browse-desktop"), alt: "Shop by Category circles (sarees, lehengas, raw silk, velvet and net, organza, art silk) and Shop by Occasion tiles (festive ready, haldi and mehendi).", ...DESKTOP },
+    },
+    {
+      id: "price",
+      stage: "Visit",
+      title: "Four budgets, one tap each",
+      body: "Everyday drapes under ₹1,500 up to heirloom and bridal from ₹10,000: a buyer can start from what they want to spend.",
+      shot: { src: psh("price-desktop"), alt: "Shop by Price tiles: Under ₹1,500, ₹1,500–₹3,999, ₹4,000–₹9,999 and ₹10,000 & above, above the New Arrivals row.", ...DESKTOP },
+    },
+    {
+      id: "collection",
+      stage: "Visit",
+      title: "Filters that match how sarees are bought",
+      body: "Category, fabric, colour, occasion and price, with sorting. Here, the ₹1,500–₹3,999 band, sorted from low to high.",
+      shot: { src: psh("collection-desktop"), alt: "Shop page filtered to ₹1,500–₹3,999 with a Refine your search panel (category, fabric, colour, occasion) and saree product cards.", ...DESKTOP },
+    },
+    {
+      id: "product",
+      stage: "Enquire",
+      title: "A product page that answers the last questions",
+      body: "Price inclusive of taxes, stock status, a delivery check by PIN code, fabric details and how payment works, then Add to cart or Buy now.",
+      shot: { src: psh("product-desktop"), alt: "Navy Blue Banarasi Silk Saree product page: ₹6,250, in stock, quantity, delivery check by PIN code, Add to cart and Buy now.", ...DESKTOP },
+    },
+    {
+      id: "cart",
+      stage: "Enquire",
+      title: "A bag with the total, shipping included",
+      body: "Flat ₹50 shipping shown before checkout, so the total payable holds no surprise. Checkout takes UPI, cards or netbanking through Razorpay.",
+      shot: { src: psh("cart-desktop"), alt: "Shopping bag with one saree: subtotal ₹6,250, shipping ₹50, total payable ₹6,300, and a Continue to secure checkout button.", ...DESKTOP },
+    },
+  ],
+  mobile: [
+    { src: psh("home-mobile"), alt: "PSH homepage on a phone.", ...MOBILE, caption: "Storefront" },
+    { src: psh("collection-mobile"), alt: "Filtered saree listing on a phone, with Filters and sort buttons.", ...MOBILE, caption: "Filters" },
+    { src: psh("product-mobile"), alt: "Product page on a phone with a sticky price, Add to cart and Buy now bar.", ...MOBILE, caption: "Product" },
+  ] satisfies Shot[],
+  festive: {
+    src: psh("festive-desktop"),
+    alt: "Diwali festive collection page: a Diwali banner and three sarees from the catalogue, with filters.",
+    ...DESKTOP,
+    caption: "Festive collections for Dhanteras, Diwali and Chhath: one page per festival to point campaigns at.",
+  } satisfies Shot,
+  /** PSH's own Meta ad account (pasted screenshot P4, 7 Dec 2026). */
+  ads: {
+    period: "account lifetime to 7 Dec 2026",
+    figures: [
+      { value: "92", label: "calls placed from the three ad sets shown", evidence: "verified", note: "51 + 30 + 11. The screenshot shows 6 of the account’s 23 ad sets; others aren’t counted." },
+      { value: "₹1,517", label: "spent on those three ad sets", evidence: "verified", note: "₹727.21 + ₹450.68 + ₹339.44." },
+      { value: "₹14.26", label: "lowest cost per call placed (wholesale ad set)", evidence: "verified", note: "Retail detailed targeting ran at ₹30.86 per call." },
+    ] satisfies Figure[],
+    rows: [
+      { name: "Wholesale promotion", calls: "51", cost: "₹14.26", spent: "₹727.21" },
+      { name: "Begusarai saree · wholesale, general targeting", calls: "30", cost: "₹15.02", spent: "₹450.68" },
+      { name: "Saree retail · detailed targeting", calls: "11", cost: "₹30.86", spent: "₹339.44" },
+    ],
+    chhath:
+      "A Chhath Puja lead campaign for PSH also ran from the showroom’s ad account: 64 calls placed at ₹17.74 each (₹1,135.58 spent). It is already counted in that account’s 445 calls, so it isn’t added here.",
+    caveat:
+      "A call placed is a buyer tapping the ad’s Call button, not an answered call or a sale. These ads asked buyers to call the shop, so none of this is store traffic or store revenue.",
+    shot: {
+      src: psh("ads-manager-adsets"),
+      alt: "Meta Ads Manager, ad sets view for the Patna Sari Handloom account: wholesale promotion 51 calls placed at ₹14.26 (₹727.21 spent), Begusarai saree general targeting wholesale 30 calls at ₹15.02 (₹450.68), saree retail detailed targeting 11 calls at ₹30.86 (₹339.44); other ad sets ₹0.",
+      width: 1655,
+      height: 347,
+      caption: "Meta Ads Manager, PSH account, ad sets view. Cropped to the table; numbers unedited. Account details removed.",
+    } satisfies Shot,
+  },
+  /** The admin we built with the store (screenshots supplied by the owner, Dec 2026). */
+  admin: {
+    intro:
+      "The owner runs the store from an admin we built with it: products and variants, orders and payment exceptions, reviews, subscribers, storefront settings and a launch checklist. No developer needed to change a price or a policy.",
+    desktop: [
+      {
+        src: psh("admin-dashboard"),
+        alt: "PSH store admin dashboard: 30-day revenue, orders, average order value and pieces sold, a sales chart, and a Needs attention list (orders to pack, returns, payments to review, low and out-of-stock variants).",
+        width: 1700,
+        height: 865,
+        caption: "Dashboard. The figures are the store’s first pre-launch order, shown as captured. They aren’t a result.",
+      },
+      {
+        src: psh("admin-stock"),
+        alt: "Admin panels: best sellers, low-stock variants with SKUs and units left, and orders by status with published, draft and archived product counts.",
+        width: 1245,
+        height: 488,
+        caption: "Best sellers, low-stock alerts by variant, and orders by status.",
+      },
+    ] satisfies Shot[],
+    mobile: [
+      { src: psh("admin-nav-mobile"), alt: "Store admin menu on a phone: dashboard, add product, products, orders, payment exceptions, reviews, subscribers, storefront settings.", width: 296, height: 745, caption: "Admin menu" },
+      { src: psh("admin-products-mobile"), alt: "Products list in the admin on a phone, each with price, MRP, stock, variants and Edit, Unpublish and Archive buttons.", width: 337, height: 737, caption: "Products" },
+    ] satisfies Shot[],
+  },
+  decisions: [
+    {
+      title: "Built to be the place ads point to",
+      body: "Festive collection pages (Dhanteras, Diwali, Chhath) and price bands give each campaign a landing page that matches its message, instead of the homepage.",
+    },
+    {
+      title: "Pay online, no chat needed",
+      body: "Razorpay takes UPI, cards and netbanking at checkout, so a buyer can order without messaging the shop first.",
+    },
+    {
+      title: "Honest about what’s not there yet",
+      body: "Suits and kurtis are marked “Coming soon”, and product details are shown as supplied, so nobody lands on an empty page.",
+    },
+    {
+      title: "Built for the phone",
+      body: "Filters in a drawer, swipeable product photos and a sticky Add to cart bar, so the whole path works on a small screen.",
+    },
+  ],
+  demonstrates: [
+    "We build stores around how a category is actually bought: occasion, fabric and budget for sarees.",
+    "We give campaigns somewhere worth landing: a page per festival and per price band.",
+    "We connect the build to the growth work: we’ve run Meta campaigns for the saree brand and the same owner’s showroom.",
+  ],
+  honesty:
+    "The store is built and launching soon, so there are no store sales or traffic figures to report, and we don’t claim any. The ad numbers above are calls placed from PSH’s Meta ads, not store orders. The ₹2 lakh+ figure on this site belongs to the Patna Fashion showroom’s Durga Puja campaign, not to this store.",
+};
+
+/** Link copy: the domain once it is live; until then, an honest preview label. */
+export const pshLinkText = pshStore.domainLive ? `Visit ${pshStore.displayDomain}` : "View the store preview";
+export const pshLinkLabel = pshStore.domainLive
+  ? pshStore.displayDomain
+  : `Launching at ${pshStore.displayDomain} · preview link for now`;
+export const pshFrameUrl = pshStore.displayDomain;
+
+/* -------------------------------------------------------------------------- */
 /* Patna Fashion — Meta campaign                                              */
 /* -------------------------------------------------------------------------- */
 
@@ -439,6 +631,7 @@ export const receptionist = {
 
 export const portfolio: ProjectSummary[] = [
   gharbeyond.summary,
+  pshStore.summary,
   patnaFashion.summary,
   callAgent.summary,
   receptionist.summary,
