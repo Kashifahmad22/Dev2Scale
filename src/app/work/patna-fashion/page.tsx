@@ -11,7 +11,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
 import { evidenceLabels } from "@/content/agency";
-import { callAgent, patnaFashion as pf, receptionist } from "@/content/work";
+import { callAgent, patnaFashion as pf, pshStore, receptionist } from "@/content/work";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -285,6 +285,12 @@ export default function PatnaFashionPage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-6 rounded-xl border border-ink/15 bg-card p-5 text-support text-ink-soft">
+              <strong className="font-semibold text-ink">Same owner, online. </strong>
+              We also built the store for {pshStore.summary.client}, the showroom’s saree and ethnic-wear sister brand. It’s
+              launching soon; the result above is the showroom’s, not the store’s.{" "}
+              <TextLink href={pshStore.summary.href}>See the store</TextLink>
+            </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Button href={s.cta.href} className="max-sm:h-auto max-sm:min-h-12 max-sm:whitespace-normal max-sm:py-3 max-sm:text-center">{s.cta.label}</Button>
               <TextLink href="/services/performance-marketing">How we run campaigns</TextLink>

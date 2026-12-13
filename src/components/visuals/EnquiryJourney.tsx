@@ -188,9 +188,10 @@ export function EnquiryJourney() {
               return (
                 <li
                   key={i}
+                  aria-hidden={done ? undefined : true}
                   className={cn(
                     "flex gap-3 transition-opacity duration-500",
-                    done ? "opacity-100" : "opacity-25",
+                    done ? "opacity-100" : "opacity-0",
                   )}
                 >
                   <span

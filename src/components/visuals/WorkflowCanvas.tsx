@@ -167,11 +167,12 @@ export function WorkflowCanvas({ className }: { className?: string }) {
           {LOG.map((l, i) => (
             <li
               key={l.text}
+              aria-hidden={step > i ? undefined : true}
               className={cn(
                 "flex gap-4 transition-all duration-500 ease-clean",
                 step > i
                   ? "translate-y-0 opacity-100"
-                  : "translate-y-1 opacity-25",
+                  : "translate-y-1 opacity-0",
               )}
             >
               <span className="w-8 flex-none text-signal-bright">{l.t}</span>
