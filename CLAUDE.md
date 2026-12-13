@@ -154,6 +154,8 @@ npm run lint
 npm run build && npm run start
 ```
 
-Environment variables: see `.env.example`. The contact form is disabled (with an
-honest notice) until `RESEND_API_KEY` + `CONTACT_TO_EMAIL` or
-`CONTACT_WEBHOOK_URL` is set.
+Environment variables: see `.env.example`. The contact form hands enquiries off to
+WhatsApp (click-to-chat with the enquiry pre-typed; the visitor taps Send) using
+`siteConfig.contact.whatsapp`. `RESEND_API_KEY` + `CONTACT_TO_EMAIL` or
+`CONTACT_WEBHOOK_URL` are optional and receive a background copy. With no WhatsApp
+number and no channel, the form is disabled with an honest notice.

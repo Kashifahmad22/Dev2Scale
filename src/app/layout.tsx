@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter, Instrument_Serif, JetBrains_Mono, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import { Navbar } from "@/components/layout/Navbar";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { Footer } from "@/components/layout/Footer";
@@ -8,39 +8,44 @@ import { siteConfig } from "@/config/site";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import "./globals.css";
 
+// Fonts are self-hosted (latin subset, SIL Open Font License) so builds never
+// depend on fetching from Google Fonts, which intermittently failed on deploy.
+
 // Display: a characterful grotesque for headings.
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
+const display = localFont({
+  src: "./fonts/bricolage-grotesque-latin-var.woff2",
+  weight: "200 800",
   variable: "--font-display",
   display: "swap",
 });
 
 // Editorial accent: serif italic for one phrase per heading.
-const serif = Instrument_Serif({
-  subsets: ["latin"],
+const serif = localFont({
+  src: "./fonts/instrument-serif-latin-400-italic.woff2",
   weight: "400",
   style: "italic",
   variable: "--font-serif",
   display: "swap",
 });
 
-const sans = Inter({
-  subsets: ["latin"],
+const sans = localFont({
+  src: "./fonts/inter-latin-var.woff2",
+  weight: "100 900",
   variable: "--font-sans",
   display: "swap",
 });
 
 // Brand: the logo wordmark's geometric sans. Wordmark only (Logo component).
-const brand = Montserrat({
-  subsets: ["latin"],
+const brand = localFont({
+  src: "./fonts/montserrat-latin-700.woff2",
   weight: "700",
   variable: "--font-brand",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const mono = localFont({
+  src: "./fonts/jetbrains-mono-latin-var.woff2",
+  weight: "400 500",
   variable: "--font-mono",
   display: "swap",
 });
