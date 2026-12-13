@@ -55,9 +55,10 @@ export default function PrivacyPage() {
 
       <LegalSection heading="Services that process data for us">
         <p>
-          Enquiry form submissions are delivered to our inbox through an email-delivery provider and/or an automation tool
-          that records the enquiry. Booking a call uses Calendly, and WhatsApp conversations are subject to WhatsApp’s own
-          terms and privacy policy. These providers process data on our behalf to provide their service.
+          The enquiry form opens WhatsApp with your enquiry typed out; it is sent only when you tap Send in WhatsApp, and
+          that conversation is subject to WhatsApp’s own terms and privacy policy. Where we have also set one up, a copy is
+          delivered to our inbox through an email-delivery provider and/or an automation tool that records the enquiry.
+          Booking a call uses Calendly. These providers process data on our behalf to provide their service.
         </p>
         <p>
           If you click to play a recorded walkthrough, the video loads from Loom, which applies its own privacy policy.

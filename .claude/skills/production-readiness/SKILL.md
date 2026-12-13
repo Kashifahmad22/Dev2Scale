@@ -22,10 +22,17 @@ Before saying "done", before deploying, when editing `src/app/api/*`, `src/lib/c
 - External links `rel="noopener noreferrer"`; iframes sandboxed + lazy.
 
 ## Forms (honesty gate)
-- Success UI renders **only** when the API returns `{ ok: true }` after at least one
-  delivery channel accepted the message.
-- If no channel is configured the form is disabled with a visible explanation and
-  alternative contact routes. The API returns 503 `not_configured`.
+- **WhatsApp handoff (primary, when `siteConfig.contact.whatsapp` is a valid wa.me link):**
+  after validation the form opens WhatsApp with the enquiry typed out (`formatEnquiryForWhatsApp`).
+  The confirmation must say it is sent only when the visitor taps Send — never "sent" or
+  "received". `window.open` is called synchronously in the submit handler (pop-up blockers);
+  if blocked, the confirmation shows an "Open WhatsApp" button. Email/phone are optional on
+  this path. If email/webhook is configured too, a copy is POSTed in the background
+  (`keepalive`), and "A copy has also reached our inbox" shows only on `{ ok: true }`.
+- Server path: success UI renders **only** when the API returns `{ ok: true }` after at
+  least one delivery channel accepted the message.
+- If neither WhatsApp nor a server channel is configured, the form is disabled with a
+  visible explanation and alternative contact routes. The API returns 503 `not_configured`.
 - Network/server errors show a retry message plus direct contact options; input is kept.
 
 ## Error handling

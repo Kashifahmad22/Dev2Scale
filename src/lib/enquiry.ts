@@ -52,13 +52,18 @@ export function normaliseEnquiry(raw: Record<string, unknown>): Enquiry {
   };
 }
 
-export function validateEnquiry(e: Enquiry): FieldErrors {
+/**
+ * `requireContact` (default true): an email or phone is needed so we can reply.
+ * The WhatsApp handoff turns it off — the message arrives from the visitor's
+ * own WhatsApp number, which is how we reply.
+ */
+export function validateEnquiry(e: Enquiry, { requireContact = true }: { requireContact?: boolean } = {}): FieldErrors {
   const errors: FieldErrors = {};
 
   if (e.name.length < 2) errors.name = "Please tell us your name.";
   else if (e.name.length > LIMITS.name) errors.name = `Please keep this under ${LIMITS.name} characters.`;
 
-  if (!e.email && !e.phone) {
+  if (requireContact && !e.email && !e.phone) {
     errors.email = "Add an email or a phone number so we can reply.";
   }
   if (e.email && (!EMAIL_RE.test(e.email) || e.email.length > LIMITS.email)) {
@@ -89,6 +94,35 @@ export function validateEnquiry(e: Enquiry): FieldErrors {
   }
 
   return errors;
+}
+
+/**
+ * The enquiry as a WhatsApp message (plain text, WhatsApp *bold* labels).
+ * Empty fields are left out. Used for the click-to-WhatsApp handoff: the
+ * visitor sees this text in their own WhatsApp and taps Send.
+ */
+export function formatEnquiryForWhatsApp(e: Enquiry, pageUrl?: string): string {
+  const rows: [string, string][] = [
+    ["Name", e.name],
+    ["Business", e.business],
+    ["Email", e.email],
+    ["Phone", e.phone],
+    ["Kind of help", e.service],
+    ["Timeline", e.timeline],
+    ["Budget", e.budget],
+  ];
+  const details = rows
+    .filter(([, value]) => value)
+    .map(([label, value]) => `*${label}:* ${value}`)
+    .join("\n");
+  return [
+    "Hi Dev2Scale, I’d like to talk about my business.",
+    details,
+    `*What’s the challenge:*\n${e.message}`,
+    pageUrl ? `(Sent from the enquiry form on ${pageUrl})` : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 export type EnquiryResponse =
