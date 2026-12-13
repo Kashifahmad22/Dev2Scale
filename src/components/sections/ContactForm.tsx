@@ -350,7 +350,8 @@ export function ContactForm({ configured, channels, tone = "light", className }:
             </>
           ) : viaWhatsApp ? (
             <>
-              <MessageCircle size={18} aria-hidden /> Send on WhatsApp
+              {/* Icon hidden on the narrowest phones so the button fits the form at 320px. */}
+              <MessageCircle size={18} aria-hidden className="hidden min-[360px]:block" /> Send on WhatsApp
             </>
           ) : (
             "Send enquiry"
