@@ -10,7 +10,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   }, [error]);
 
   return (
-    <main id="main" className="flex min-h-[70svh] items-center bg-canvas pb-20 pt-[calc(var(--header-height)+3rem)]">
+    <main id="main" className="theme-dark flex min-h-[70svh] items-center bg-void pb-20 pt-[calc(var(--header-height)+3rem)]">
       <Container>
         <p className="label text-ink-muted">Something went wrong</p>
         <h1 className="mt-5 max-w-2xl text-display-md text-ink">Sorry — this page hit an error.</h1>

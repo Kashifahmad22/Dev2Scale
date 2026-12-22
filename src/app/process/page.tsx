@@ -15,7 +15,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Our Process — Discover, Strategize, Build, Launch, Optimize",
+  title: "Our Process — Discover, Design, Build, Launch, Optimize",
   description:
     "How a Dev2Scale project runs: a free discovery call, a written proposal with fixed scope, milestone-based build, a tested launch and ongoing optimisation.",
   path: "/process",
@@ -44,19 +44,19 @@ export default function ProcessPage() {
         accent="to a working system."
         intro="The same process for a website, an automation or a campaign. It’s designed so you always know what’s happening, what you’re approving and what you’re paying for."
         actions={
-          <Button href="/contact" size="lg">
+          <Button href="/contact" size="lg" variant="ember">
             {primaryCta.label}
           </Button>
         }
         aside={
           <figure aria-label="Illustration: a project view showing completed steps and a design waiting for the client’s approval">
             <ProjectTracker />
-            <figcaption className="label mt-4 text-ink-muted">Illustration · a project mid-build, fictional client</figcaption>
+            <figcaption className="label mt-4 text-white/70">Illustration · a project mid-build, fictional client</figcaption>
           </figure>
         }
       />
       <Section tone="canvas" spacing="compact">
-        <SectionHeading size="compact" index="01" eyebrow="The process" title="Discover → Strategize → Build →" accent="Launch → Optimize." />
+        <SectionHeading size="compact" index="01" eyebrow="The process" title="Discover → Design → Build →" accent="Launch → Optimize." />
         <ProcessSteps />
       </Section>
       <Section tone="paper" spacing="compact">

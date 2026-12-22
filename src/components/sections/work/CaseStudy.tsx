@@ -4,7 +4,6 @@ import { Container } from "@/components/ui/Container";
 import { PhoneFrame, StatusTag } from "@/components/ui/DeviceFrame";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import type { Decision, Figure, ProjectSummary, Shot } from "@/data/work";
-import { cn } from "@/lib/utils";
 
 /** Shared parts of the client case studies (/work/gharbeyond, psh-sarees, patna-fashion). */
 
@@ -14,7 +13,6 @@ export function CaseHero({
   title,
   accent,
   badge,
-  tone = "light",
   children,
   visual,
 }: {
@@ -24,41 +22,32 @@ export function CaseHero({
   accent: string;
   /** Status pill beside the client tag, e.g. "Built · launching soon". */
   badge?: string;
-  tone?: "light" | "dark";
   /** Links or the reported result, under the intro. */
   children?: React.ReactNode;
   visual: React.ReactNode;
 }) {
-  const dark = tone === "dark";
   return (
-    <section
-      className={cn(
-        "relative overflow-hidden pb-12 pt-[calc(var(--header-height)+2rem)] lg:pb-16",
-        dark ? "bg-night text-white" : "bg-canvas text-ink",
-      )}
-    >
+    <section className="theme-dark relative overflow-hidden bg-void pb-12 pt-[calc(var(--header-height)+2rem)] lg:pb-16">
       <div
         aria-hidden
-        className={cn(
-          "pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]",
-          dark ? "grid-paper-dark" : "grid-paper",
-        )}
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(38%_60%_at_0%_100%,rgba(250,90,30,0.16),transparent_70%),radial-gradient(45%_60%_at_100%_0%,rgba(7,87,242,0.24),transparent_70%)]"
       />
+      <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
       <Container className="relative">
-        <Breadcrumbs items={crumbs} tone={tone} />
+        <Breadcrumbs items={crumbs} tone="dark" />
         <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-6">
             <div className="flex flex-wrap items-center gap-3">
-              <StatusTag status={summary.status} tone={tone} />
+              <StatusTag status={summary.status} tone="dark" />
               {badge ? (
-                <span className="rounded-full border border-ember/40 px-3 py-1 text-xs font-medium text-ember">{badge}</span>
+                <span className="rounded border border-ember/40 px-3 py-1 text-xs font-medium text-ember">{badge}</span>
               ) : null}
             </div>
             <h1 className="mt-5 font-display text-display-lg font-semibold">
               {title}
-              <span className={cn("block text-display-sm", dark ? "text-white/70" : "text-ink-muted")}>{accent}</span>
+              <span className="block text-display-sm text-white/70">{accent}</span>
             </h1>
-            <p className={cn("mt-5 max-w-xl text-body", dark ? "text-white/75" : "text-ink-soft")}>{summary.dek}</p>
+            <p className="mt-5 max-w-xl text-body text-white/75">{summary.dek}</p>
             {children}
           </div>
           <div className="lg:col-span-6">{visual}</div>

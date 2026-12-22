@@ -83,7 +83,7 @@ export function EnquiryJourney() {
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-white/55">
           One enquiry, end to end
         </p>
-        <p className="rounded-full border border-white/15 px-2 py-0.5 text-xs text-white/60">
+        <p className="rounded border border-white/15 px-2 py-0.5 text-xs text-white/60">
           Illustration
         </p>
       </div>
@@ -254,10 +254,10 @@ function PresenceStage() {
           Gentle dental care, open till 9 pm.
         </p>
         <div className="mt-2.5 flex gap-1.5">
-          <span className="inline-flex h-6 items-center gap-1 rounded-full bg-accent px-2.5 text-xs font-medium text-white">
+          <span className="inline-flex h-6 items-center gap-1 rounded bg-accent px-2.5 text-xs font-medium text-white">
             <Phone size={9} aria-hidden /> Call
           </span>
-          <span className="inline-flex h-6 items-center gap-1 rounded-full border border-ink/15 px-2.5 text-xs font-medium">
+          <span className="inline-flex h-6 items-center gap-1 rounded border border-ink/15 px-2.5 text-xs font-medium">
             <MessageCircle size={9} aria-hidden /> WhatsApp
           </span>
         </div>

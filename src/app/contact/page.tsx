@@ -71,7 +71,7 @@ export default function ContactPage() {
                       {...(web ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="group flex items-center gap-4 py-5"
                     >
-                      <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full border border-strong text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                      <span className="flex h-11 w-11 flex-none items-center justify-center rounded border border-strong text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-white">
                         <Icon size={18} aria-hidden />
                       </span>
                       <span className="min-w-0">
@@ -94,7 +94,7 @@ export default function ContactPage() {
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex h-11 items-center gap-2 rounded-full border border-strong px-4 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+                        className="group inline-flex h-11 items-center gap-2 rounded border border-strong px-4 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
                       >
                         <Icon size={16} aria-hidden className="transition-transform duration-200 ease-clean group-hover:-translate-y-px" />
                         {label}

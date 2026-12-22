@@ -41,7 +41,7 @@ export function CaseNav({ chapters }: { chapters: ChapterLink[] }) {
                 href={`#${c.id}`}
                 aria-current={on ? "location" : undefined}
                 className={cn(
-                  "flex min-h-11 items-center gap-2.5 whitespace-nowrap text-sm font-medium transition-colors duration-200 max-lg:rounded-full max-lg:border max-lg:border-strong max-lg:px-4 lg:min-h-10 lg:border-l-2 lg:pl-4",
+                  "flex min-h-11 items-center gap-2.5 whitespace-nowrap text-sm font-medium transition-colors duration-200 max-lg:rounded max-lg:border max-lg:border-strong max-lg:px-4 lg:min-h-10 lg:border-l-2 lg:pl-4",
                   on ? "text-ink lg:border-accent" : "text-ink-muted hover:text-ink lg:border-ink/15",
                 )}
               >

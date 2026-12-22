@@ -52,15 +52,6 @@ const SCOPE_ACCENT: Record<ServiceSlug, string> = {
   "performance-marketing": "— before and after launch.",
 };
 
-/** Each service gets its own hero surface; automation-led pages go dark. */
-const HERO_TONE: Record<ServiceSlug, "canvas" | "paper" | "night"> = {
-  websites: "canvas",
-  ecommerce: "paper",
-  automation: "night",
-  "ai-systems": "night",
-  "performance-marketing": "canvas",
-};
-
 /** Full service page assembled from data/services.ts. */
 export function ServicePage({ slug }: { slug: ServiceSlug }) {
   const s = getService(slug);
@@ -71,10 +62,9 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
     { label: s.name, href: path },
   ];
   const isDemo = s.feature.startsWith("demo");
-  const heroDark = HERO_TONE[s.slug] === "night";
 
   // Light sections alternate canvas/paper in order; dark (demo) sections sit outside the rhythm.
-  let light = HERO_TONE[s.slug] === "paper" ? 1 : 0;
+  let light = 1;
   const nextTone = (): SectionTone => (light++ % 2 === 0 ? "paper" : "canvas");
   let count = 0;
   const nextIndex = () => String(++count).padStart(2, "0");
@@ -140,7 +130,6 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         ]}
       />
       <PageHero
-        tone={HERO_TONE[s.slug]}
         wideAside
         breadcrumbs={crumbs}
         eyebrow={s.hero.eyebrow}
@@ -149,15 +138,15 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         intro={s.hero.intro}
         actions={
           <>
-            <Button href={`/contact?need=${s.slug}`} size="lg" variant={heroDark ? "inverse" : "primary"}>
+            <Button href={`/contact?need=${s.slug}`} size="lg" variant="ember">
               {primaryCta.label}
             </Button>
-            <Button href={isDemo ? "#demo" : "#scope"} size="lg" variant={heroDark ? "outline-inverse" : "secondary"}>
+            <Button href={isDemo ? "#demo" : "#scope"} size="lg" variant="outline-inverse">
               {isDemo ? "Try the demo" : "See what’s included"}
             </Button>
           </>
         }
-        aside={<ServiceHeroVisual slug={s.slug} dark={heroDark} />}
+        aside={<ServiceHeroVisual slug={s.slug} dark />}
       />
 
       {blocks}
@@ -201,7 +190,7 @@ function BuildShowcase({
           <p className="mt-4 text-xl font-medium leading-snug text-ink">{project.headline}</p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {project.capabilities.map((c) => (
-              <li key={c} className="rounded-full border border-ink/15 px-3 py-1 text-sm text-ink-soft">
+              <li key={c} className="rounded border border-ink/15 px-3 py-1 text-sm text-ink-soft">
                 {c}
               </li>
             ))}

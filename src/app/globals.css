@@ -3,21 +3,54 @@
 @tailwind utilities;
 
 /*
- * Dev2Scale design system — "Warm editorial".
- * CSS-variable mirror of tailwind.config.ts. Edit tokens in both places.
+ * Dev2Scale design system: obsidian and cool white, lit by the logo.
+ * Themed values are RGB channels, read by tailwind.config.ts.
  */
+:root,
+.theme-light {
+  --c-canvas: 246 248 252;
+  --c-paper: 237 241 248;
+  --c-card: 255 255 255;
+  --c-ink: 7 13 31;
+  --c-ink-soft: 59 71 92;
+  --c-ink-muted: 71 85 105;
+  --c-accent-soft: 230 239 255;
+  --c-ember-soft: 255 238 230;
+  --c-success: 15 107 82;
+  --c-success-soft: 227 244 237;
+  --c-danger: 180 35 24;
+  --c-danger-soft: 253 236 234;
+  --c-warning: 133 77 14;
+  --c-warning-soft: 255 243 219;
+  --line: rgba(7, 13, 31, 0.1);
+  --line-strong: rgba(7, 13, 31, 0.24);
+}
+
+.theme-dark {
+  --c-canvas: 7 11 24;
+  --c-paper: 17 26 48;
+  --c-card: 13 20 38;
+  --c-ink: 248 250 252;
+  --c-ink-soft: 203 213 225;
+  --c-ink-muted: 148 163 184;
+  --c-accent-soft: 15 38 84;
+  --c-ember-soft: 62 24 12;
+  --c-success: 109 184 255;
+  --c-success-soft: 12 34 72;
+  --c-danger: 255 138 92;
+  --c-danger-soft: 62 24 12;
+  --c-warning: 255 168 31;
+  --c-warning-soft: 52 32 8;
+  --line: rgba(255, 255, 255, 0.11);
+  --line-strong: rgba(255, 255, 255, 0.26);
+}
+
+.theme-light,
+.theme-dark {
+  color: rgb(var(--c-ink));
+}
+
 :root {
-  --canvas: #faf8f4;
-  --paper: #f3f0e9;
-  --card: #ffffff;
-  --night: #070b1f;
-  --ink: #0b1533;
-  --ink-soft: #434c69;
-  --ink-muted: #4c546e;
-  --accent: #0b5fe8;
-  --ember: #ff8a2a;
-  --signal: #08788c;
-  --line: rgba(11, 21, 51, 0.1);
   --header-height: 4.5rem;
 }
 
@@ -35,15 +68,14 @@
   }
 
   body {
-    background-color: var(--canvas);
-    color: var(--ink);
-    font-feature-settings: "ss01", "cv11";
+    background-color: rgb(var(--c-canvas));
+    color: rgb(var(--c-ink));
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-display), system-ui, sans-serif;
+    font-family: var(--font-sans), system-ui, sans-serif;
     font-weight: 600;
     text-wrap: balance;
   }
@@ -53,14 +85,12 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid #1c93ff;
     outline-offset: 3px;
-    border-radius: 4px;
   }
 
   ::selection {
-    background-color: rgba(11, 95, 232, 0.16);
-    color: var(--ink);
+    background-color: rgba(28, 147, 255, 0.32);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -108,19 +138,11 @@
 
   /* Card/list item title — one size everywhere. */
   .title-item {
-    font-family: var(--font-display), system-ui, sans-serif;
+    font-family: var(--font-sans), system-ui, sans-serif;
     font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.025em;
     line-height: 1.25;
-  }
-
-  /* Serif italic accent inside display headings. */
-  .accent-serif {
-    font-family: var(--font-serif), Georgia, serif;
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.01em;
   }
 
   /* Animated underline for inline text links. */
@@ -140,6 +162,10 @@
   .field {
     @apply block w-full rounded-lg border border-strong bg-card px-3.5 text-base text-ink transition-colors placeholder:text-ink-muted/70 hover:border-ink/40 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper;
   }
+  /* Hairline variant: one rule under the text (contact finale). */
+  .field-line {
+    @apply rounded-none border-0 border-b border-strong bg-transparent px-0 focus:ring-0;
+  }
   .field[aria-invalid="true"] {
     @apply border-danger focus:ring-danger/20;
   }
@@ -149,8 +175,8 @@
   /* Fine paper grid used behind illustrative compositions. */
   .grid-paper {
     background-image:
-      linear-gradient(rgba(11, 21, 51, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(11, 21, 51, 0.045) 1px, transparent 1px);
+      linear-gradient(rgba(7, 13, 31, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(7, 13, 31, 0.045) 1px, transparent 1px);
     background-size: 32px 32px;
   }
 
@@ -161,4 +187,93 @@
     background-size: 40px 40px;
   }
 
+  /* On dark, brand text steps up to the shade that reads. */
+  .theme-dark .text-accent,
+  .theme-dark .text-signal {
+    color: #6db8ff;
+  }
+  .theme-dark .text-ember {
+    color: #ff8a5c;
+  }
+  .theme-dark .theme-light .text-accent {
+    color: #0757f2;
+  }
+
+  /* 1px outlined display word; the fill stays for forced-colours users. */
+  @media (min-width: 640px) {
+    .text-outline {
+      font-family: var(--font-outline), var(--font-sans), sans-serif;
+      -webkit-text-fill-color: rgba(248, 250, 252, 0.08);
+      -webkit-text-stroke: 1.5px rgba(248, 250, 252, 0.95);
+    }
+  }
+  @media (forced-colors: active) {
+    .text-outline {
+      -webkit-text-fill-color: currentColor;
+    }
+  }
+}
+
+/*
+ * Arc dial (home/ArcDial). `--p` is the current step, 0 to 4, set by
+ * home/DialDriver from the scroll position. The default is a plain numbered
+ * list: phones, reduced motion and no-JS visitors get that.
+ */
+@media (min-width: 768px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .dial {
+    height: 330vh;
+  }
+  .dial .dial-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: calc(var(--header-height) + 0.875rem) 0 0;
+    overflow: hidden;
+  }
+  .dial-arc {
+    display: block;
+  }
+  .dial-cards {
+    position: absolute;
+    inset: 0;
+    display: block;
+    max-width: none;
+  }
+  .dial-card {
+    --d: calc(var(--i) - var(--p, 0));
+    position: absolute;
+    left: calc(50% - 12rem);
+    top: max(16.25rem, 50svh - 11rem);
+    width: 24rem;
+    height: min(29rem, 100svh - 17.75rem);
+    transform-origin: 50% 125rem;
+    transform: rotate(calc(var(--d) * 14deg));
+    will-change: transform;
+  }
+  .dial .dial-numeral {
+    font-size: 15rem;
+  }
+  /* The step in the centre lights up; the rest stay obsidian. */
+  .dial .dial-top {
+    background-color: #070d1f;
+  }
+  .dial-lit {
+    display: block;
+    opacity: calc(1 - 2 * max(var(--d), -1 * var(--d)));
+  }
+  .dial-ticks {
+    transform-box: view-box;
+    transform-origin: 50% 2320px;
+    transform: rotate(calc(var(--p, 0) * -14deg));
+  }
+}
+
+/* Room for the fuller explanation on taller screens. */
+@media (min-width: 768px) and (min-height: 820px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .dial .dial-summary {
+    display: none;
+  }
+  .dial .dial-detail {
+    display: block;
+  }
 }

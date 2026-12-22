@@ -13,12 +13,12 @@ const links = [
 
 export default function NotFound() {
   return (
-    <main id="main" className="relative flex min-h-[80svh] items-center overflow-hidden bg-canvas pb-20 pt-[calc(var(--header-height)+3rem)]">
-      <div aria-hidden className="grid-paper pointer-events-none absolute inset-0 [mask-image:radial-gradient(60%_60%_at_50%_40%,black,transparent_80%)]" />
+    <main id="main" className="theme-dark relative flex min-h-[80svh] items-center overflow-hidden bg-void pb-20 pt-[calc(var(--header-height)+3rem)]">
+      <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(60%_60%_at_50%_40%,black,transparent_80%)]" />
       <Container className="relative">
         <Eyebrow index="404">Page not found</Eyebrow>
         <h1 className="mt-6 max-w-3xl text-display-lg text-ink">
-          This page didn’t make it <span className="accent-serif text-accent">to launch.</span>
+          This page didn’t make it <span className="text-accent">to launch.</span>
         </h1>
         <p className="mt-6 max-w-xl text-lg text-ink-soft">
           The link may be old or mistyped. Here are the places most people are looking for.

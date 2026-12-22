@@ -34,7 +34,7 @@ export function ConnectedParts({ className }: { className?: string }) {
         })}
       </ul>
       <div className="mx-auto my-3 h-8 w-px bg-ink/25 sm:ml-[calc(50%-2rem)]" />
-      <div className="rounded-xl bg-night p-4 text-white sm:ml-16">
+      <div className="rounded-xl border border-brand-sky/40 bg-[#081634] p-4 text-white sm:ml-16">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal-bright">Connected</p>
         <p className="mt-1.5 text-[0.9375rem] font-medium leading-snug">
           One record of every customer — from the ad they saw to the reply they got and the sale.

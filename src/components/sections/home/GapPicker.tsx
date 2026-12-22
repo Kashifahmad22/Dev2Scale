@@ -12,7 +12,7 @@ const NOT_SURE = "Not sure yet";
  * The six gaps as choices, all visible at every width. Picking one starts the
  * enquiry form's message in the visitor's terms; they can edit everything.
  */
-export function GapPicker() {
+export function GapPicker({ index, className }: { index: string; className?: string }) {
   const [picked, setPicked] = useState<string | null>(null);
 
   function pick(label: string) {
@@ -26,8 +26,11 @@ export function GapPicker() {
   }
 
   return (
-    <fieldset className="min-w-0">
-      <legend className="text-support font-medium text-white">Which gap sounds like your business?</legend>
+    <fieldset className={cn("min-w-0", className)}>
+      <legend className="text-sm font-medium text-white">
+        <span aria-hidden className="mr-2 font-mono text-xs text-brand-orange">[{index}]</span>
+        Which problem sounds like yours? <span className="font-normal text-white/65">(optional)</span>
+      </legend>
       <div className="mt-3 flex flex-wrap gap-2">
         {[...homeGaps.map((g) => g.short), NOT_SURE].map((label) => {
           const on = picked === label;
@@ -38,9 +41,9 @@ export function GapPicker() {
               aria-pressed={on}
               onClick={() => pick(label)}
               className={cn(
-                "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-sm transition-colors duration-200 sm:px-4",
+                "inline-flex min-h-11 items-center gap-1.5 rounded border px-3.5 text-sm transition-colors duration-200 sm:px-4",
                 "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-bright",
-                on ? "border-white bg-white text-ink" : "border-white/25 text-white/85 hover:border-white/60 hover:text-white",
+                on ? "border-white bg-white text-obsidian" : "border-white/25 text-white/85 hover:border-white/60 hover:text-white",
               )}
             >
               {on ? <Check size={14} strokeWidth={3} aria-hidden /> : null}
@@ -49,17 +52,9 @@ export function GapPicker() {
           );
         })}
       </div>
-      <p className={cn("mt-2 text-sm text-white/70", !picked && "max-sm:sr-only")} aria-live="polite">
-        {picked ? "We’ve started your message. Add a line or two in your own words." : "Pick one to start your message, or just write to us."}
+      <p className={cn("mt-2 text-sm text-white/70", !picked && "sr-only")} aria-live="polite">
+        {picked ? "We’ve started your message. Add a line or two in your own words." : ""}
       </p>
-      {picked ? (
-        <a
-          href="#field-message"
-          className="inline-flex min-h-11 items-center text-sm font-medium text-signal-bright underline-offset-4 hover:underline lg:hidden"
-        >
-          Continue to your message ↓
-        </a>
-      ) : null}
     </fieldset>
   );
 }

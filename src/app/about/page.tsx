@@ -43,14 +43,14 @@ export default function AboutPage() {
         accent="that usually work alone."
         intro={`${siteConfig.name} combines web development, automation and performance marketing for D2C brands, growing SMEs and ambitious service businesses — primarily in India, and open to clients anywhere. Our view is simple: the website, the inbox and the ad account are usually built by different people who never talk to each other, and the business loses customers in between.`}
         actions={
-          <Button href="/contact" size="lg">
+          <Button href="/contact" size="lg" variant="ember">
             {primaryCta.label}
           </Button>
         }
         aside={
           <figure aria-label="Illustration: a website, a WhatsApp inbox and an ad account joined into one customer record">
             <ConnectedParts />
-            <figcaption className="label mt-4 text-ink-muted">Illustration · what we connect</figcaption>
+            <figcaption className="label mt-4 text-white/70">Illustration · what we connect</figcaption>
           </figure>
         }
       />

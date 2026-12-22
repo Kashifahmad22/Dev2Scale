@@ -12,29 +12,22 @@ import "./globals.css";
 // Fonts are self-hosted (latin subset, SIL Open Font License) so builds never
 // depend on fetching from Google Fonts, which intermittently failed on deploy.
 
-// Display: a characterful grotesque for headings.
-const display = localFont({
-  src: "./fonts/bricolage-grotesque-latin-var.woff2",
-  weight: "200 800",
-  variable: "--font-display",
-  display: "swap",
-});
-
-// Editorial accent: serif italic for one phrase per heading.
-const serif = localFont({
-  src: "./fonts/instrument-serif-latin-400-italic.woff2",
-  weight: "400",
-  style: "italic",
-  variable: "--font-serif",
-  display: "swap",
-  preload: false, // Only used in closing moments, far below the first screen.
-});
-
+// Everything you read: Inter Tight, one variable file for headings and body.
 const sans = localFont({
-  src: "./fonts/inter-latin-var.woff2",
-  weight: "100 900",
+  src: "./fonts/inter-tight-latin-var.woff2",
+  weight: "400 800",
   variable: "--font-sans",
   display: "swap",
+});
+
+// One outlined display word. A static cut, because a variable font's outlines
+// show the overlaps between strokes.
+const outline = localFont({
+  src: "./fonts/inter-tight-latin-700-outline.woff2",
+  weight: "700",
+  variable: "--font-outline",
+  display: "swap",
+  preload: false,
 });
 
 // Brand: the logo wordmark's geometric sans. Wordmark only (Logo component).
@@ -74,7 +67,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF8F4",
+  themeColor: "#03050C",
   width: "device-width",
   initialScale: 1,
 };
@@ -83,7 +76,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en-IN"
-      className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable} ${brand.variable}`}
+      className={`${sans.variable} ${outline.variable} ${mono.variable} ${brand.variable}`}
     >
       <body className="bg-canvas font-sans text-ink antialiased">
         <JsonLd data={[organizationSchema(), websiteSchema()]} />

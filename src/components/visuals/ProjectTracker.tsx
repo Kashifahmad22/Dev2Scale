@@ -37,7 +37,7 @@ export function ProjectTracker({ className }: { className?: string }) {
                   <span className={cn("text-[0.8125rem] font-semibold", status === "next" ? "text-ink-muted" : "text-ink")}>{step.title}</span>
                   <span
                     className={cn(
-                      "rounded-full px-2 py-0.5 text-xs font-semibold",
+                      "rounded px-2 py-0.5 text-xs font-semibold",
                       status === "done" && "bg-paper text-ink-soft",
                       status === "current" && "bg-accent text-white",
                       status === "next" && "text-ink-muted",

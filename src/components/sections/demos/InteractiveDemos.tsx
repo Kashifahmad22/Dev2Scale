@@ -80,7 +80,7 @@ export function InteractiveDemos({
                 onClick={() => setActive(d.id)}
                 onKeyDown={(e) => onKeyDown(e, i)}
                 className={cn(
-                  "flex flex-none items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition-colors",
+                  "flex flex-none items-center gap-2 rounded border px-4 py-2.5 text-sm font-medium transition-colors",
                   dark
                     ? selected
                       ? "border-white bg-white text-ink"

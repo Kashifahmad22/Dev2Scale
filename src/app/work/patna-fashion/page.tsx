@@ -59,7 +59,6 @@ export default function PatnaFashionPage() {
       <CaseHero
         crumbs={crumbs}
         summary={s}
-        tone="dark"
         title="Patna Fashion"
         accent="A festive campaign built to make the phone ring."
         visual={

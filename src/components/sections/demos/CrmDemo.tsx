@@ -114,7 +114,7 @@ export function CrmDemo() {
                   <span
                     className={cn(
                       "mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full",
-                      ok ? "bg-signal text-white" : failed ? "bg-danger text-white" : "bg-ink/10 text-ink-muted",
+                      ok ? "bg-signal text-white" : failed ? "bg-danger text-obsidian" : "bg-ink/10 text-ink-muted",
                     )}
                   >
                     {ok ? <Check size={12} aria-hidden /> : failed ? <X size={12} aria-hidden /> : active ? <Loader2 size={12} className="animate-spin" aria-hidden /> : null}
@@ -146,13 +146,13 @@ export function CrmDemo() {
                       <td className="px-3 py-2 text-ink">{submitted.name}</td>
                       <td className="px-3 py-2 text-ink-soft">{submitted.interest}</td>
                       <td className="px-3 py-2">
-                        <span className="rounded-full bg-accent-soft px-2 py-0.5 text-accent">New</span>
+                        <span className="rounded bg-accent-soft px-2 py-0.5 text-accent">New</span>
                       </td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <div className="flex gap-2.5 rounded-lg bg-[#EFEAE2] p-3">
+              <div className="theme-light flex gap-2.5 rounded-lg bg-[#EFEAE2] p-3">
                 <MessageCircle size={16} className="mt-0.5 flex-none text-[#0B6B3A]" aria-hidden />
                 <p className="text-xs leading-relaxed text-ink">
                   <span className="font-semibold">To customer:</span> Hi {first}, thanks for your enquiry about the{" "}

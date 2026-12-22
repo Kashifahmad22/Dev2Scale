@@ -1,73 +1,68 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Button, TextLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { HeroStage } from "@/components/sections/home/HeroStage";
+import { MarkPoster } from "@/components/visuals/MarkPoster";
 import { primaryCta } from "@/config/site";
 import { heroContent, heroPillars } from "@/data/home";
 import { cn } from "@/lib/utils";
 
-const BAR = { build: "bg-accent-bright", automate: "bg-signal-bright", grow: "bg-ember-bright" } as const;
-
 /**
- * Hero, built for a ten-second read: the line, what we build and for whom,
- * one main action, and the three pillars in plain words. All of it fits the
- * first screen on a phone and a laptop. Nothing moves.
+ * Hero, built for a ten-second read: what we build, for whom, one main action,
+ * three pillars, all inside the first screen. The headline is plain HTML at
+ * full opacity; the glass mark sits behind it and its middle line is outlined
+ * so the glass shows through.
  */
 export function Hero() {
-  const lines = heroContent.headline;
   return (
-    <section className="relative overflow-hidden bg-night text-white">
-      {/* Brand light, from the logo: ember rising bottom-left, electric blue top-right. */}
+    <section className="relative flex min-h-[min(100svh,60rem)] flex-col overflow-hidden bg-void text-white">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(42%_55%_at_0%_100%,rgba(250,90,30,0.20),transparent_70%),radial-gradient(40%_45%_at_100%_0%,rgba(28,147,255,0.14),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(46%_60%_at_0%_100%,rgba(250,90,30,0.26),transparent_70%),radial-gradient(50%_60%_at_100%_0%,rgba(7,87,242,0.34),transparent_70%)]"
       />
       <div
         aria-hidden
-        className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_70%_30%,black,transparent_85%)]"
+        className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(75%_75%_at_50%_45%,black,transparent_90%)]"
       />
-      <Container className="relative pt-[calc(var(--header-height)+0.75rem)] sm:pt-[calc(var(--header-height)+2.5rem)] lg:pt-[calc(var(--header-height)+6.5rem)]">
-        <p className="text-sm font-medium text-white/75">{heroContent.eyebrow}</p>
+      <Container className="relative flex flex-1 flex-col pt-[calc(var(--header-height)+0.5rem)]">
+        <div className="relative flex flex-1 flex-col items-center justify-center py-5 text-center sm:py-8">
+          <div className="relative w-full">
+            <HeroStage className="absolute left-1/2 top-0 h-48 w-full -translate-x-1/2 -translate-y-1/2 sm:top-1/2 sm:h-[150%] sm:w-[112%] lg:h-[180%] lg:w-[84rem] lg:-translate-y-[54%]">
+              <div className="w-[17rem] sm:w-[min(100%,58rem)] [transform:perspective(900px)_rotateX(8deg)_rotateY(-12deg)]">
+                <MarkPoster className="h-auto w-full" />
+              </div>
+            </HeroStage>
+            <p className="label relative pt-24 text-white/80 sm:pt-0">{heroContent.eyebrow}</p>
+            <h1 className="relative mt-4 text-[clamp(2.625rem,0.7rem+8.2vw,8.25rem)] font-bold leading-[0.94] tracking-[-0.045em] [text-shadow:0_2px_28px_rgba(3,5,12,0.65)] sm:mt-6">
+              {heroContent.headline.map((line, i) => (
+                <span key={line} className={cn("block", i === 1 && "text-outline sm:tracking-[0.005em] sm:[text-shadow:none]")}>
+                  {line}{" "}
+                </span>
+              ))}
+            </h1>
+          </div>
 
-        <div className="mt-3 grid gap-4 sm:mt-5 sm:gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <h1 className="font-display text-[clamp(2.375rem,1rem+5vw,5.375rem)] font-semibold leading-[0.96] tracking-[-0.045em] max-[359px]:text-[2.125rem] lg:col-span-7">
-            {lines.map((line, i) => (
-              <span key={line} className={cn("block", i === lines.length - 1 ? "text-white/65" : "text-white")}>
-                {line}{" "}
-              </span>
-            ))}
-          </h1>
-
-          <div className="lg:col-span-5 lg:pb-2">
-            <p className="max-w-[34rem] text-body text-white/85 sm:text-lead">{heroContent.intro}</p>
-            <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-3">
-              <Button href={primaryCta.href} size="lg" variant="inverse">
-                {primaryCta.label}
-              </Button>
-              <Button href={heroContent.secondaryCta.href} size="lg" variant="outline-inverse">
-                {heroContent.secondaryCta.label}
-              </Button>
-            </div>
+          <p className="relative mt-7 max-w-[40rem] text-body text-white/85 sm:mt-10 sm:text-lead">{heroContent.intro}</p>
+          <div className="relative mt-5 flex flex-wrap items-center justify-center gap-x-7 gap-y-1 sm:mt-7">
+            <Button href={primaryCta.href} size="lg" variant="ember">
+              {primaryCta.label}
+            </Button>
+            <TextLink href={heroContent.secondaryCta.href} tone="light" className="min-h-11">
+              {heroContent.secondaryCta.label}
+            </TextLink>
           </div>
         </div>
 
-        <ul className="mt-6 grid border-t border-white/15 sm:mt-10 sm:grid-cols-3 lg:mt-20">
+        <ul className="relative grid grid-cols-3 border-t border-line-dark">
           {heroPillars.map((p, i) => (
-            <li
-              key={p.id}
-              className={cn("relative border-white/10 max-sm:border-t max-sm:first:border-t-0", i > 0 && "sm:border-l sm:pl-6")}
-            >
-              <span aria-hidden className={cn("absolute max-sm:inset-y-3 max-sm:left-0 max-sm:w-[3px] sm:top-[-2px] sm:h-[3px] sm:w-10", BAR[p.id])} />
+            <li key={p.id} className={cn("border-line-dark", i > 0 && "border-l")}>
               <Link
                 href={p.href}
                 prefetch={false}
-                className="group flex h-full items-center justify-between gap-3 py-2.5 max-sm:pl-4 sm:items-start sm:py-6 sm:pr-5"
+                className={cn("group block h-full py-3.5 pr-2 sm:py-5", i > 0 && "pl-3 sm:pl-6")}
               >
-                <span>
-                  <span className="block font-display text-lg font-semibold sm:text-2xl">{p.label}</span>
-                  <span className="block text-sm leading-snug text-white/75 sm:mt-1.5 sm:max-w-[34ch] sm:text-support">{p.line}</span>
-                </span>
-                <ArrowRight size={16} aria-hidden className="flex-none text-white/50 transition-colors group-hover:text-white sm:mt-2" />
+                <span className="block text-base font-semibold tracking-[-0.02em] sm:text-xl">{p.label}</span>
+                <span className="mt-0.5 block text-xs leading-snug text-white/75 transition-colors group-hover:text-white sm:text-support">{p.line}</span>
               </Link>
             </li>
           ))}

@@ -31,7 +31,7 @@ export function Footer() {
   const linkClass = "inline-block py-1.5 text-[0.9375rem] text-white/70 transition-colors hover:text-white";
 
   return (
-    <footer className="border-t border-line-dark bg-night text-white/70">
+    <footer className="border-t border-line-dark bg-void text-white/70">
       <Container className="py-7 lg:py-12">
         <div className="grid grid-cols-2 gap-x-8 gap-y-5 lg:grid-cols-12">
           <div className="col-span-2 lg:col-span-4">
@@ -46,7 +46,7 @@ export function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/75 transition-colors duration-200 hover:border-white/50 hover:text-white"
+                      className="flex h-11 w-11 items-center justify-center rounded border border-white/15 text-white/75 transition-colors duration-200 hover:border-white/50 hover:text-white"
                     >
                       <Icon size={17} aria-hidden />
                     </a>

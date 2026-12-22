@@ -42,7 +42,7 @@ export function CampaignBoard({ className, bare = false }: { className?: string;
               <div className="relative aspect-[16/9] bg-[#EFE6DA] sm:aspect-[4/3]">
                 <div className="absolute inset-x-6 bottom-0 top-8 rounded-t-[2rem] bg-[#D9C3A5]" />
                 <div className="absolute inset-x-10 bottom-0 h-1/3 rounded-t-xl bg-[#B98E63]" />
-                <div className="absolute left-3 top-3 rounded-full bg-white/90 px-2 py-0.5 text-xs font-medium text-ink">
+                <div className="absolute left-3 top-3 rounded bg-white/90 px-2 py-0.5 text-xs font-medium text-ink">
                   Handwoven in Jaipur
                 </div>
               </div>
@@ -76,7 +76,7 @@ export function CampaignBoard({ className, bare = false }: { className?: string;
               {DECISIONS.map((d) => (
                 <li key={d.ad} className="flex items-center justify-between gap-3 py-2">
                   <span className="truncate text-xs text-ink">{d.ad}</span>
-                  <span className={cn("flex-none rounded-full px-2 py-0.5 text-xs font-semibold", d.tone)}>{d.tag}</span>
+                  <span className={cn("flex-none rounded px-2 py-0.5 text-xs font-semibold", d.tone)}>{d.tag}</span>
                 </li>
               ))}
             </ul>

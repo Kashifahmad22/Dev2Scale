@@ -30,7 +30,7 @@ export function WorkGrid({ cards }: { cards: WorkCard[] }) {
               aria-pressed={on}
               onClick={() => setFilter(f)}
               className={cn(
-                "min-h-11 flex-none rounded-full border px-4 text-sm font-medium transition-colors duration-200",
+                "min-h-11 flex-none rounded border px-4 text-sm font-medium transition-colors duration-200",
                 on ? "border-ink bg-ink text-white" : "border-strong text-ink hover:border-ink",
               )}
             >

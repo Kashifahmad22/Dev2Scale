@@ -1,7 +1,7 @@
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
 
-export type SectionTone = "canvas" | "paper" | "night" | "card";
+export type SectionTone = "canvas" | "paper" | "night" | "void" | "card";
 
 interface SectionProps {
   children: React.ReactNode;
@@ -22,6 +22,7 @@ const TONES: Record<SectionTone, string> = {
   paper: "bg-paper text-ink",
   card: "bg-card text-ink",
   night: "bg-night text-white",
+  void: "bg-void text-white",
 };
 
 /** Standard section shell: tone background + vertical rhythm + container. */
@@ -46,7 +47,7 @@ export function Section({
         spacing === "default" && "py-section",
         spacing === "tight" && "py-section-tight",
         spacing === "compact" && "py-7 lg:py-[3.25rem]",
-        divider && (tone === "night" ? "border-t border-line-dark" : "border-t"),
+        divider && (tone === "night" || tone === "void" ? "border-t border-line-dark" : "border-t"),
         id && "scroll-mt-20",
         className,
       )}

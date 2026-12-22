@@ -41,7 +41,7 @@ export function CaseStudyFeature({
               {metric.value}
             </p>
             <p className="mt-3 text-lg text-white/85">{metric.label}</p>
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1 text-xs text-white/75">
+            <p className="mt-4 inline-flex items-center gap-2 rounded border border-white/20 px-3 py-1 text-xs text-white/75">
               <Info size={13} aria-hidden />
               {evidenceLabels[metric.evidence]} · {metric.note}
             </p>

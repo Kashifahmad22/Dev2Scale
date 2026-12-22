@@ -45,7 +45,7 @@ export function ScreenGallery({ steps, url, source, id }: { steps: WalkthroughSt
               tabIndex={on ? 0 : -1}
               onClick={() => setActive(i)}
               className={cn(
-                "inline-flex min-h-11 flex-none items-center gap-2 rounded-full border px-4 text-sm font-medium capitalize transition-colors duration-200",
+                "inline-flex min-h-11 flex-none items-center gap-2 rounded border px-4 text-sm font-medium capitalize transition-colors duration-200",
                 on ? "border-ink bg-ink text-white" : "border-strong text-ink-soft hover:border-ink hover:text-ink",
               )}
             >
