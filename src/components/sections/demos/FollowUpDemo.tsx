@@ -19,8 +19,8 @@ export function FollowUpDemo() {
             <label
               key={opt.label}
               className={cn(
-                "cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent",
-                choice === i ? "bg-ink text-white" : "text-ink-soft hover:text-ink",
+                "cursor-pointer rounded px-3.5 py-1.5 text-sm font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent",
+                choice === i ? "bg-white text-obsidian" : "text-ink-soft hover:text-ink",
               )}
             >
               <input type="radio" name="reply-day" className="sr-only" checked={choice === i} onChange={() => setChoice(i)} />

@@ -1,13 +1,11 @@
-import { FinalCTA } from "@/components/sections/FinalCTA";
-import { ConnectedSystems } from "@/components/sections/home/ConnectedSystems";
+import { ArcDial } from "@/components/sections/home/ArcDial";
+import { BeforeAfter } from "@/components/sections/home/BeforeAfter";
+import { ContactFinale } from "@/components/sections/home/ContactFinale";
 import { DemoTeaser } from "@/components/sections/home/DemoTeaser";
-import { FounderSnapshot } from "@/components/sections/home/FounderSnapshot";
-import { Gaps } from "@/components/sections/home/Gaps";
 import { Hero } from "@/components/sections/home/Hero";
-import { HowWeWork } from "@/components/sections/home/HowWeWork";
+import { OneSystem } from "@/components/sections/home/OneSystem";
 import { SelectedWork } from "@/components/sections/home/SelectedWork";
 import { siteConfig } from "@/config/site";
-import { homeCta } from "@/data/home";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -18,21 +16,17 @@ export const metadata = buildMetadata({
   path: "/",
 });
 
-/**
- * Seven sections in three colour arcs: night (hero) → light (gaps) → night
- * (systems) → light (work, demo, how we work) → paper into night (founder, CTA).
- */
+/** Seven sections: dark (hero, before/after, system) → light (work) → dark (demo) → light (process) → dark (contact). */
 export default function HomePage() {
   return (
     <main id="main">
       <Hero />
-      <Gaps />
-      <ConnectedSystems />
+      <BeforeAfter />
+      <OneSystem />
       <SelectedWork />
       <DemoTeaser />
-      <HowWeWork />
-      <FounderSnapshot />
-      <FinalCTA quickForm {...homeCta} />
+      <ArcDial />
+      <ContactFinale />
     </main>
   );
 }

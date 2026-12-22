@@ -14,7 +14,7 @@ interface PageHeroProps {
   aside?: React.ReactNode;
   /** Slim facts row under the actions, e.g. price and basis. */
   facts?: { label: string; value: string }[];
-  /** Surface: canvas (default), paper, or night for automation-led pages. */
+  /** Surface: night by default; canvas and paper for text-only pages. */
   tone?: "canvas" | "paper" | "night";
   /** Give the aside half the width (large product visuals). */
   wideAside?: boolean;
@@ -33,7 +33,7 @@ export function PageHero({
   actions,
   aside,
   facts,
-  tone = "canvas",
+  tone = "night",
   wideAside = false,
   compact = false,
   className,
@@ -44,7 +44,7 @@ export function PageHero({
       className={cn(
         "relative overflow-hidden pt-[calc(var(--header-height)+2rem)]",
         compact ? "pb-10 lg:pb-14" : "pb-14 lg:pb-[4.5rem]",
-        dark ? "bg-night text-white" : cn("border-b", tone === "paper" ? "bg-paper" : "bg-canvas"),
+        dark ? "bg-void text-white" : cn("border-b", tone === "paper" ? "bg-paper" : "bg-canvas"),
         className,
       )}
     >
@@ -57,6 +57,9 @@ export function PageHero({
             : "grid-paper [mask-image:linear-gradient(to_bottom,black,transparent_85%)]",
         )}
       />
+      {dark ? (
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(38%_60%_at_0%_100%,rgba(250,90,30,0.16),transparent_70%),radial-gradient(45%_60%_at_100%_0%,rgba(7,87,242,0.24),transparent_70%)]" />
+      ) : null}
       <Container className="relative">
         {breadcrumbs ? <Breadcrumbs items={breadcrumbs} tone={dark ? "dark" : "light"} /> : null}
         <div className={cn(compact ? "mt-7" : "mt-8 sm:mt-10", aside ? "lg:grid lg:grid-cols-12 lg:items-center lg:gap-12" : null)}>

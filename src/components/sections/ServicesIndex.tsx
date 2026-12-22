@@ -49,7 +49,7 @@ export function ServicesIndex({ headingLevel = "h3" }: { headingLevel?: "h2" | "
 
 function ArrowCircle() {
   return (
-    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-strong text-ink transition-all duration-300 ease-clean group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+    <span className="flex h-10 w-10 items-center justify-center rounded border border-strong text-ink transition-all duration-300 ease-clean group-hover:border-accent group-hover:bg-accent group-hover:text-white">
       <ArrowUpRight size={18} aria-hidden />
     </span>
   );

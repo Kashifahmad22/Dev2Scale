@@ -5,13 +5,13 @@ import { pillarStyles } from "@/lib/pillars";
 import { cn } from "@/lib/utils";
 
 /** The three unpriced engagement models. Investment is agreed in a written proposal. */
-export function EngagementModels({ headingLevel: Heading = "h3", className }: { headingLevel?: "h3" | "h4"; className?: string }) {
+export function EngagementModels({ className }: { className?: string }) {
   return (
     <ul className={cn("grid gap-3 lg:grid-cols-3 lg:gap-5", className)}>
       {engagementModels.map((m) => (
         <li key={m.id} className="relative flex flex-col overflow-hidden rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-6">
           <span aria-hidden className={cn("absolute inset-x-0 top-0 h-[3px]", pillarStyles[m.pillar].dot)} />
-          <Heading className="font-display text-xl font-semibold tracking-[-0.015em] text-ink max-sm:pr-8">{m.name}</Heading>
+          <h3 className="font-display text-xl font-semibold tracking-[-0.015em] text-ink max-sm:pr-8">{m.name}</h3>
           <p className="mt-1 text-sm text-ink-muted max-sm:hidden">{m.suits}</p>
           <p className="mt-1 text-support text-ink-soft sm:mt-2">{m.summary}</p>
           <ul className="mt-3 space-y-1 text-sm text-ink max-lg:hidden">

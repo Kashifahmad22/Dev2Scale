@@ -66,7 +66,7 @@ export function WhatsAppDemo() {
     <DemoFrame title={business} meta="WhatsApp · you are the customer">
       <div className="grid gap-4 sm:grid-cols-5">
         <div className="overflow-hidden rounded-lg border sm:col-span-3">
-          <div ref={scroller} className="h-[19rem] space-y-2 overflow-y-auto bg-[#EFEAE2] p-3" aria-live="polite">
+          <div ref={scroller} className="theme-light h-[19rem] space-y-2 overflow-y-auto bg-[#EFEAE2] p-3" aria-live="polite">
             {messages.map((m, i) => (
               <div key={i} className={cn("flex", m.from === "user" ? "justify-end" : "justify-start")}>
                 <p
@@ -92,7 +92,7 @@ export function WhatsAppDemo() {
                     key={o.label}
                     type="button"
                     onClick={() => answer(o.label, o.score)}
-                    className="rounded-full border border-[#25D366]/50 bg-[#25D366]/10 px-3 py-1.5 text-sm font-medium text-[#0B6B3A] transition-colors hover:bg-[#25D366]/20"
+                    className="rounded border border-[#25D366]/50 bg-[#25D366]/10 px-3 py-1.5 text-sm font-medium text-[#6FE3A0] transition-colors hover:bg-[#25D366]/20"
                   >
                     {o.label}
                   </button>

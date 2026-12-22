@@ -4,6 +4,10 @@ The working reference for anyone changing the site. Tokens live in `tailwind.con
 (mirrored in `src/app/globals.css`). Rationale and audit: `DEV2SCALE_UI_UX_AUDIT.md`.
 Detailed rules per discipline live in the skills (`.claude/skills/*`). This page is the map.
 
+> **Superseded in part (December 2026).** Colour, type, radii, heroes and the homepage now follow
+> `CLAUDE.md` → Design system (obsidian and cool white, Inter Tight, 2–6px corners). Where this
+> page differs, `CLAUDE.md` wins.
+
 ---
 
 ## 1. Foundations

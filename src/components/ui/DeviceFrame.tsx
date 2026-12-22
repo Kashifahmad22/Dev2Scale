@@ -124,7 +124,7 @@ export function StatusTag({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.12em]",
+        "inline-flex items-center gap-2 rounded border px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.12em]",
         tone === "dark"
           ? proto
             ? "border-white/25 text-white/70"

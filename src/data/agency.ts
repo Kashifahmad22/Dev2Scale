@@ -257,8 +257,6 @@ export const evidenceLabels: Record<Evidence, string> = {
 export interface ProcessStep {
   index: string;
   title: string;
-  /** A few words, for the homepage ribbon. */
-  short: string;
   summary: string;
   detail: string;
   youGet: string;
@@ -268,7 +266,6 @@ export const processSteps: ProcessStep[] = [
   {
     index: "01",
     title: "Discover",
-    short: "A free call about your business",
     summary: "Understand the business before recommending anything.",
     detail:
       "A free consultation about your customers, how enquiries arrive today, where they get stuck, and what you want to change.",
@@ -276,8 +273,7 @@ export const processSteps: ProcessStep[] = [
   },
   {
     index: "02",
-    title: "Strategize",
-    short: "A written plan and scope",
+    title: "Map & Design",
     summary: "Decide what to build, automate or run — and in what order.",
     detail:
       "We map the customer journey and the tools involved, then write a proposal with scope, deliverables, investment and milestones.",
@@ -286,7 +282,6 @@ export const processSteps: ProcessStep[] = [
   {
     index: "03",
     title: "Build",
-    short: "You approve each stage",
     summary: "Design and develop in reviewable stages.",
     detail:
       "Design first, then development. You review and approve at each milestone, and payments follow those approvals.",
@@ -294,8 +289,7 @@ export const processSteps: ProcessStep[] = [
   },
   {
     index: "04",
-    title: "Launch",
-    short: "Go live, with a hand-over",
+    title: "Launch & Handover",
     summary: "Go live with tracking and a hand-over.",
     detail:
       "We deploy, connect domains, analytics and integrations, test enquiry routes end-to-end, and walk your team through what was built.",
@@ -304,7 +298,6 @@ export const processSteps: ProcessStep[] = [
   {
     index: "05",
     title: "Optimize",
-    short: "Improve from real results",
     summary: "Improve from what the data shows.",
     detail:
       "Websites include 30 days of post-launch support. Marketing and automation engagements continue with monthly reviews of what is working.",

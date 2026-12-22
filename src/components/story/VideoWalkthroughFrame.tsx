@@ -61,7 +61,7 @@ export function VideoWalkthroughFrame({ video, className }: { video: Walkthrough
                   type="button"
                   onClick={() => setStart(c.at ?? 0)}
                   className={cn(
-                    "inline-flex min-h-10 items-center gap-2 rounded-full border px-3 text-xs font-medium transition-colors",
+                    "inline-flex min-h-10 items-center gap-2 rounded border px-3 text-xs font-medium transition-colors",
                     "border-white/20 text-white/80 hover:border-white/50 hover:text-white",
                   )}
                 >

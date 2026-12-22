@@ -29,7 +29,7 @@ export function SelectedWork() {
         <WorkCard project={gharbeyond.summary} shot={gharbeyond.walkthrough[4].shot} cta="See the website">
           <ul className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4 max-sm:hidden">
             {gharbeyond.summary.capabilities.map((c) => (
-              <li key={c} className="rounded-full border border-line px-3 py-1 text-sm text-ink-soft">
+              <li key={c} className="rounded border border-line px-3 py-1 text-sm text-ink-soft">
                 {c}
               </li>
             ))}
@@ -74,8 +74,8 @@ function WorkCard({
   children?: React.ReactNode;
 }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-soft transition-colors duration-200 hover:border-ink/30">
-      <div className={portrait ? "relative h-28 overflow-hidden bg-night sm:h-52" : "relative h-28 overflow-hidden bg-paper sm:h-52"}>
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors duration-200 hover:border-ink/40">
+      <div className={portrait ? "relative h-44 overflow-hidden bg-night sm:h-72 lg:h-[21rem]" : "relative h-44 overflow-hidden bg-paper sm:h-72 lg:h-[21rem]"}>
         {portrait ? (
           <Image
             src={shot.src}
@@ -100,7 +100,7 @@ function WorkCard({
           <span className="max-sm:hidden">{p.category}</span>
           <StatusTag status={p.status} />
         </div>
-        <h3 className="mt-2 font-display text-display-sm font-semibold text-ink">
+        <h3 className="mt-2 font-display text-[clamp(1.75rem,1.4rem+1.6vw,2.75rem)] font-bold leading-none tracking-[-0.04em] text-ink">
           <Link href={p.href} className="after:absolute after:inset-0">
             {p.client}
           </Link>

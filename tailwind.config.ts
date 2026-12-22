@@ -1,82 +1,69 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
+
+/** A colour whose value switches inside `.theme-dark` / `.theme-light` (globals.css). */
+const themed = (name: string) => `rgb(var(--c-${name}) / <alpha-value>)`;
 
 /**
- * Dev2Scale design system — "Warm editorial" (light).
+ * Dev2Scale design system: obsidian and cool white, lit by the logo.
  *
- * Warm-white canvas, deep-navy ink, the logo's electric blue as the single
- * action colour, the logo's ember orange as the brand warmth (Grow pillar,
- * brand gradient, small highlights — never body text on light except
- * `ember` DEFAULT), restrained cyan for the Automate pillar, and a night band
- * for dark moments.
- * Tokens are mirrored as CSS variables in src/app/globals.css — edit both.
- * See CLAUDE.md → Design system.
+ * About 90% neutral. Ember (#FFA81F → #FA5A1E) marks leaks, attention and the
+ * active step; electric blue (#1C93FF → #0757F2) marks systems, clarity and
+ * results. Surface and text tokens are CSS variables in src/app/globals.css, so
+ * one `.theme-dark` wrapper flips a whole component. See CLAUDE.md → Design system.
  */
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        canvas: "#FAF8F4",
-        paper: "#F3F0E9",
-        card: "#FFFFFF",
-        night: {
-          DEFAULT: "#070B1F",
-          soft: "#10172F",
-        },
-        ink: {
-          DEFAULT: "#0B1533",
-          soft: "#434C69",
-          muted: "#4C546E",
-        },
+        // Themed: light by default, remapped by .theme-dark.
+        canvas: themed("canvas"),
+        paper: themed("paper"),
+        card: themed("card"),
+        ink: { DEFAULT: themed("ink"), soft: themed("ink-soft"), muted: themed("ink-muted") },
+        // Fixed surfaces and type for dark bands.
+        void: "#03050C", // hero, system diagram, contact finale, footer
+        night: { DEFAULT: "#070B18", soft: "#0D1426" },
+        obsidian: "#070D1F", // text on white or ember, whatever the theme
+        // Electric blue. DEFAULT for fills and text on light; bright on dark.
         accent: {
-          DEFAULT: "#0B5FE8",
-          hover: "#0849BD",
-          soft: "#E7EFFD",
-          bright: "#3D9BFF", // on dark backgrounds only
+          DEFAULT: "#0757F2",
+          hover: "#0546C6",
+          soft: themed("accent-soft"),
+          bright: "#1C93FF",
         },
-        // Logo orange. DEFAULT is text-safe on canvas/card (≥4.5:1);
-        // bright is for dark backgrounds, fills and gradients only.
+        // Logo ember. DEFAULT is the text-safe shade on light; bright is for fills and dark.
         ember: {
-          DEFAULT: "#B8480A",
-          soft: "#FFF1E6",
-          bright: "#FF8A2A",
+          DEFAULT: "#B93C0A",
+          soft: themed("ember-soft"),
+          bright: "#FA5A1E",
         },
-        // Exact logo gradient stops — for the mark, brand gradients and
-        // thin accents (progress bar, eyebrow marker). Not for text.
+        // Exact logo gradient stops.
         brand: {
           amber: "#FFA81F",
           orange: "#FA5A1E",
           sky: "#1C93FF",
           blue: "#0757F2",
         },
+        // Automate: a lighter electric blue, one step from Build.
         signal: {
-          DEFAULT: "#08788C",
-          soft: "#E1F2F5",
-          bright: "#5CD0E3", // on dark backgrounds only
+          DEFAULT: "#0A66C2",
+          soft: themed("accent-soft"),
+          bright: "#6DB8FF",
         },
-        success: {
-          DEFAULT: "#13745A",
-          soft: "#E5F4EE",
-        },
-        danger: {
-          DEFAULT: "#B42318",
-          soft: "#FDECEA",
-          bright: "#FF8F7E", // on dark backgrounds only — journey gaps
-        },
-        warning: {
-          DEFAULT: "#8A5A0B",
-          soft: "#FBF1DE",
-        },
+        success: { DEFAULT: themed("success"), soft: themed("success-soft") },
+        danger: { DEFAULT: themed("danger"), soft: themed("danger-soft"), bright: "#FF8A5C" },
+        warning: { DEFAULT: themed("warning"), soft: themed("warning-soft") },
       },
       borderColor: {
-        DEFAULT: "rgba(11, 21, 51, 0.10)",
-        line: "rgba(11, 21, 51, 0.10)",
-        strong: "rgba(11, 21, 51, 0.22)",
-        "line-dark": "rgba(255, 255, 255, 0.12)",
+        DEFAULT: "var(--line)",
+        line: "var(--line)",
+        strong: "var(--line-strong)",
+        "line-dark": "rgba(255, 255, 255, 0.11)",
       },
       fontFamily: {
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
+        display: ["var(--font-sans)", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
         brand: ["var(--font-brand)", "system-ui", "sans-serif"],
@@ -86,23 +73,23 @@ const config: Config = {
         // display-2xl: poster-scale hero and closing statements only.
         "display-2xl": [
           "clamp(3.25rem, 0.8rem + 6vw, 6.75rem)",
-          { lineHeight: "0.92", letterSpacing: "-0.045em" },
+          { lineHeight: "0.92", letterSpacing: "-0.04em" },
         ],
         "display-xl": [
           "clamp(2.625rem, 0.9rem + 4.4vw, 4.75rem)",
-          { lineHeight: "0.98", letterSpacing: "-0.035em" },
+          { lineHeight: "0.98", letterSpacing: "-0.04em" },
         ],
         "display-lg": [
           "clamp(2.375rem, 1.55rem + 3.6vw, 4.5rem)",
-          { lineHeight: "1.02", letterSpacing: "-0.03em" },
+          { lineHeight: "1.02", letterSpacing: "-0.04em" },
         ],
         "display-md": [
           "clamp(2rem, 1.45rem + 2.3vw, 3.375rem)",
-          { lineHeight: "1.06", letterSpacing: "-0.028em" },
+          { lineHeight: "1.06", letterSpacing: "-0.04em" },
         ],
         "display-sm": [
           "clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem)",
-          { lineHeight: "1.12", letterSpacing: "-0.02em" },
+          { lineHeight: "1.12", letterSpacing: "-0.03em" },
         ],
       },
       spacing: {
@@ -113,17 +100,12 @@ const config: Config = {
         container: "77.5rem",
         prose: "68ch",
       },
-      borderRadius: {
-        sm: "4px",
-        DEFAULT: "8px",
-        lg: "10px",
-        xl: "14px",
-        "2xl": "20px",
-      },
+      // Architectural: 2–6px. `rounded-full` is for primary buttons and dots only.
+      borderRadius: { sm: "2px", DEFAULT: "3px", md: "3px", lg: "4px", xl: "4px", "2xl": "6px", "3xl": "6px" },
       boxShadow: {
-        soft: "0 1px 2px rgba(11,21,51,0.04), 0 24px 48px -28px rgba(11,21,51,0.28)",
-        lift: "0 1px 2px rgba(11,21,51,0.05), 0 30px 60px -30px rgba(11,95,232,0.35)",
-        nav: "0 12px 32px -24px rgba(11,21,51,0.35)",
+        soft: "0 1px 2px rgba(7,13,31,0.04), 0 24px 48px -28px rgba(7,13,31,0.28)",
+        lift: "0 1px 2px rgba(7,13,31,0.05), 0 30px 60px -30px rgba(7,87,242,0.35)",
+        nav: "0 12px 32px -24px rgba(7,13,31,0.35)",
       },
       transitionTimingFunction: {
         clean: "cubic-bezier(0.16, 1, 0.3, 1)",
@@ -137,6 +119,15 @@ const config: Config = {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0.35" },
         },
+        "energy-run": {
+          from: { strokeDashoffset: "110" },
+          to: { strokeDashoffset: "0" },
+        },
+        "bridge-run": {
+          "0%": { transform: "translateX(0)", opacity: "0" },
+          "20%, 70%": { opacity: "1" },
+          "100%": { transform: "translateX(var(--bridge, 5rem))", opacity: "0" },
+        },
         progress: {
           from: { transform: "scaleX(0)" },
           to: { transform: "scaleX(1)" },
@@ -145,11 +136,26 @@ const config: Config = {
       animation: {
         "fade-up": "fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both",
         progress: "progress var(--progress-duration, 4s) linear both",
+        "energy-run": "energy-run 3.2s linear infinite",
+        "bridge-run": "bridge-run 3.6s cubic-bezier(0.65, 0, 0.35, 1) infinite",
         "soft-pulse": "pulse 2.4s ease-in-out infinite",
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Low viewports: a small laptop's window, and older phones. Keeps the hero in one screen.
+    plugin(({ addVariant }) => {
+      addVariant("short", "@media (min-width: 640px) and (max-height: 780px)");
+      addVariant("squat", "@media (max-width: 639px) and (max-height: 760px)");
+    }),
+    // Where the homepage process turns on an arc (globals.css `.dial`, home/DialDriver).
+    plugin(({ addVariant }) =>
+      addVariant(
+        "dial",
+        "@media (min-width: 768px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)",
+      ),
+    ),
+  ],
 };
 
 export default config;

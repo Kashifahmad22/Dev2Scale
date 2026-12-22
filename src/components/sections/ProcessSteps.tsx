@@ -1,7 +1,7 @@
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { processSteps } from "@/data/agency";
 
-/** Discover → Strategize → Build → Launch → Optimize, in detail (/process). */
+/** Discover → Map & Design → Build → Launch & Handover → Optimize, in detail (/process). */
 export function ProcessSteps() {
   return (
     <RevealGroup as="ol" className="relative">

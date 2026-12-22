@@ -41,7 +41,7 @@ export function Eyebrow({
         className,
       )}
     >
-      <span aria-hidden className={cn("h-[3px] w-6 flex-none", tone === "dark" ? "bg-gradient-to-r from-brand-amber to-accent-bright" : "bg-gradient-to-r from-brand-orange to-accent")} />
+      <span aria-hidden className={cn("h-[3px] w-6 flex-none", tone === "dark" ? "bg-gradient-to-r from-brand-amber to-accent-bright" : "bg-gradient-to-r from-brand-orange to-accent-bright")} />
       {index ? <span className={tone === "dark" ? "text-white/70" : "text-ink-muted"}>{index} /</span> : null}
       <span>{children}</span>
     </p>

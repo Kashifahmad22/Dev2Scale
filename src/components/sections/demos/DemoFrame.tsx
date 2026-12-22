@@ -2,7 +2,7 @@ import { FlaskConical } from "lucide-react";
 import { DEMO_LABEL } from "@/data/demos";
 import { cn } from "@/lib/utils";
 
-/** Light card that hosts a demo widget, always carrying the demo label. */
+/** Dark card that hosts a demo widget, always carrying the demo label. */
 export function DemoFrame({
   title,
   meta,
@@ -17,7 +17,7 @@ export function DemoFrame({
   className?: string;
 }) {
   return (
-    <div className={cn("overflow-hidden rounded-xl border border-white/10 bg-card text-ink shadow-soft", className)}>
+    <div className={cn("theme-dark overflow-hidden rounded-xl border border-white/10 bg-card text-ink shadow-soft", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-paper/70 px-4 py-3 sm:px-5">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-ink">{title}</p>

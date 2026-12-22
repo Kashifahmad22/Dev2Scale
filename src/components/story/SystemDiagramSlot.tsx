@@ -84,7 +84,7 @@ export function SystemDiagramSlot({
         </ol>
 
         <div className={cn("flex flex-col gap-2.5 border-t border-white/10", dense ? "mt-4 pt-3" : "mt-6 pt-5 lg:flex-row lg:items-start lg:gap-8")}>
-          <p className="inline-flex flex-none items-center gap-2 self-start rounded-full border border-signal-bright/40 px-3 py-1 text-xs font-medium text-signal-bright">
+          <p className="inline-flex flex-none items-center gap-2 self-start rounded border border-signal-bright/40 px-3 py-1 text-xs font-medium text-signal-bright">
             <KeyRound size={13} aria-hidden /> {diagram.ownershipBadge}
           </p>
           <p className="text-sm leading-relaxed text-white/75">{diagram.tradeOffNote}</p>

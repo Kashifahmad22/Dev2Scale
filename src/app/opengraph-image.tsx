@@ -25,7 +25,7 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#070B1F",
+          backgroundColor: "#03050C",
           backgroundImage:
             "radial-gradient(circle at 0% 100%, rgba(250,90,30,0.35), transparent 45%), radial-gradient(circle at 100% 0%, rgba(28,147,255,0.22), transparent 45%)",
           padding: "72px 80px",
@@ -54,13 +54,13 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 88, fontWeight: 700, color: "#FFFFFF", lineHeight: 1.02, letterSpacing: -3 }}>
           <div style={{ display: "flex" }}>
-            Build<span style={{ marginLeft: 24, color: "#3D9BFF" }}>better.</span>
+            Build<span style={{ marginLeft: 24, color: "#1C93FF" }}>better.</span>
           </div>
           <div style={{ display: "flex" }}>
-            Automate<span style={{ marginLeft: 24, color: "#5CD0E3" }}>smarter.</span>
+            Automate<span style={{ marginLeft: 24, color: "#6DB8FF" }}>smarter.</span>
           </div>
           <div style={{ display: "flex" }}>
-            Grow<span style={{ marginLeft: 24, color: "#FF8A2A" }}>faster.</span>
+            Grow<span style={{ marginLeft: 24, color: "#FA5A1E" }}>faster.</span>
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "rgba(255,255,255,0.6)" }}>

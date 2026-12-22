@@ -36,10 +36,10 @@ export default function ServicesPage() {
         intro="Five services across three capabilities, for D2C brands, growing SMEs and service firms. Use one on its own, or connect them so your website, operations and marketing work as a single system."
         actions={
           <>
-            <Button href="/contact" size="lg">
+            <Button href="/contact" size="lg" variant="ember">
               {primaryCta.label}
             </Button>
-            <Button href="/work" size="lg" variant="secondary">
+            <Button href="/work" size="lg" variant="outline-inverse">
               See our work
             </Button>
           </>

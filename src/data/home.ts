@@ -13,109 +13,53 @@ export interface FaqItem {
 }
 
 export const heroContent = {
-  eyebrow: "For D2C brands and growing businesses",
-  /** Point of view; the last line is the muted clause. */
-  headline: ["Good businesses", "lose customers", "in the gaps."],
+  eyebrow: "For D2C brands and growing SMEs",
+  /** Three display lines; the middle one is outlined over the glass mark. */
+  headline: ["Websites, AI", "& ad systems", "built to scale."],
   intro:
-    "We build websites, online stores, WhatsApp and AI automation, and Meta and Google Ads for D2C brands and growing SMEs. All built to work together, so fewer customers slip away.",
-  secondaryCta: { label: "See our work", href: "#work" },
+    "Good businesses lose customers in the gaps. We build your website or online store, WhatsApp and AI automation, and performance ads to work as one system.",
+  secondaryCta: { label: "See how it works", href: "#system" },
 };
 
 /** The three pillars in one plain line each (hero strip). */
 export const heroPillars: { id: PillarId; label: string; line: string; href: string }[] = [
-  { id: "build", label: "Build", line: "Websites, online stores and landing pages", href: "/services/websites" },
-  { id: "automate", label: "Automate", line: "WhatsApp, AI receptionists and follow-ups", href: "/services/automation" },
-  { id: "grow", label: "Grow", line: "Meta and Google Ads, with clear reports", href: "/services/performance-marketing" },
+  { id: "build", label: "Build", line: "Websites & eCommerce", href: "/services/websites" },
+  { id: "automate", label: "Automate", line: "AI & WhatsApp", href: "/services/automation" },
+  { id: "grow", label: "Grow", line: "Meta & Google Ads", href: "/services/performance-marketing" },
 ];
 
 export interface HomeGap {
   title: string;
-  problem: string;
-  /** What we build to fix it. */
-  fix: string;
+  /** What replaces it once the system is in place. */
+  after: string;
   pillar: PillarId;
   /** Short label in the enquiry form's gap picker. */
   short: string;
 }
 
-/** Six places customers slip away, in the order a customer meets them. */
+/** Six places customers slip away and what changes, in the order a customer meets them. */
 export const homeGaps: HomeGap[] = [
-  {
-    title: "Ads you can’t measure",
-    problem: "You spend, but can’t see which ad sold.",
-    fix: "Tracked landing pages, clear reports",
-    pillar: "grow",
-    short: "Hard-to-track ads",
-  },
-  {
-    title: "An outdated website",
-    problem: "Visitors judge you before they call.",
-    fix: "A fast new website or online store",
-    pillar: "build",
-    short: "Outdated website",
-  },
-  {
-    title: "Missed calls and messages",
-    problem: "After hours, buyers try someone else.",
-    fix: "AI receptionist and WhatsApp replies",
-    pillar: "automate",
-    short: "Missed enquiries",
-  },
-  {
-    title: "Hours lost to copy-paste",
-    problem: "Your team types leads into a sheet.",
-    fix: "Every enquiry saved automatically",
-    pillar: "automate",
-    short: "Manual data entry",
-  },
-  {
-    title: "Tools that don’t talk",
-    problem: "Customer details sit in different places.",
-    fix: "One connected list of customers",
-    pillar: "automate",
-    short: "Disconnected tools",
-  },
-  {
-    title: "Leads that go quiet",
-    problem: "You reply once, then never again.",
-    fix: "Follow-ups that send themselves",
-    pillar: "automate",
-    short: "Weak follow-up",
-  },
+  { title: "Ads you can’t measure", after: "Every campaign tied to enquiries", pillar: "grow", short: "Hard-to-track ads" },
+  { title: "An outdated website", after: "A mobile-first site built to convert", pillar: "build", short: "Outdated site" },
+  { title: "Missed calls and slow replies", after: "Instant WhatsApp and call replies", pillar: "automate", short: "Missed calls" },
+  { title: "Manual spreadsheet copying", after: "Leads logged automatically", pillar: "automate", short: "Manual work" },
+  { title: "Tools that don’t talk", after: "Website, WhatsApp and CRM in sync", pillar: "automate", short: "Disconnected tools" },
+  { title: "Leads dropped after one reply", after: "Follow-ups that run on time", pillar: "automate", short: "Weak follow-up" },
 ];
 
-/** The homepage's one journey: what we build, in the order a sale happens. */
-export const growthSteps: { title: string; body: string; service: string; href: string }[] = [
-  {
-    title: "Bring buyers in",
-    body: "Ads aimed at people likely to buy.",
-    service: "Ads",
-    href: "/services/performance-marketing",
-  },
-  {
-    title: "Turn visits into enquiries",
-    body: "A fast site with one clear next step.",
-    service: "Websites and stores",
-    href: "/services/websites",
-  },
-  {
-    title: "Reply in seconds",
-    body: "WhatsApp and calls, day and night.",
-    service: "AI receptionist",
-    href: "/services/ai-systems",
-  },
-  {
-    title: "Follow up automatically",
-    body: "Reminders go out on their own.",
-    service: "Automation",
-    href: "/services/automation",
-  },
-  {
-    title: "Track what actually sold",
-    body: "See which ad led to each sale.",
-    service: "Tracking",
-    href: "/services/performance-marketing",
-  },
+/** Homepage system diagram. */
+export const systemFlow = {
+  inputs: ["Meta & Google Ads", "Website & Store", "WhatsApp & Calls", "Spreadsheets & Inbox"],
+  outputs: ["Instant Replies", "Qualified Leads", "Booked Calls & Orders", "Clear Tracking"],
+};
+
+/** What we build, one card per service page. */
+export const capabilities = [
+  { title: "Websites", body: "Fast, clear and easy to enquire from.", href: "/services/websites" },
+  { title: "Online stores", body: "Built to sell, simple to run.", href: "/services/ecommerce" },
+  { title: "Automation", body: "Follow-ups and records that run themselves.", href: "/services/automation" },
+  { title: "AI receptionists", body: "Calls and chats answered after hours.", href: "/services/ai-systems" },
+  { title: "Performance ads", body: "Spend you can trace to enquiries.", href: "/services/performance-marketing" },
 ];
 
 /** Four things a visitor can check for themselves. */
@@ -142,18 +86,11 @@ export const credibilityPoints = [
   },
 ];
 
-/** Homepage founder snapshot and /about. */
-export const aboutContent = {
-  title: "Technical enough to build it.",
-  accent: "Commercial enough to know why.",
-  body: "Development, automation and marketing under one roof, so the people building your website also understand the ads pointing at it.",
-};
-
 /** Homepage closing CTA. */
 export const homeCta = {
-  title: "Every business leaks somewhere.",
-  accent: "Let’s find yours.",
-  body: "A free, no-obligation chat about where you lose customers and what to fix first.",
+  title: "Tell us where you’re losing customers.",
+  accent: "We’ll map the fix.",
+  body: "A free, no-obligation chat. You leave with a practical next step, whether or not you work with us.",
 };
 
 /** Technologies we build with — listed as tools, not as partnerships. */

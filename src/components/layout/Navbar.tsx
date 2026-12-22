@@ -19,15 +19,6 @@ function isActive(pathname: string, href: string) {
  * Sticky site header. Desktop: links with a Services menu + primary CTA.
  * Mobile: full-height sheet with scroll lock, Escape to close, focus handling.
  */
-const DARK_HERO_ROUTES = [
-  "/",
-  "/solutions",
-  "/services/automation",
-  "/services/ai-systems",
-  "/work/patna-fashion",
-  "/work/ai-receptionist-prototype",
-];
-
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -103,14 +94,14 @@ export function Navbar() {
 
   const whatsapp = getWhatsAppUrl();
   const solid = scrolled || mobileOpen;
-  // Routes whose hero is dark: the transparent header uses light text there.
-  const onDark = !solid && DARK_HERO_ROUTES.includes(pathname);
+  // Transparent only over a dark hero; the two text-only pages start light.
+  const overLight = pathname === "/privacy" || pathname === "/terms";
 
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ease-clean",
-        solid ? "border-b bg-canvas/95 shadow-nav backdrop-blur-md" : "border-b border-transparent bg-transparent",
+        solid || overLight ? "border-b border-line-dark bg-void/95 backdrop-blur-md" : "border-b border-transparent bg-transparent",
       )}
     >
       <a
@@ -120,7 +111,7 @@ export function Navbar() {
         Skip to content
       </a>
       <nav aria-label="Main" className="mx-auto flex h-[var(--header-height)] max-w-container items-center justify-between gap-6 px-5 sm:px-8 lg:px-10">
-        <Logo tone={onDark ? "inverse" : "default"} />
+        <Logo tone="inverse" />
 
         {/* Desktop */}
         <ul className="hidden items-center gap-6 lg:flex">
@@ -135,9 +126,7 @@ export function Navbar() {
                   onClick={() => setServicesOpen((v) => !v)}
                   className={cn(
                     "inline-flex items-center gap-1 py-2 text-sm transition-colors",
-                    onDark
-                      ? "text-white/75 hover:text-white"
-                      : cn("hover:text-ink", isActive(pathname, link.href) ? "text-ink" : "text-ink-soft"),
+                    "hover:text-white", isActive(pathname, link.href) ? "text-white" : "text-white/75",
                   )}
                 >
                   {link.label}
@@ -153,7 +142,7 @@ export function Navbar() {
                   hidden={!servicesOpen}
                   className="absolute left-1/2 top-full w-[34rem] -translate-x-1/2 pt-3"
                 >
-                  <div className="overflow-hidden rounded-xl border bg-card shadow-soft">
+                  <div className="overflow-hidden theme-dark rounded-xl border bg-card shadow-soft">
                     <ul className="grid grid-cols-2 gap-1 p-2">
                       {services.map((s) => (
                         <li key={s.slug}>
@@ -188,9 +177,7 @@ export function Navbar() {
                   aria-current={isActive(pathname, link.href) ? "page" : undefined}
                   className={cn(
                     "py-2 text-sm transition-colors",
-                    onDark
-                      ? cn("hover:text-white", isActive(pathname, link.href) ? "text-white" : "text-white/75")
-                      : cn("hover:text-ink", isActive(pathname, link.href) ? "text-ink" : "text-ink-soft"),
+                    "hover:text-white", isActive(pathname, link.href) ? "text-white" : "text-white/75",
                   )}
                 >
                   {link.label}
@@ -201,7 +188,7 @@ export function Navbar() {
         </ul>
 
         <div className="hidden lg:block">
-          <Button href={primaryCta.href} size="sm" arrow={false} variant={onDark ? "inverse" : "primary"}>
+          <Button href={primaryCta.href} size="sm" variant="ember">
             {primaryCta.label}
           </Button>
         </div>
@@ -214,7 +201,7 @@ export function Navbar() {
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
-          className={cn("-mr-2 flex h-11 w-11 items-center justify-center rounded-full lg:hidden", onDark ? "text-white" : "text-ink")}
+          className="-mr-2 flex h-11 w-11 items-center justify-center rounded text-white lg:hidden"
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -225,7 +212,7 @@ export function Navbar() {
         ref={mobilePanel}
         id="mobile-menu"
         hidden={!mobileOpen}
-        className="h-[calc(100dvh-var(--header-height))] overflow-y-auto border-t bg-canvas lg:hidden"
+        className="h-[calc(100dvh-var(--header-height))] theme-dark overflow-y-auto border-t bg-void lg:hidden"
       >
         <div className="flex min-h-full flex-col px-5 pb-8 pt-4 sm:px-8">
           <ul>
@@ -258,7 +245,7 @@ export function Navbar() {
             ))}
           </ul>
           <div className="mt-auto space-y-3 pt-8">
-            <Button href={primaryCta.href} size="lg" className="w-full">
+            <Button variant="ember" href={primaryCta.href} size="lg" className="w-full">
               {primaryCta.label}
             </Button>
             {whatsapp ? (

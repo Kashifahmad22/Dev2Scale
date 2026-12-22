@@ -26,7 +26,7 @@ export function WebsiteMock({ withStore = false, className }: { withStore?: bool
             <span>Our team</span>
             <span>Visit us</span>
           </span>
-          <span className="rounded-full bg-ink px-2.5 py-1 text-[0.5625rem] font-medium text-white">Book a visit</span>
+          <span className="rounded bg-ink px-2.5 py-1 text-[0.5625rem] font-medium text-white">Book a visit</span>
         </div>
         <div className="grid gap-4 p-5 sm:grid-cols-5">
           <div className="sm:col-span-3">
@@ -38,13 +38,13 @@ export function WebsiteMock({ withStore = false, className }: { withStore?: bool
               Check-ups, cleaning and same-week emergency appointments — book online or message us.
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5">
-              <span className="inline-flex h-6 items-center gap-1 rounded-full bg-accent px-2.5 text-[0.5625rem] font-medium text-white">
+              <span className="inline-flex h-6 items-center gap-1 rounded bg-accent px-2.5 text-[0.5625rem] font-medium text-white">
                 <CalendarCheck size={10} /> Book a visit
               </span>
-              <span className="inline-flex h-6 items-center gap-1 rounded-full border border-ink/15 px-2.5 text-[0.5625rem] font-medium text-ink">
+              <span className="inline-flex h-6 items-center gap-1 rounded border border-ink/15 px-2.5 text-[0.5625rem] font-medium text-ink">
                 <MessageCircle size={10} /> WhatsApp
               </span>
-              <span className="inline-flex h-6 items-center gap-1 rounded-full border border-ink/15 px-2.5 text-[0.5625rem] font-medium text-ink">
+              <span className="inline-flex h-6 items-center gap-1 rounded border border-ink/15 px-2.5 text-[0.5625rem] font-medium text-ink">
                 <Phone size={10} /> Call
               </span>
             </div>

@@ -30,7 +30,7 @@ export function StoreMock({ className }: { className?: string }) {
             <span>Home</span>
             <span>Bedding</span>
             <span>Gifts</span>
-            <span className="rounded-full bg-ink px-2 text-white">Cart · 1</span>
+            <span className="rounded bg-ink px-2 text-white">Cart · 1</span>
           </span>
         </div>
         <div className="grid grid-cols-[1fr_1.1fr] gap-4 p-4">

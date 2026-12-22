@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AlertCircle, CheckCircle2, ChevronDown, Loader2, MessageCircle } from "lucide-react";
+import { GapPicker } from "@/components/sections/home/GapPicker";
 import { Button } from "@/components/ui/Button";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import { budgetOptions, consultationOptions, timelineOptions } from "@/data/agency";
@@ -29,7 +30,6 @@ interface DirectChannel {
 interface ContactFormProps {
   /** Other ways to reach us, shown beside the confirmation. */
   channels: DirectChannel[];
-  tone?: "light" | "dark";
   /** Quick launcher (homepage): name, one contact detail and the challenge only. */
   compact?: boolean;
   className?: string;
@@ -50,7 +50,7 @@ type Status = "idle" | "submitting" | "success" | "handoff" | "error";
  * The page never knows or mentions which case applies, so adding
  * RESEND_API_KEY switches on direct delivery with no change here.
  */
-export function ContactForm({ channels, tone = "light", compact = false, className }: ContactFormProps) {
+export function ContactForm({ channels, compact = false, className }: ContactFormProps) {
   const pathname = usePathname();
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -166,9 +166,7 @@ export function ContactForm({ channels, tone = "light", compact = false, classNa
   }
 
   const surface = cn(
-    "rounded-xl border sm:p-8",
-    compact ? "p-5" : "p-6",
-    tone === "dark" ? "border-white/10 bg-white text-ink" : "bg-card",
+    compact ? "theme-dark min-w-0 bg-[#0A1020] p-5 sm:p-8 lg:p-10" : "rounded-xl border bg-card p-6 sm:p-8",
     className,
   );
 
@@ -239,7 +237,7 @@ export function ContactForm({ channels, tone = "light", compact = false, classNa
   return (
     <form ref={formRef} onSubmit={handleSubmit} noValidate className={surface} aria-describedby="form-note">
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="text-xl font-semibold text-ink sm:text-2xl">Tell us where you’re stuck</h2>
+        <h2 className="text-xl font-semibold text-ink sm:text-2xl">{compact ? "Send us a message" : "Tell us where you’re stuck"}</h2>
         <span className="label hidden text-ink-muted sm:inline">{compact ? "1 minute" : "2 minutes"}</span>
       </div>
       <p id="form-note" className={cn("mt-2 text-sm text-ink-soft", compact && "max-sm:sr-only")}>
@@ -250,10 +248,10 @@ export function ContactForm({ channels, tone = "light", compact = false, classNa
 
       <fieldset disabled={busy} className={cn("grid sm:grid-cols-2", compact ? "mt-4 gap-4" : "mt-6 gap-5")}>
         <legend className="sr-only">Your details</legend>
-        <Field name="name" label="Your name" required autoComplete="name" maxLength={LIMITS.name} error={errors.name} defaultValue={draft?.name} />
+        <Field name="name" index={compact ? "01" : undefined} label="Your name" required autoComplete="name" maxLength={LIMITS.name} error={errors.name} defaultValue={draft?.name} />
         {compact ? (
           <div>
-            <FieldLabel htmlFor="field-reach" required>
+            <FieldLabel htmlFor="field-reach" index="02" required>
               Email or WhatsApp number
             </FieldLabel>
             <input
@@ -264,7 +262,7 @@ export function ContactForm({ channels, tone = "light", compact = false, classNa
               defaultValue={draft?.email || draft?.phone}
               aria-invalid={errors.email || errors.phone ? true : undefined}
               aria-describedby={errors.email || errors.phone ? "error-reach" : undefined}
-              className="field h-12"
+              className="field field-line h-12"
             />
             <FieldError id="error-reach" message={errors.email ?? errors.phone} />
             <input type="hidden" name="service" defaultValue={draft?.service} />
@@ -276,8 +274,9 @@ export function ContactForm({ channels, tone = "light", compact = false, classNa
             <Field name="phone" label="Phone / WhatsApp" type="tel" autoComplete="tel" inputMode="tel" maxLength={LIMITS.phone} error={errors.phone} defaultValue={draft?.phone} />
           </>
         )}
+        {compact ? <GapPicker index="03" className="sm:col-span-2" /> : null}
         <div className="sm:col-span-2">
-          <FieldLabel htmlFor="field-message" required>
+          <FieldLabel htmlFor="field-message" index={compact ? "04" : undefined} required>
             What’s the challenge right now?
           </FieldLabel>
           <textarea
@@ -293,7 +292,7 @@ export function ContactForm({ channels, tone = "light", compact = false, classNa
               e.currentTarget.dataset.prefilled = "false";
             }}
             placeholder="E.g. Enquiries come in on WhatsApp and Instagram, but nobody follows up after the first reply…"
-            className={cn("field py-3", compact ? "min-h-[5.5rem]" : "min-h-[8.5rem]")}
+            className={cn("field py-3", compact ? "field-line min-h-[5.5rem]" : "min-h-[8.5rem]")}
           />
           <FieldError id="error-message" message={errors.message} />
         </div>
@@ -332,7 +331,7 @@ export function ContactForm({ channels, tone = "light", compact = false, classNa
       </div>
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Button type="submit" size="lg" disabled={busy} arrow={busy ? false : "right"}>
+        <Button type="submit" size="lg" variant={compact ? "inverse" : "primary"} disabled={busy} arrow={busy ? false : "right"}>
           {busy ? (
             <>
               <Loader2 size={18} className="animate-spin" aria-hidden /> Sending…
@@ -374,9 +373,10 @@ function ChannelLinks({ channels, className }: { channels: DirectChannel[]; clas
   );
 }
 
-function FieldLabel({ htmlFor, children, required }: { htmlFor: string; children: React.ReactNode; required?: boolean }) {
+function FieldLabel({ htmlFor, children, required, index }: { htmlFor: string; children: React.ReactNode; required?: boolean; index?: string }) {
   return (
-    <label htmlFor={htmlFor} className="mb-2 block text-sm font-medium text-ink">
+    <label htmlFor={htmlFor} className={cn("block text-sm font-medium text-ink", index ? "mb-0" : "mb-2")}>
+      {index ? <span aria-hidden className="mr-2 font-mono text-xs text-brand-orange">[{index}]</span> : null}
       {children}
       {required ? (
         <span aria-hidden className="text-accent">
@@ -405,8 +405,11 @@ function Field({
   error,
   required,
   type = "text",
+  index,
   ...rest
 }: {
+  /** Numbered hairline style (homepage). */
+  index?: string;
   name: EnquiryField;
   label: string;
   error?: string;
@@ -425,7 +428,7 @@ function Field({
           <span className="font-normal text-ink-muted"> {name === "email" ? "(or phone)" : "(or email)"}</span>
         </label>
       ) : (
-        <FieldLabel htmlFor={id} required={optionalLabel}>
+        <FieldLabel htmlFor={id} index={index} required={optionalLabel}>
           {label}
         </FieldLabel>
       )}
@@ -436,7 +439,7 @@ function Field({
         required={required}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `error-${name}` : undefined}
-        className="field h-12"
+        className={cn("field h-12", index && "field-line")}
         {...rest}
       />
       <FieldError id={`error-${name}`} message={error} />
