@@ -1,5 +1,5 @@
 import { FlaskConical } from "lucide-react";
-import { DEMO_LABEL } from "@/content/demos";
+import { DEMO_LABEL } from "@/data/demos";
 import { cn } from "@/lib/utils";
 
 /** Light card that hosts a demo widget, always carrying the demo label. */
@@ -23,14 +23,14 @@ export function DemoFrame({
           <p className="truncate text-sm font-semibold text-ink">{title}</p>
           {meta ? <p className="text-xs text-ink-muted">{meta}</p> : null}
         </div>
-        <p className="inline-flex items-center gap-1.5 rounded-full border border-warning/25 bg-warning-soft px-2.5 py-1 text-[0.6875rem] font-medium text-warning">
+        <p className="inline-flex items-center gap-1.5 rounded-full border border-warning/25 bg-warning-soft px-2.5 py-1 text-xs font-medium text-warning">
           <FlaskConical size={12} aria-hidden />
           Demo
         </p>
       </div>
       <div className="p-4 sm:p-5">{children}</div>
       {footer ? <div className="border-t bg-paper/40 px-4 py-3 sm:px-5">{footer}</div> : null}
-      <p className="border-t px-4 py-2 text-[0.6875rem] text-ink-muted sm:px-5">{DEMO_LABEL}. Runs in your browser; nothing is sent.</p>
+      <p className="border-t px-4 py-2 text-xs text-ink-muted sm:px-5">{DEMO_LABEL}. Runs in your browser; nothing is sent.</p>
     </div>
   );
 }

@@ -25,7 +25,6 @@ before any release.
 | `/services/automation` | business process automation, n8n, WhatsApp automation |
 | `/services/ai-systems` | AI receptionist, AI voice agent, AI lead qualification |
 | `/services/performance-marketing` | Meta Ads / performance marketing agency |
-| `/pricing` | website development cost India, ads management fees |
 | `/solutions` | lead follow-up automation examples |
 
 ## Structured data (`src/lib/schema.ts` + `<JsonLd>`)
@@ -37,8 +36,8 @@ before any release.
 
 ## On-page
 - One `h1` per page containing the topic; h2 per section; no skipped levels.
-- Descriptive link text ("See eCommerce packages", not "here").
-- Every service page links to: pricing, contact, at least two related services, work.
+- Descriptive link text ("How we build stores", not "here").
+- Every service page links to: process, contact, at least two related services, work.
 - Image `alt` describes content; decorative images `alt=""`.
 - Clean, lowercase, hyphenated URLs. Never change an existing URL without a redirect in
   `next.config.mjs`.

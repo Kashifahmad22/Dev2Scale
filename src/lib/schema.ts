@@ -1,5 +1,5 @@
 import { siteConfig } from "@/config/site";
-import type { FaqItem } from "@/content/home";
+import type { FaqItem } from "@/data/home";
 import { absoluteUrl } from "@/lib/seo";
 
 /**

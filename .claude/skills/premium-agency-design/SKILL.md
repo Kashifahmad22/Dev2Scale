@@ -83,21 +83,20 @@ Defined in `src/app/globals.css`:
 | Pattern | Where it is used | Component |
 | --- | --- | --- |
 | Poster hero + interactive console overlapping the next section | Home hero | `home/Hero`, `visuals/EnquiryJourney` |
-| Editorial statement with footnotes | Under home hero | `home/Credibility` |
-| Sticky statement + quote-led list | Home problems, Solutions | `home/Problems` |
-| Full-width chapters (giant numeral, verb, product visual, service rows) | BUILD / AUTOMATE / GROW on home | `home/Chapters` |
+| Sticky statement + quote-led list | Home problems, Solutions | `home/Gaps` |
 | Product-visual hero (half width) | Service pages | `PageHero` + `services/ServiceHeroVisual` |
-| Triptych joined by arrows | About, services overview | `PillarsTriptych` |
+| Triptych joined by arrows | About, services overview | `home/Pillars` |
 | Annotated wireframe / pipeline / index / phases | Service scope sections | `ServiceScope` |
 | Track with numerals / vertical timeline | Process summary / Process page | `ProcessSteps` |
-| Price sheet (1px-gap grid) | Home pricing, Pricing page | `PricingOverview` |
-| Poster case study (client + figure as type, evidence beside it) | Home work, Work page | `ui/ProjectShowcase` |
+| Case-study monograph (sticky spec sidebar + chapters) | /work/* | `work/CaseStudy` |
+| Filterable two-column cards | /work | `work/WorkGrid` |
+| System diagram | Home, services, work, prototype | `story/SystemDiagramSlot` |
 | Dark demo stage | Demos | `InteractiveDemos` |
 | Poster closing CTA (full-width headline, form below) | Every page end | `FinalCTA` |
 
 ## Background rhythm
-Home: night hero → canvas → paper → canvas (Build) → night (Automate) → paper (Grow) → night
-(demos) → canvas → paper → canvas → paper → canvas → night (CTA). Inner pages alternate
+Home (seven sections plus the closing CTA): hero, gaps, connected systems, selected work, demo
+teaser, how we work, founder, closing CTA. Inner pages alternate
 canvas/paper automatically (the service template starts on canvas after a paper hero).
 
 ## Mobile composition

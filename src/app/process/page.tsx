@@ -1,3 +1,7 @@
+import { EngagementModels } from "@/components/sections/EngagementModels";
+import { FAQSection } from "@/components/sections/FAQSection";
+import { OwnershipTable } from "@/components/sections/OwnershipTable";
+import { processFaqs } from "@/data/home";
 import { PageHero } from "@/components/layout/PageHero";
 import { ProjectTracker } from "@/components/visuals/ProjectTracker";
 import { FinalCTA } from "@/components/sections/FinalCTA";
@@ -6,7 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { paymentTerms } from "@/content/agency";
+import { primaryCta } from "@/config/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -23,8 +27,8 @@ const crumbs = [
 ];
 
 const commitments = [
-  { title: "Fixed scope before payment", body: "You see exactly what’s included, the price and the milestones in writing before paying anything." },
-  { title: "Approval gates", body: `Payments follow progress — ${paymentTerms.website.join(", ").toLowerCase()}.` },
+  { title: "Fixed scope before payment", body: "You see exactly what’s included, the investment and the milestones in writing before paying anything." },
+  { title: "Approval gates", body: "Payments follow fixed milestones. You approve each stage before the next one begins." },
   { title: "Your accounts, your data", body: "Domains, hosting, ad accounts and automation tools are set up in your name with access you control." },
   { title: "A proper hand-over", body: "A walkthrough of what was built, admin access, and support after launch." },
 ];
@@ -41,7 +45,7 @@ export default function ProcessPage() {
         intro="The same process for a website, an automation or a campaign. It’s designed so you always know what’s happening, what you’re approving and what you’re paying for."
         actions={
           <Button href="/contact" size="lg">
-            Start with a free consultation
+            {primaryCta.label}
           </Button>
         }
         aside={
@@ -51,22 +55,38 @@ export default function ProcessPage() {
           </figure>
         }
       />
-      <Section tone="canvas">
-        <SectionHeading index="01" eyebrow="The process" title="Discover → Strategize → Build →" accent="Launch → Optimize." />
-        <ProcessSteps layout="timeline" />
+      <Section tone="canvas" spacing="compact">
+        <SectionHeading size="compact" index="01" eyebrow="The process" title="Discover → Strategize → Build →" accent="Launch → Optimize." />
+        <ProcessSteps />
       </Section>
-      <Section tone="paper">
-        <SectionHeading index="02" eyebrow="What you can count on" title="Commitments that" accent="protect you." />
-        <ol className="grid gap-x-10 sm:grid-cols-2">
+      <Section tone="paper" spacing="compact">
+        <SectionHeading size="compact" index="02" eyebrow="What you can count on" title="Commitments that" accent="protect you." />
+        <ol className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
           {commitments.map((c, i) => (
-            <li key={c.title} className="border-t border-ink/15 py-6">
+            <li key={c.title} className="border-t border-ink/15 py-4">
               <p className="label text-accent">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-3 text-xl font-semibold text-ink">{c.title}</h3>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">{c.body}</p>
+              <h3 className="mt-2 text-xl font-semibold text-ink">{c.title}</h3>
+              <p className="mt-1.5 text-support text-ink-soft">{c.body}</p>
             </li>
           ))}
         </ol>
       </Section>
+      <Section tone="canvas" spacing="compact" id="ownership">
+        <SectionHeading
+          size="compact"
+          index="03"
+          eyebrow="Ownership & hand-over"
+          title="What you own,"
+          accent="and what we hand over."
+          description="Every item that applies to your project is ticked off with you before we call it finished."
+        />
+        <OwnershipTable />
+      </Section>
+      <Section tone="paper" spacing="compact" id="engagement">
+        <SectionHeading size="compact" index="04" eyebrow="How we engage" title="Three ways to work with us." accent="Scope and investment in writing." />
+        <EngagementModels />
+      </Section>
+      <FAQSection items={processFaqs} index="05" title="Questions about working together." tone="canvas" />
       <FinalCTA />
     </main>
   );

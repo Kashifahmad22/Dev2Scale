@@ -34,24 +34,30 @@ Requires Node.js 18.17 or later.
 | Change | File |
 | --- | --- |
 | Company identity, contact channels, nav, footer | `src/config/site.ts` |
-| Packages, prices, case studies, process, terms | `src/content/agency.ts` |
-| Homepage copy, FAQs, industries | `src/content/home.ts` |
-| Service pages (one entry per service) | `src/content/services.ts` |
-| Interactive demo scripts (fictional, labelled) | `src/content/demos.ts` |
+| Engagement models, process, terms | `src/data/agency.ts` |
+| Homepage copy, FAQs, industries | `src/data/home.ts` |
+| Case studies and the work index | `src/data/work.ts` |
+| Founder name, photo and bio | `src/data/founder.ts` |
+| Loom links, client logos | `src/data/media.ts` |
+| Client quotes (permission-gated) | `src/data/testimonials.ts` |
+| System diagrams | `src/data/systems.ts` |
+| Service pages (one entry per service) | `src/data/services.ts` |
+| Interactive demo scripts (fictional, labelled) | `src/data/demos.ts` |
 | Design tokens | `tailwind.config.ts` and `src/app/globals.css` |
 | Metadata and structured data helpers | `src/lib/seo.ts`, `src/lib/schema.ts` |
 | Enquiry validation and delivery | `src/lib/enquiry.ts`, `src/lib/contact-delivery.ts`, `src/app/api/contact/route.ts` |
 
 When a fact is unknown (for example the founder's name or photo), leave its
-field empty. The UI then omits it; it never shows a placeholder.
+field empty. The UI then omits it or shows a designed neutral state (the founder card).
 
 ## Routes
 
 `/`, `/services`, `/services/websites`, `/services/ecommerce`,
 `/services/automation`, `/services/ai-systems`,
 `/services/performance-marketing`, `/solutions`, `/work`, `/about`,
-`/pricing`, `/process`, `/contact`, `/privacy`, `/terms`, a custom 404 page,
+`/process`, `/contact`, `/privacy`, `/terms`, a custom 404 page,
 `/sitemap.xml`, `/robots.txt` and a generated Open Graph image.
+`/pricing` and `/case-studies` redirect permanently.
 
 ## Enquiry form
 
@@ -65,8 +71,9 @@ a body size limit) and then delivers the message:
   it is sent as a Bearer token.
 
 The visitor sees a success message only after at least one channel accepts the
-message. If nothing is configured, the form shows a notice and points visitors
-to WhatsApp, email and the booking link. All variables are documented in
+message. If nothing is configured, the form offers the same brief, pre-filled, on
+WhatsApp or by email. Adding `RESEND_API_KEY` later needs no code change. All
+variables are documented in
 [.env.example](.env.example).
 
 ## Deploying (Vercel or any Node host)

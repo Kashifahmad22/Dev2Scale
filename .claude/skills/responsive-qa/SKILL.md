@@ -12,7 +12,7 @@ final QA phase.
 ## Breakpoints to test
 320 (smallest phones, zoomed views) · 375 (small phone) · 390 (iPhone 12–15) · 430 (large
 phone) · 768 (tablet portrait) · 1024 (laptop / tablet landscape) · 1280 (small laptop) ·
-1440 (desktop) · 1600 (StoryRail inline labels appear) · 1920 (wide). Tailwind: `sm 640`,
+1440 (desktop) · 1600 · 1920 (wide). Tailwind: `sm 640`,
 `md 768`, `lg 1024`, `xl 1280`, `2xl 1536`.
 
 Common 320px overflow causes found here: a `truncate` flex child without `min-w-0`

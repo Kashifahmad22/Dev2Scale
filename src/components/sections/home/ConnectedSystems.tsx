@@ -1,6 +1,7 @@
 "use client";
 
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
+import { useVisible } from "@/lib/useVisible";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -8,7 +9,6 @@ import {
   MotionConfig,
   animate,
   motion,
-  useInView,
   useMotionValue,
   useTransform,
   type MotionValue,
@@ -26,88 +26,27 @@ import {
   RotateCcw,
   Tag,
 } from "lucide-react";
-import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/SectionHeading";
-import { TextReveal } from "@/components/motion/TextReveal";
+import { LensToggle, type Lens } from "@/components/story/DualLensShowcase";
+import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
+import { Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { JourneyLine } from "@/components/visuals/JourneyLine";
+import { stations, type StageId } from "@/data/stations";
+import { stationSystems } from "@/data/systems";
 import { EASE_CLEAN } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 
 /**
- * Chapter 3 — Envision. One lead travels Attract → Convert → Respond →
- * Qualify → Close, and the journey's gaps close as it goes. A short narrated
- * sequence, not a scroll scene: it plays once while the machine is in view
- * (progress on every station; pauses on hover, on the pause button or when the
- * visitor picks a station) and ends with every gap closed. Reduced motion: no
- * autoplay, the visitor steps through. The same compact layout at every width
- * keeps the section about one screen tall. Fictional business; no metrics.
+ * Connected systems: the services as five stations of one journey. A lead
+ * travels Attract → Convert → Respond → Qualify → Close and the journey's gaps
+ * close as it goes. It plays once while in view (pauses on hover, on the pause
+ * button, when a station is picked, or in the architecture view). The lens
+ * toggle swaps the customer-facing screen for the system behind it
+ * (data/systems.ts). Reduced motion: no autoplay, the visitor steps through.
+ * Fictional business; no metrics.
  */
 
-type StageId = "attract" | "convert" | "respond" | "qualify" | "close";
-
-const STAGES: {
-  id: StageId;
-  verb: string;
-  /** Gaps (0–5, see content/journey.ts) this station closes. */
-  closes: number[];
-  /** What it takes — capabilities, not one service line. */
-  craft: string;
-  title: string;
-  body: string;
-  href: string;
-  service: string;
-}[] = [
-  {
-    id: "attract",
-    verb: "Attract",
-    closes: [0],
-    craft: "Campaigns · audiences · tracking",
-    title: "The right people find you.",
-    body: "Meta and Google campaigns aimed at buyers, not browsers.",
-    href: "/services/performance-marketing",
-    service: "Performance Marketing",
-  },
-  {
-    id: "convert",
-    verb: "Convert",
-    closes: [1],
-    craft: "Website · UX · speed",
-    title: "Visitors become enquiries.",
-    body: "Fast pages with one clear action — book, call or WhatsApp.",
-    href: "/services/websites",
-    service: "Websites",
-  },
-  {
-    id: "respond",
-    verb: "Respond",
-    closes: [2],
-    craft: "WhatsApp · AI replies · booking",
-    title: "Every enquiry gets an instant reply.",
-    body: "WhatsApp and AI replies that answer, offer slots and book — day or night.",
-    href: "/services/ai-systems",
-    service: "AI Systems",
-  },
-  {
-    id: "qualify",
-    verb: "Qualify",
-    closes: [3, 4],
-    craft: "CRM · integrations · workflows",
-    title: "Hot leads reach your team first.",
-    body: "Each lead is tagged and logged in your CRM, and follow-ups run on their own.",
-    href: "/services/automation",
-    service: "Automation",
-  },
-  {
-    id: "close",
-    verb: "Close",
-    closes: [5],
-    craft: "Follow-ups · attribution · reporting",
-    title: "Sales feed the next campaign.",
-    body: "We track which ad brought each sale — then scale what works and stop what doesn’t.",
-    href: "/services/performance-marketing",
-    service: "Performance Marketing",
-  },
-];
+const STAGES = stations;
 
 /** Number of journey gaps closed once station i is reached. */
 const closedAt = (i: number) => Math.max(...STAGES[i].closes) + 1;
@@ -117,41 +56,20 @@ const gapLabel = (closes: number[]) =>
 /** Seconds each station stays on screen while playing. */
 const STEP_SECONDS = 4.2;
 
-export function ConversionMachine() {
+export function ConnectedSystems() {
   return (
-    <section
-      id="machine"
-      aria-labelledby="machine-title"
-      className="relative z-10 -mt-6 overflow-hidden rounded-t-[1.75rem] bg-night py-section-tight text-white lg:-mt-10 lg:rounded-t-[3rem] lg:py-24"
-    >
-      <div
-        aria-hidden
-        className="grid-paper-dark pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)]"
+    <Section tone="night" id="services" spacing="compact" aria-labelledby="systems-title">
+      <SectionHeading
+        id="systems-title"
+        tone="dark"
+        eyebrow="Connected systems"
+        title="Close the gaps, and the journey"
+        accent="becomes one system."
+        description="Website, replies, records and marketing, built to work together. Follow one enquiry through five stations, then see how each is wired."
+        size="compact"
       />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-40 top-1/3 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(closest-side,rgba(28,147,255,0.16),transparent)]"
-      />
-      <Container className="relative">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <div className="lg:col-span-8">
-            <Eyebrow tone="dark">The connected journey</Eyebrow>
-            <TextReveal
-              as="h2"
-              id="machine-title"
-              tone="dark"
-              className="mt-5 max-w-[22ch] font-display text-display-md font-semibold"
-              text="Close the gaps, and the journey becomes one system."
-              muted="Website, replies, records and marketing — built to work together."
-            />
-          </div>
-          <p className="max-w-sm text-support text-white/65 lg:col-span-4 lg:justify-self-end">
-            Follow one enquiry through five stations. Each one closes a gap you just recognised.
-          </p>
-        </div>
-        <Player />
-      </Container>
-    </section>
+      <Player />
+    </Section>
   );
 }
 
@@ -160,11 +78,12 @@ export function ConversionMachine() {
 function Player() {
   const reduce = useSafeReducedMotion();
   const root = useRef<HTMLDivElement>(null);
-  const inView = useInView(root, { amount: 0.45 });
+  const inView = useVisible(root, 0.45);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hover, setHover] = useState(false);
   const [finished, setFinished] = useState(false);
+  const [lens, setLens] = useState<Lens>("business");
   const progress = useMotionValue(0);
   const last = STAGES.length - 1;
   /** Stations completed before the current one (all of them once finished). */
@@ -177,7 +96,7 @@ function Player() {
     s >= STAGES.length ? 1 : (s + p) / STAGES.length,
   );
 
-  const playing = !reduce && !paused && !finished && !hover && inView;
+  const playing = !reduce && !paused && !finished && !hover && inView && lens === "business";
 
   // Fill the current station's bar; on completion move on, or finish after the last one.
   useEffect(() => {
@@ -246,10 +165,10 @@ function Player() {
         // Pause while a mouse rests on the player (touch taps don't count: they never "leave").
         onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
         onPointerLeave={(e) => e.pointerType === "mouse" && setHover(false)}
-        className="mt-10 grid gap-5 lg:mt-12 lg:grid-cols-12 lg:gap-10"
+        className="grid gap-5 lg:grid-cols-12 lg:gap-10"
       >
         {/* Stations: compact tabs on phones and tablets, a vertical list on desktop */}
-        <div className="lg:col-span-5">
+        <div className="min-w-0 lg:col-span-5">
           <ol className="grid grid-cols-5 gap-1.5 lg:hidden">
             {STAGES.map((s, i) => (
               <li key={s.id}>
@@ -260,12 +179,12 @@ function Player() {
                   aria-label={`${s.verb}: ${gapLabel(s.closes)}`}
                   className={cn(
                     "w-full rounded-md pb-2 pt-1 text-left transition-colors duration-300",
-                    i === active ? "text-white" : "text-white/55",
+                    i === active ? "text-white" : "text-white/70",
                   )}
                 >
                   <StepBar i={i} active={active} finished={finished} progress={progress} />
-                  <span className="mt-2 block font-mono text-[0.625rem] tabular-nums text-white/55">0{i + 1}</span>
-                  <span className="block truncate text-[0.8125rem] font-semibold tracking-[-0.01em]">{s.verb}</span>
+                  <span className="mt-2 block font-mono text-xs tabular-nums text-white/70">0{i + 1}</span>
+                  <span className="block truncate text-sm font-semibold tracking-[-0.01em]">{s.verb}</span>
                 </button>
               </li>
             ))}
@@ -289,19 +208,19 @@ function Player() {
                     onClick={() => select(i)}
                     aria-current={on ? "step" : undefined}
                     className={cn(
-                      "relative w-full rounded-xl px-5 py-4 text-left transition-colors duration-300",
-                      on ? "text-white" : "text-white/55 hover:text-white/80",
+                      "relative w-full rounded-xl px-5 py-2.5 text-left transition-colors duration-200",
+                      on ? "text-white" : "text-white/70 hover:text-white/80",
                     )}
                   >
                     <span className="flex items-baseline gap-3">
-                      <span className="font-mono text-[0.75rem] tabular-nums">0{i + 1}</span>
+                      <span className="font-mono text-xs tabular-nums">0{i + 1}</span>
                       <span className="font-display text-[1.5rem] font-semibold tracking-[-0.03em] xl:text-[1.75rem]">
                         {s.verb}
                       </span>
                       <span
                         className={cn(
-                          "ml-auto font-mono text-[0.625rem] uppercase tracking-[0.14em]",
-                          on || i < active || finished ? "text-signal-bright" : "text-white/55",
+                          "ml-auto font-mono text-xs font-medium uppercase tracking-[0.14em]",
+                          on || i < active || finished ? "text-signal-bright" : "text-white/70",
                         )}
                       >
                         {gapLabel(s.closes)}
@@ -316,7 +235,8 @@ function Player() {
         </div>
 
         {/* The machine */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
+          <LensToggle lens={lens} onChange={setLens} controls="systems" className="mb-3" />
           <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-night-soft shadow-[0_40px_120px_-50px_rgba(11,95,232,0.55)]">
             {/* Whole-journey progress */}
             <motion.span
@@ -325,10 +245,15 @@ function Player() {
               className="absolute inset-x-0 top-0 z-10 h-[2px] origin-left bg-gradient-to-r from-brand-amber via-brand-orange to-brand-sky"
             />
             <div className="relative border-b border-white/10 px-4 pb-1 pt-4 sm:px-7 sm:pt-5">
-              <JourneyLine mode="connect" tone="dark" closed={closed} compact />
+              <JourneyLine mode="connect" tone="dark" closed={closed} />
             </div>
 
-            <div className="relative grid h-[19.5rem] place-items-center overflow-hidden p-5 sm:h-[21rem] sm:p-8">
+            <div
+              role="tabpanel"
+              id="systems-business"
+              aria-labelledby="systems-business-tab"
+              className={cn("relative grid h-[19.5rem] place-items-center overflow-hidden p-5 sm:h-[19.5rem] sm:p-6", lens !== "business" && "hidden")}
+            >
               <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 opacity-50" />
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
@@ -336,7 +261,7 @@ function Player() {
                   initial={{ opacity: 0, y: 28, scale: 0.96, rotateX: 8 }}
                   animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
                   exit={{ opacity: 0, y: -18, scale: 0.98 }}
-                  transition={{ duration: 0.5, ease: EASE_CLEAN }}
+                  transition={{ duration: 0.35, ease: EASE_CLEAN }}
                   style={{ transformPerspective: 900 }}
                   className="relative w-full max-w-sm"
                 >
@@ -350,7 +275,7 @@ function Player() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.4, ease: EASE_CLEAN }}
-                    className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-signal-bright px-3 py-1 text-[0.6875rem] font-semibold text-night"
+                    className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-signal-bright px-3 py-1 text-xs font-semibold text-night"
                   >
                     <Check size={12} strokeWidth={3} aria-hidden /> All six gaps closed
                   </motion.p>
@@ -358,18 +283,27 @@ function Player() {
               </AnimatePresence>
             </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-2.5 font-mono text-[0.625rem] text-white/60 sm:px-5">
+            <div
+              role="tabpanel"
+              id="systems-system"
+              aria-labelledby="systems-system-tab"
+              hidden={lens !== "system"}
+            >
+              <SystemDiagramSlot diagram={stationSystems[stage.id]} dense framed={false} />
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-2.5 text-xs text-white/70 sm:px-5">
               <span className="flex min-w-0 items-center gap-2">
                 <span className="h-1.5 w-1.5 flex-none rounded-full bg-signal-bright" />
                 <span className="truncate">{stage.craft}</span>
               </span>
-              <span className="flex-none">Illustration · fictional business</span>
+              <span className="flex-none">{lens === "business" ? "Fictional business" : "Typical build"}</span>
             </div>
           </div>
 
           {/* The current station, in words */}
           <div className="mt-5 flex items-start justify-between gap-5">
-            <div className="min-h-[6.5rem] sm:min-h-[5.5rem]">
+            <div className="min-h-[7rem] sm:min-h-[6rem]">
               <p className="text-lg font-medium text-white">{stage.title}</p>
               <p className="mt-1 max-w-md text-support text-white/65">{stage.body}</p>
               <Link
@@ -459,7 +393,7 @@ function ScreenLabel({
   children: React.ReactNode;
 }) {
   return (
-    <p className="mb-3 flex items-center gap-2 font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-ink-muted">
+    <p className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
       <Icon size={12} />
       {children}
     </p>
@@ -473,8 +407,8 @@ function AttractScreen() {
       <div className="overflow-hidden rounded-lg border border-line">
         <div className="flex items-center gap-2 px-3 py-2">
           <span className="h-5 w-5 rounded-full bg-[#0E7C86]" />
-          <span className="text-[0.6875rem] font-semibold">lakesidedental</span>
-          <span className="text-[0.5625rem] text-ink-muted">Sponsored</span>
+          <span className="text-xs font-semibold">lakesidedental</span>
+          <span className="text-xs text-ink-muted">Sponsored</span>
         </div>
         <div className="relative flex h-28 items-end bg-gradient-to-br from-[#DDF1F2] to-[#BFE3E6] p-3">
           <p className="max-w-[12rem] font-display text-[1.0625rem] font-semibold leading-tight text-[#0B3B40]">
@@ -482,10 +416,10 @@ function AttractScreen() {
           </p>
         </div>
         <div className="flex items-center justify-between px-3 py-2">
-          <span className="text-[0.625rem] text-ink-soft">
+          <span className="text-xs text-ink-soft">
             Lakeside Dental · 2 km away
           </span>
-          <span className="rounded-md bg-ink px-2 py-1 text-[0.5625rem] font-semibold text-white">
+          <span className="rounded-md bg-ink px-2 py-1 text-xs font-semibold text-white">
             Book now
           </span>
         </div>
@@ -503,18 +437,18 @@ function ConvertScreen() {
       </p>
       <div className="mt-3 grid gap-2">
         <div className="rounded-md border border-line px-2.5 py-1.5">
-          <p className="text-[0.5rem] text-ink-muted">Name</p>
-          <p className="text-[0.6875rem]">Riya Mehta</p>
+          <p className="text-xs text-ink-muted">Name</p>
+          <p className="text-xs">Riya Mehta</p>
         </div>
         <div className="rounded-md border border-line px-2.5 py-1.5">
-          <p className="text-[0.5rem] text-ink-muted">What do you need?</p>
-          <p className="text-[0.6875rem]">Toothache since yesterday</p>
+          <p className="text-xs text-ink-muted">What do you need?</p>
+          <p className="text-xs">Toothache since yesterday</p>
         </div>
         <motion.p
           initial={{ scale: 0.96 }}
           animate={{ scale: [0.96, 1.03, 1] }}
           transition={{ duration: 0.6, delay: 0.35 }}
-          className="flex items-center justify-center gap-1.5 rounded-md bg-[#167A4A] py-2 text-[0.6875rem] font-semibold text-white"
+          className="flex items-center justify-center gap-1.5 rounded-md bg-[#167A4A] py-2 text-xs font-semibold text-white"
         >
           <Check size={12} strokeWidth={3} /> Enquiry sent
         </motion.p>
@@ -547,7 +481,7 @@ function RespondScreen() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: 0.15 + i * 0.28 }}
             className={cn(
-              "max-w-[85%] rounded-lg px-2.5 py-1.5 text-[0.6875rem] leading-snug shadow-sm",
+              "max-w-[85%] rounded-lg px-2.5 py-1.5 text-xs leading-snug shadow-sm",
               m.me ? "ml-auto bg-[#DCF8C6]" : "bg-white",
             )}
           >
@@ -566,11 +500,11 @@ function QualifyScreen() {
       <div className="flex items-start justify-between">
         <div>
           <p className="text-[0.875rem] font-semibold">Riya Mehta</p>
-          <p className="text-[0.625rem] text-ink-muted">
+          <p className="text-xs text-ink-muted">
             Source: Instagram ad → website
           </p>
         </div>
-        <span className="rounded-full bg-[#FDECEA] px-2 py-0.5 text-[0.5625rem] font-semibold text-[#A3341F]">
+        <span className="rounded-full bg-[#FDECEA] px-2 py-0.5 text-xs font-semibold text-[#A3341F]">
           Urgent
         </span>
       </div>
@@ -581,13 +515,13 @@ function QualifyScreen() {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.3, delay: 0.2 + i * 0.15 }}
-            className="rounded-full bg-paper px-2 py-0.5 text-[0.5625rem] font-medium text-ink-soft"
+            className="rounded-full bg-paper px-2 py-0.5 text-xs font-medium text-ink-soft"
           >
             {t}
           </motion.span>
         ))}
       </div>
-      <ul className="mt-3 divide-y divide-line border-y border-line text-[0.625rem]">
+      <ul className="mt-3 divide-y divide-line border-y border-line text-xs">
         <li className="flex items-center justify-between py-1.5">
           <span>Assigned to front desk</span>
           <Check size={12} className="text-[#167A4A]" />
@@ -609,13 +543,13 @@ function CloseScreen() {
         <CalendarCheck size={16} className="text-[#167A4A]" /> Riya Mehta ·
         Tomorrow 10:30 am
       </p>
-      <p className="mt-1 text-[0.625rem] text-ink-muted">
+      <p className="mt-1 text-xs text-ink-muted">
         Came from: Reel · “Same-day appointments”
       </p>
-      <p className="mt-4 font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-ink-muted">
+      <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
         This week’s calls
       </p>
-      <ul className="mt-1.5 divide-y divide-line text-[0.6875rem]">
+      <ul className="mt-1.5 divide-y divide-line text-xs">
         {[
           {
             ad: "Reel · Same-day appointments",
@@ -643,7 +577,7 @@ function CloseScreen() {
             <span className="truncate">{d.ad}</span>
             <span
               className={cn(
-                "rounded-full px-2 py-0.5 text-[0.5625rem] font-semibold",
+                "rounded-full px-2 py-0.5 text-xs font-semibold",
                 d.tone,
               )}
             >

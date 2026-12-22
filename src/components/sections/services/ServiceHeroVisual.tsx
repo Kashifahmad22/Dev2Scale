@@ -1,4 +1,4 @@
-import type { ServiceSlug } from "@/content/services";
+import type { ServiceSlug } from "@/data/services";
 import { CallConsole } from "@/components/visuals/CallConsole";
 import { CampaignBoard } from "@/components/visuals/CampaignBoard";
 import { StoreMock } from "@/components/visuals/StoreMock";
@@ -26,7 +26,7 @@ export function ServiceHeroVisual({ slug, dark = false }: { slug: ServiceSlug; d
   return (
     <figure aria-label={`Illustration: ${label}`} className="w-full">
       {node}
-      <figcaption className={cn("label mt-4", dark ? "text-white/55" : "text-ink-muted")}>Illustration · {label}</figcaption>
+      <figcaption className={cn("label mt-4", dark ? "text-white/70" : "text-ink-muted")}>Illustration · {label}</figcaption>
     </figure>
   );
 }

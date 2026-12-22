@@ -6,7 +6,7 @@ description: Rules for presenting Dev2Scale's real projects credibly — what co
 # Case-Study Integrity
 
 ## When to use
-Editing `workItems` in `src/content/agency.ts`, the Work page, the Selected Work section,
+Editing `workItems` in `src/data/agency.ts`, the Work page, the Selected Work section,
 any metric/number, testimonial, logo, or anything labelled "demo".
 
 ## Evidence levels (every metric must carry one)
@@ -25,7 +25,7 @@ Store the level in `CaseStudyMetric.evidence` and render it next to the number.
 - Do not convert reported sales into ROAS/ROI.
 
 ## Current facts on record
-Source of truth: `src/content/work.ts`, traced in `DEV2SCALE_EVIDENCE_INVENTORY.md`.
+Source of truth: `src/data/work.ts`, traced in `DEV2SCALE_EVIDENCE_INVENTORY.md`.
 
 **Patna Fashion — Durga Puja Meta campaign (client project)**
 - Use only this wording: "₹2 lakh+ in business-reported sales during the campaign
@@ -69,8 +69,8 @@ Source of truth: `src/content/work.ts`, traced in `DEV2SCALE_EVIDENCE_INVENTORY.
 - Always tag it "Prototype · demonstration". Never imply that a booking or a client
   deployment happened.
 
-**Testimonials:** none exist. `src/content/testimonials.ts` is empty, and
-`ClientFeedback` renders nothing. To request feedback, use
+**Testimonials:** none exist. `src/data/testimonials.ts` is empty, and
+`VerifiedQuoteSlot` renders nothing. To request feedback, use
 `docs/client-feedback-request.md`.
 
 ## Status and evidence handling
@@ -98,7 +98,7 @@ Source of truth: `src/content/work.ts`, traced in `DEV2SCALE_EVIDENCE_INVENTORY.
 ## Adding a real case study
 1. Get from the user: client name + permission, service, period, what was done, numbers +
    their source, media with permission.
-2. Add it to `src/content/work.ts` with a `ProjectSummary` (`status`, `touchpoints`, `cta`), `Figure`s with evidence levels and captioned `Shot`s; add a route under `src/app/work/<slug>` (metadata + sitemap) and an entry in `portfolio`.
+2. Add it to `src/data/work.ts` with a `ProjectSummary` (`status`, `touchpoints`, `ctaHref`), `Figure`s with evidence levels and captioned `Shot`s; add a route under `src/app/work/<slug>` (metadata + sitemap) and an entry in `portfolio`.
 3. Service pages still read the short `workItems` entry in `agency.ts` via `CaseStudyFeature` — keep its wording identical to work.ts.
 4. Record every asset in `DEV2SCALE_EVIDENCE_INVENTORY.md`; note decisions in the QA report.
 

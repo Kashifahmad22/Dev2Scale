@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, CircleDashed, PhoneIncoming, RotateCcw } from "lucide-react";
 import { useId, useState } from "react";
-import type { CallMoment } from "@/content/work";
+import type { CallMoment } from "@/data/work";
 import { EASE_CLEAN } from "@/lib/animations";
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
  * Replays a real (test) call moment by moment: the conversation on the left,
  * the call record filling in on the right, the next action at the end.
  * Visitor-driven — nothing auto-advances. Reduced motion: lines appear at
- * once. Lines come from content/work.ts and are quoted, never written here.
+ * once. Lines come from data/work.ts and are quoted, never written here.
  */
 export function CallReplay({
   moments,
@@ -54,10 +54,10 @@ export function CallReplay({
           </span>
           <div>
             <p className="text-sm font-semibold">Incoming call · clinic front desk</p>
-            <p className="text-xs text-white/55">AI receptionist answering — recorded test call</p>
+            <p className="text-xs text-white/70">AI receptionist answering — recorded test call</p>
           </div>
         </div>
-        <span className="rounded-full border border-dashed border-white/25 px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-white/60">
+        <span className="rounded-full border border-dashed border-white/25 px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.14em] text-white/70">
           Prototype · not a client deployment
         </span>
       </div>
@@ -83,10 +83,10 @@ export function CallReplay({
               i === 2 && "sm:border-l",
             )}
           >
-            <span className={cn("block font-mono text-[0.625rem] uppercase tracking-[0.14em]", i <= active ? "text-signal-bright" : "text-white/55")}>
+            <span className={cn("block font-mono text-xs font-medium uppercase tracking-[0.14em]", i <= active ? "text-signal-bright" : "text-white/70")}>
               {m.step}
             </span>
-            <span className={cn("mt-1 block text-[0.8125rem] leading-snug", i === active ? "text-white" : "text-white/60")}>{m.title}</span>
+            <span className={cn("mt-1 block text-sm leading-snug", i === active ? "text-white" : "text-white/70")}>{m.title}</span>
             <span aria-hidden className={cn("absolute inset-x-0 bottom-0 h-0.5", i === active ? "bg-signal-bright" : "bg-transparent")} />
           </button>
         ))}
@@ -113,7 +113,7 @@ export function CallReplay({
                   }}
                   className={cn("flex flex-col", line.speaker === "caller" ? "items-end" : "items-start")}
                 >
-                  <span className="mb-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-white/55">
+                  <span className="mb-1 font-mono text-xs font-medium uppercase tracking-[0.14em] text-white/70">
                     {line.speaker === "caller" ? "Caller" : "AI receptionist"}
                   </span>
                   <span
@@ -136,15 +136,15 @@ export function CallReplay({
 
         {/* Call record */}
         <div className="flex flex-col border-t border-white/10 px-5 py-6 sm:px-6 lg:col-span-5 lg:border-t-0">
-          <p className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-white/55">Call record</p>
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-white/70">Call record</p>
           <dl className="mt-3 divide-y divide-white/10">
             {fields.map((f) => (
               <div key={f.label} className="flex items-start justify-between gap-4 py-2.5">
-                <dt className="text-sm text-white/55">{f.label}</dt>
+                <dt className="text-sm text-white/70">{f.label}</dt>
                 <dd className={cn("flex items-center gap-1.5 text-right text-sm", f.fresh ? "text-white" : "text-white/75")}>
                   {f.value}
                   {f.confirmed ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-signal-bright/15 px-2 py-0.5 text-[0.6875rem] text-signal-bright">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-signal-bright/15 px-2 py-0.5 text-xs text-signal-bright">
                       <Check size={11} aria-hidden /> read back
                     </span>
                   ) : null}
@@ -152,10 +152,10 @@ export function CallReplay({
               </div>
             ))}
           </dl>
-          <p className="mt-2 text-xs text-white/55">Personal details are hidden in this demonstration.</p>
+          <p className="mt-2 text-xs text-white/70">Personal details are hidden in this demonstration.</p>
 
           <div className="mt-6 border-t border-white/10 pt-5">
-            <p className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-white/55">Next action</p>
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-white/70">Next action</p>
             {done ? (
               <ul className="mt-3 space-y-3">
                 {nextActions.map((a) => (
@@ -163,14 +163,14 @@ export function CallReplay({
                     <Check size={16} aria-hidden className="mt-0.5 flex-none text-signal-bright" />
                     <span>
                       <span className="block text-sm text-white">{a.label}</span>
-                      <span className="block text-xs leading-relaxed text-white/50">{a.detail}</span>
+                      <span className="block text-xs leading-relaxed text-white/70">{a.detail}</span>
                     </span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="mt-3 flex items-center gap-2 text-sm text-white/55">
-                <CircleDashed size={15} aria-hidden className="text-white/55" />
+              <p className="mt-3 flex items-center gap-2 text-sm text-white/70">
+                <CircleDashed size={15} aria-hidden className="text-white/70" />
                 Call in progress — nothing is sent until the details are confirmed.
               </p>
             )}
@@ -194,7 +194,7 @@ export function CallReplay({
                 Next moment <ArrowRight size={14} aria-hidden />
               </button>
             )}
-            <span className="font-mono text-[0.6875rem] text-white/55" aria-live="polite">
+            <span className="font-mono text-xs text-white/70" aria-live="polite">
               {active + 1} / {moments.length}
             </span>
           </div>

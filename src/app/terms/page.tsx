@@ -9,7 +9,7 @@ export const metadata = buildMetadata({
 });
 
 /**
- * Website and engagement terms reflecting the published commercial model.
+ * Website and engagement terms reflecting the commercial model.
  * Have them reviewed by a qualified professional before relying on them.
  */
 export default function TermsPage() {
@@ -29,16 +29,16 @@ export default function TermsPage() {
       <LegalSection heading="Our services">
         <p>
           {name} provides website and eCommerce development, business process and AI automation, and performance marketing
-          services. The scope, deliverables, timeline and price of each engagement are set out in a written proposal.
+          services. The scope, deliverables, timeline and investment for each engagement are set out in a written proposal.
         </p>
       </LegalSection>
 
-      <LegalSection heading="Prices and payment">
+      <LegalSection heading="Scope, investment and payment">
         <ul>
-          <li>Prices on this website are in Indian rupees and are indicative ranges; the proposal states the final price.</li>
-          <li>Website and eCommerce projects: 50% before work begins, 30% after primary design approval, 20% before launch.</li>
-          <li>Performance marketing: a monthly management fee, paid in advance.</li>
-          <li>Automation and AI systems: a project fee quoted after scoping.</li>
+          <li>We agree scope and investment in a written proposal before any work starts. That proposal states the full fee.</li>
+          <li>Project work is paid in milestones set out in the proposal and tied to agreed approvals.</li>
+          <li>Ongoing work, such as performance marketing, is a management fee paid monthly in advance.</li>
+          <li>Anything outside the agreed scope is quoted separately and approved by you before it begins.</li>
           <li>
             Advertising spend is never included in our fees and is paid by you directly to the advertising platform.
           </li>

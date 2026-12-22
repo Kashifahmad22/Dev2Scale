@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { services } from "@/content/services";
+import { services } from "@/data/services";
 import { pillarStyles } from "@/lib/pillars";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +16,7 @@ export function ServicesIndex({ headingLevel = "h3" }: { headingLevel?: "h2" | "
           <RevealItem as="li" key={s.slug} className="border-b border-ink/15">
             <Link
               href={`/services/${s.slug}`}
-              className="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:py-9"
+              className="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-4 sm:grid-cols-12 sm:items-center sm:gap-6 sm:py-5"
             >
               <span className="flex items-center gap-4 font-mono text-xs text-ink-muted sm:col-span-1">
                 {String(i + 1).padStart(2, "0")}
@@ -28,7 +28,7 @@ export function ServicesIndex({ headingLevel = "h3" }: { headingLevel?: "h2" | "
               <span className="row-span-2 self-center sm:hidden">
                 <ArrowCircle />
               </span>
-              <Heading className="font-display text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] font-medium leading-none tracking-[-0.03em] text-ink transition-colors group-hover:text-accent sm:col-span-5">
+              <Heading className="font-display text-[clamp(1.75rem,1.2rem+1.4vw,2.25rem)] font-medium leading-none tracking-[-0.03em] text-ink transition-colors group-hover:text-accent sm:col-span-5">
                 {s.name}
               </Heading>
               <p className="col-span-2 text-support text-ink-soft sm:col-span-4">{s.tagline}</p>

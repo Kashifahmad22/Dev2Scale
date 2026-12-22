@@ -1,49 +1,47 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { InteractiveDemos } from "@/components/sections/demos/InteractiveDemos";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { FinalCTA } from "@/components/sections/FinalCTA";
-import { LoomWalkthrough } from "@/components/sections/LoomWalkthrough";
+import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
+import { attributionSystem, automationSystem, demoSystems } from "@/data/systems";
+import { VideoWalkthroughFrame } from "@/components/story/VideoWalkthroughFrame";
+import { walkthroughs } from "@/data/media";
 import { ServiceHeroVisual } from "@/components/sections/services/ServiceHeroVisual";
 import { ServiceScope } from "@/components/sections/services/ServiceScope";
 import { Button, TextLink } from "@/components/ui/Button";
 import { CaseStudyFeature } from "@/components/ui/CaseStudyFeature";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { PricingCard } from "@/components/ui/PricingCard";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section, type SectionTone } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import {
-  customAutomationOffer,
-  paymentTerms,
-  performancePackages,
-  websitePackages,
-  workItems,
-} from "@/content/agency";
-import { getService, services, type ServiceContent, type ServiceSlug } from "@/content/services";
+import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
+import { engagementModels, engagementTerms, workItems, type EngagementModel } from "@/data/agency";
+import { getService, services, type ServiceContent, type ServiceSlug } from "@/data/services";
 import { BrowserFrame, PhoneFrame, StatusTag } from "@/components/ui/DeviceFrame";
-import { pshFrameUrl, pshLinkText, pshStore } from "@/content/work";
+import { gharbeyond, pshFrameUrl, pshLinkText, pshStore, type ProjectSummary, type Shot } from "@/data/work";
+import { primaryCta } from "@/config/site";
 import { pillarStyles } from "@/lib/pillars";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 
-const PRICE_SUMMARY: Record<ServiceSlug, { price: string; basis: string }> = {
-  websites: { price: "₹15,000–₹30,000", basis: "One-time project fee" },
-  ecommerce: { price: "₹40,000–₹50,000", basis: "One-time project fee" },
-  automation: { price: "Custom scope", basis: "Quoted after a scoping call" },
-  "ai-systems": { price: "Custom scope", basis: "Quoted after a scoping call" },
-  "performance-marketing": { price: "₹12,000–₹30,000 / mo", basis: "Management fee · ad spend separate" },
+/** Which engagement model each service runs on (data/agency.ts). */
+const ENGAGEMENT: Record<ServiceSlug, EngagementModel["id"]> = {
+  websites: "build",
+  ecommerce: "build",
+  automation: "automation",
+  "ai-systems": "automation",
+  "performance-marketing": "retainer",
 };
 
 /** Section order per service: demo-led pages show the system before the scope. */
-type Block = "problem" | "scope" | "feature" | "useCases" | "approach";
+type Block = "problem" | "scope" | "feature" | "useCases" | "engagement";
 const ORDER: Record<ServiceSlug, Block[]> = {
-  websites: ["problem", "scope", "feature", "useCases", "approach"],
-  ecommerce: ["problem", "scope", "feature", "useCases", "approach"],
-  automation: ["problem", "feature", "scope", "useCases", "approach"],
-  "ai-systems": ["problem", "feature", "scope", "useCases", "approach"],
-  "performance-marketing": ["problem", "scope", "feature", "useCases", "approach"],
+  websites: ["problem", "scope", "feature", "useCases", "engagement"],
+  ecommerce: ["problem", "scope", "feature", "useCases", "engagement"],
+  automation: ["problem", "feature", "scope", "useCases", "engagement"],
+  "ai-systems": ["problem", "feature", "scope", "useCases", "engagement"],
+  "performance-marketing": ["problem", "scope", "feature", "useCases", "engagement"],
 };
 
 const SCOPE_ACCENT: Record<ServiceSlug, string> = {
@@ -63,17 +61,15 @@ const HERO_TONE: Record<ServiceSlug, "canvas" | "paper" | "night"> = {
   "performance-marketing": "canvas",
 };
 
-/** Full service page assembled from content/services.ts. */
+/** Full service page assembled from data/services.ts. */
 export function ServicePage({ slug }: { slug: ServiceSlug }) {
   const s = getService(slug);
-  const pillar = pillarStyles[s.pillar];
   const path = `/services/${s.slug}`;
   const crumbs = [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
     { label: s.name, href: path },
   ];
-  const price = PRICE_SUMMARY[s.slug];
   const isDemo = s.feature.startsWith("demo");
   const heroDark = HERO_TONE[s.slug] === "night";
 
@@ -87,8 +83,8 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
     switch (block) {
       case "problem":
         return (
-          <Section key={block} tone={nextTone()}>
-            <SectionHeading index={nextIndex()} eyebrow="The problem" title={s.problem.title} description={s.problem.intro} />
+          <Section key={block} spacing="compact" tone={nextTone()}>
+            <SectionHeading size="compact" index={nextIndex()} eyebrow="The problem" title={s.problem.title} description={s.problem.intro} />
             <RevealGroup as="ol" className="grid gap-x-10 md:grid-cols-3">
               {s.problem.points.map((p, i) => (
                 <RevealItem as="li" key={p.title} className="border-t border-ink/15 pb-2 pt-6">
@@ -102,13 +98,12 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         );
       case "scope":
         return (
-          <Section key={block} tone={nextTone()} id={isDemo ? "included" : "scope"}>
-            <SectionHeading
+          <Section key={block} spacing="compact" tone={nextTone()} id="scope">
+            <SectionHeading size="compact"
               index={nextIndex()}
               eyebrow="Scope"
               title={s.deliverables.title}
               accent={SCOPE_ACCENT[s.slug]}
-              layout="stacked"
             />
             <ServiceScope service={s} />
           </Section>
@@ -117,11 +112,11 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         return <Feature key={block} service={s} index={nextIndex()} tone={isDemo ? "night" : nextTone()} />;
       case "useCases":
         return (
-          <Section key={block} tone={nextTone()}>
-            <SectionHeading index={nextIndex()} eyebrow="Use cases" title={s.useCases.title} />
+          <Section key={block} spacing="compact" tone={nextTone()}>
+            <SectionHeading size="compact" index={nextIndex()} eyebrow="Use cases" title={s.useCases.title} />
             <RevealGroup as="ul" className="border-t border-ink/15">
               {s.useCases.items.map((u) => (
-                <RevealItem as="li" key={u.who} className="grid gap-2 border-b border-ink/15 py-6 sm:grid-cols-12 sm:gap-8 lg:py-7">
+                <RevealItem as="li" key={u.who} className="grid gap-2 border-b border-ink/15 py-4 sm:grid-cols-12 sm:gap-8">
                   <h3 className="title-item text-ink sm:col-span-5">{u.who}</h3>
                   <p className="text-body text-ink-soft sm:col-span-7">{u.what}</p>
                 </RevealItem>
@@ -129,38 +124,8 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
             </RevealGroup>
           </Section>
         );
-      case "approach": {
-        const tone = nextTone();
-        return (
-          <Section key={block} tone={tone}>
-            <SectionHeading
-              index={nextIndex()}
-              eyebrow="Our approach"
-              title={s.approach.title}
-              action={<TextLink href="/process">How every project runs</TextLink>}
-            />
-            <RevealGroup as="ol" className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-5">
-              {s.approach.steps.map((step, i) => (
-                <RevealItem as="li" key={step.title} className="relative border-t border-ink/15 pb-8 pt-7 lg:pb-0">
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "absolute -top-[5px] left-0 h-[9px] w-[9px] rounded-full border-2",
-                      pillar.border,
-                      i === 0 ? pillar.dot : tone === "paper" ? "bg-paper" : "bg-canvas",
-                    )}
-                  />
-                  <p className="font-display text-[2.75rem] font-medium leading-none tracking-[-0.04em] text-ink-muted">
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="title-item mt-4 text-ink">{step.title}</h3>
-                  <p className="mt-2 text-support text-ink-soft">{step.body}</p>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          </Section>
-        );
-      }
+      case "engagement":
+        return <EngagementTeaser key={block} service={s} index={nextIndex()} tone={nextTone()} />;
     }
   });
   const faqTone = nextTone();
@@ -185,17 +150,13 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         actions={
           <>
             <Button href={`/contact?need=${s.slug}`} size="lg" variant={heroDark ? "inverse" : "primary"}>
-              {s.cta.label}
+              {primaryCta.label}
             </Button>
-            <Button href="#scope" size="lg" variant={heroDark ? "outline-inverse" : "secondary"}>
+            <Button href={isDemo ? "#demo" : "#scope"} size="lg" variant={heroDark ? "outline-inverse" : "secondary"}>
               {isDemo ? "Try the demo" : "See what’s included"}
             </Button>
           </>
         }
-        facts={[
-          { label: "Investment", value: price.price },
-          { label: "Basis", value: price.basis },
-        ]}
         aside={<ServiceHeroVisual slug={s.slug} dark={heroDark} />}
       />
 
@@ -205,44 +166,54 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
 
       <RelatedServices current={s} tone={faqTone === "paper" ? "canvas" : "paper"} />
 
-      <FinalCTA title={s.cta.title} accent="" body={s.cta.body} ctaLabel={s.cta.label} ctaHref={`/contact?need=${s.slug}`} />
+      <FinalCTA title={s.cta.title} accent="" body={s.cta.body} ctaHref={`/contact?need=${s.slug}`} />
     </main>
   );
 }
 
-/** eCommerce: a real store we built (PSH), shown before the package. No store numbers exist. */
-function StoreShowcase() {
-  const s = pshStore.summary;
+/** A real project we built for this service. Facts come from data/work.ts. */
+function BuildShowcase({
+  project,
+  kicker,
+  desktop,
+  mobile,
+  frameUrl,
+  live,
+}: {
+  project: ProjectSummary;
+  kicker: string;
+  desktop: Shot;
+  mobile: Shot;
+  frameUrl: string;
+  live: { label: string; href: string };
+}) {
   return (
-    <article aria-labelledby="store-built" className="mb-20 border-b border-ink/15 pb-16 lg:mb-24 lg:pb-20">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink py-4 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-ink-muted">
-        <span>A store we built · {pshStore.launchStatus}</span>
-        <StatusTag status={s.status} />
+    <article aria-labelledby="build-proof">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink py-4">
+        <span className="label text-ink-muted">{kicker}</span>
+        <StatusTag status={project.status} />
       </div>
-      <div className="grid gap-10 pt-8 lg:grid-cols-12 lg:gap-12 lg:pt-10">
-        <Reveal className="lg:col-span-4">
-          <h2 id="store-built" className="font-display text-display-md font-semibold text-ink">
-            {s.client}
+      <div className="grid gap-10 pt-6 lg:grid-cols-12 lg:gap-12">
+        <Reveal className="min-w-0 lg:col-span-4">
+          <h2 id="build-proof" className="font-display text-display-md font-semibold text-ink">
+            {project.client}
           </h2>
-          <p className="mt-4 text-xl font-medium leading-snug text-ink">{s.headline}</p>
-          <p className="mt-4 text-body text-ink-soft">{s.dek}</p>
+          <p className="mt-4 text-xl font-medium leading-snug text-ink">{project.headline}</p>
           <ul className="mt-6 flex flex-wrap gap-2">
-            {s.capabilities.map((c) => (
+            {project.capabilities.map((c) => (
               <li key={c} className="rounded-full border border-ink/15 px-3 py-1 text-sm text-ink-soft">
                 {c}
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Button href={s.href}>See the store, screen by screen</Button>
-            <TextLink href={pshStore.previewUrl}>
-              {pshLinkText}
-            </TextLink>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Button href={project.href}>See the case study</Button>
+            <TextLink href={live.href}>{live.label}</TextLink>
           </div>
         </Reveal>
-        <Reveal delay={0.08} className="relative lg:col-span-8">
-          <BrowserFrame shot={pshStore.walkthrough[3].shot} url={pshFrameUrl} sizes="(min-width: 1024px) 60vw, 100vw" className="lg:mr-[10%]" />
-          <PhoneFrame shot={pshStore.mobile[2]} crop sizes="200px" className="absolute -bottom-8 right-0 hidden w-[22%] max-w-[13rem] sm:block" />
+        <Reveal className="relative min-w-0 lg:col-span-8">
+          <BrowserFrame shot={desktop} url={frameUrl} sizes="(min-width: 1024px) 60vw, 100vw" className="lg:mr-[10%]" />
+          <PhoneFrame shot={mobile} crop sizes="200px" className="absolute -bottom-8 right-0 hidden w-[22%] max-w-[13rem] sm:block" />
         </Reveal>
       </div>
     </article>
@@ -252,61 +223,38 @@ function StoreShowcase() {
 /** The block that proves this particular service. */
 function Feature({ service, index, tone }: { service: ServiceContent; index: string; tone: SectionTone }) {
   switch (service.feature) {
-    case "website-packages":
+    case "website-proof":
       return (
-        <Section tone={tone} id="packages">
-          <SectionHeading
-            index={index}
-            eyebrow="Packages"
-            title="Three website packages."
-            accent="Pick the one you need."
-            description="One-time project fees. Domain and hosting are held in your name and paid separately."
+        <Section tone={tone} spacing="compact" id="proof">
+          <BuildShowcase
+            project={gharbeyond.summary}
+            kicker={`${index} / A website we built · live`}
+            desktop={gharbeyond.walkthrough[4].shot}
+            mobile={gharbeyond.mobile[0]}
+            frameUrl="gharbeyond.com/plan-your-trip"
+            live={{ label: "Visit gharbeyond.com", href: gharbeyond.liveUrl }}
           />
-          <div className="grid gap-5 lg:grid-cols-2">
-            {websitePackages
-              .filter((p) => p.id !== "ecommerce-growth")
-              .map((p) => (
-                <Reveal key={p.id}>
-                  <PricingCard pkg={p} />
-                </Reveal>
-              ))}
-          </div>
-          <PaymentNote />
-          <p className="mt-4 text-sm text-ink-soft">
-            Selling products online? See the <TextLink href="/services/ecommerce">eCommerce package</TextLink>
-          </p>
         </Section>
       );
 
-    case "ecommerce-package": {
-      const store = websitePackages.find((p) => p.id === "ecommerce-growth")!;
-      const scale = performancePackages.find((p) => p.id === "ecommerce-scale")!;
+    case "ecommerce-proof":
       return (
-        <Section tone={tone} id="packages">
-          <StoreShowcase />
-          <SectionHeading
-            index={index}
-            eyebrow="Package"
-            title="Build the store. Then grow it."
-            description="The store is a one-time project. If you want us to run the advertising afterwards, that’s a separate monthly engagement — ad spend is always yours and separate."
+        <Section tone={tone} spacing="compact" id="proof">
+          <BuildShowcase
+            project={pshStore.summary}
+            kicker={`${index} / A store we built · ${pshStore.launchStatus}`}
+            desktop={pshStore.walkthrough[3].shot}
+            mobile={pshStore.mobile[2]}
+            frameUrl={pshFrameUrl}
+            live={{ label: pshLinkText, href: pshStore.previewUrl }}
           />
-          <div className="grid gap-5 lg:grid-cols-2">
-            <Reveal>
-              <PricingCard pkg={store} />
-            </Reveal>
-            <Reveal delay={0.08}>
-              <PricingCard pkg={scale} />
-            </Reveal>
-          </div>
-          <Exclusions />
         </Section>
       );
-    }
 
     case "demo-follow-up":
       return (
-        <Section tone={tone} id="scope">
-          <SectionHeading
+        <Section tone={tone} spacing="compact" id="demo">
+          <SectionHeading size="compact"
             index={index}
             tone="dark"
             eyebrow="Demonstration"
@@ -315,14 +263,14 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
             description="Two workflows we commonly build. Change the inputs and watch what the system does. Fictional data; nothing is sent."
           />
           <InteractiveDemos ids={["follow-up", "crm"]} />
-          <CustomQuote />
+          <SystemDiagramSlot diagram={automationSystem} className="mt-10" />
         </Section>
       );
 
     case "demo-receptionist":
       return (
-        <Section tone={tone} id="scope">
-          <SectionHeading
+        <Section tone={tone} spacing="compact" id="demo">
+          <SectionHeading size="compact"
             index={index}
             tone="dark"
             eyebrow="Demonstration"
@@ -331,32 +279,33 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
             description="Step through an after-hours call, or play the customer in a WhatsApp qualification flow. Fictional businesses; runs in your browser."
           />
           <InteractiveDemos ids={["receptionist", "whatsapp"]} />
-          <div className="mt-16 grid gap-8 border-t border-line-dark pt-12 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <p className="label text-white/55">Recorded walkthrough</p>
+          <SystemDiagramSlot diagram={demoSystems.receptionist} className="mt-10" />
+          <div className="mt-10 grid gap-8 border-t border-line-dark pt-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="label text-white/70">Recorded walkthrough</p>
               <h3 className="mt-3 text-2xl font-semibold text-white">A lead-qualification bot, start to finish.</h3>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-white/70">
                 A short screen recording of a qualification flow in action. It loads from Loom only when you press play.
               </p>
             </div>
-            <div className="lg:col-span-8">
-              <LoomWalkthrough loomId="0dc081748b674312b101950c26ad8b1a" title="Lead qualification bot walkthrough" />
+            <div className="lg:col-span-7">
+              <VideoWalkthroughFrame video={walkthroughs.aiSystems} />
             </div>
           </div>
-          <CustomQuote />
         </Section>
       );
 
     case "performance":
       return (
-        <Section tone={tone} id="packages">
-          <SectionHeading
+        <Section tone={tone} spacing="compact" id="proof">
+          <SectionHeading size="compact"
             index={index}
-            eyebrow="Proof & packages"
+            eyebrow="Proof"
             title="A campaign we ran,"
-            accent="and how we charge."
-            description="Our management fee is monthly. Your advertising budget is separate and paid from your own ad account."
+            accent="with its caveats."
+            description="Your advertising budget is always separate from our fee, and paid from your own ad account."
           />
+          <SystemDiagramSlot diagram={attributionSystem} className="mb-8" />
           <Reveal>
             <CaseStudyFeature study={workItems[0]} showCta={false} />
           </Reveal>
@@ -364,81 +313,57 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
             Same owner, online: we also built the store for {pshStore.summary.client}, the showroom’s saree sister brand.{" "}
             <TextLink href={pshStore.summary.href}>See the store</TextLink>
           </p>
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
-            {performancePackages.map((p) => (
-              <Reveal key={p.id}>
-                <PricingCard pkg={p} />
-              </Reveal>
-            ))}
-          </div>
-          <p className="mt-6 text-sm text-ink-soft">{paymentTerms.performance} {paymentTerms.advertising}</p>
         </Section>
       );
   }
 }
 
-function PaymentNote() {
+/** How this service runs and how it's agreed, in one compact block: details live on /process. */
+function EngagementTeaser({ service, index, tone }: { service: ServiceContent; index: string; tone: SectionTone }) {
+  const model = engagementModels.find((m) => m.id === ENGAGEMENT[service.slug])!;
   return (
-    <div className="mt-8 grid gap-6 rounded-xl border bg-card p-6 sm:grid-cols-3 sm:p-7">
-      <p className="label text-ink-muted sm:col-span-1">How payment works</p>
-      <ol className="grid gap-3 sm:col-span-2 sm:grid-cols-3">
-        {paymentTerms.website.map((t) => (
-          <li key={t} className="text-sm leading-relaxed text-ink">
-            {t}
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
-function Exclusions() {
-  return (
-    <div className="mt-8 rounded-xl border bg-card p-6 sm:p-7">
-      <p className="label text-ink-muted">Not included — billed separately if needed</p>
-      <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-        {paymentTerms.exclusions.map((e) => (
-          <li key={e} className="text-sm text-ink-soft">
-            {e}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function CustomQuote() {
-  return (
-    <div className="mt-16 grid gap-8 rounded-xl border border-line-dark bg-night-soft p-6 sm:p-9 lg:grid-cols-12">
-      <div className="lg:col-span-5">
-        <p className="label text-white/55">Pricing</p>
-        <p className="mt-3 font-display text-3xl font-semibold text-white">{customAutomationOffer.price}</p>
-        <p className="mt-2 text-[0.9375rem] leading-relaxed text-white/70">{customAutomationOffer.description}</p>
-      </div>
-      <div className="lg:col-span-7">
-        <p className="label text-white/55">How we quote</p>
-        <ol className="mt-4 space-y-3">
-          {customAutomationOffer.howWeQuote.map((step, i) => (
-            <li key={step} className="flex gap-4 text-[0.9375rem] text-white/85">
-              <span className="font-mono text-sm text-accent-bright">{String(i + 1).padStart(2, "0")}</span>
-              {step}
-            </li>
-          ))}
-        </ol>
-        <div className="mt-6">
-          <Button href="/contact?need=automation" variant="inverse">
-            {customAutomationOffer.cta}
-          </Button>
+    <Section tone={tone} spacing="compact" id="engagement">
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-7">
+          <Eyebrow index={index}>{service.approach.title}</Eyebrow>
+          <ol className="mt-6 border-t border-ink/15">
+            {service.approach.steps.map((step, i) => (
+              <li key={step.title} className="grid grid-cols-[2rem_1fr] gap-x-3 border-b border-ink/15 py-3.5 sm:grid-cols-[2rem_11rem_1fr]">
+                <span className="pt-0.5 font-mono text-xs text-ink-muted">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-semibold text-ink">{step.title}</span>
+                <span className="col-start-2 text-support text-ink-soft sm:col-start-3">{step.body}</span>
+              </li>
+            ))}
+          </ol>
+          <TextLink href="/process" className="mt-5">
+            How every project runs
+          </TextLink>
+        </div>
+        <div className="self-start rounded-xl border bg-card p-6 sm:p-8 lg:col-span-5">
+          <p className="label text-ink-muted">How we engage</p>
+          <h2 className="mt-3 text-display-sm text-ink">{model.name}</h2>
+          <p className="mt-3 text-support text-ink-soft">{model.summary}</p>
+          <ul className="mt-5 space-y-2">
+            {engagementTerms.promises.map((p) => (
+              <li key={p} className="flex gap-2.5 text-support text-ink">
+                <Check size={16} aria-hidden className="mt-1 flex-none text-success" />
+                {p}
+              </li>
+            ))}
+          </ul>
+          <TextLink href={`/contact?need=${service.slug}`} className="mt-6">
+            Discuss scope
+          </TextLink>
         </div>
       </div>
-    </div>
+    </Section>
   );
 }
 
 function RelatedServices({ current, tone }: { current: ServiceContent; tone: SectionTone }) {
   const related = current.related.map((slug) => services.find((x) => x.slug === slug)!);
   return (
-    <Section tone={tone} spacing="tight" aria-labelledby="related-title">
+    <Section tone={tone} spacing="compact" aria-labelledby="related-title">
       <div className="grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-3">
           <h2 id="related-title" className="label text-ink-muted">

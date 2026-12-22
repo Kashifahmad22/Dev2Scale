@@ -1,3 +1,4 @@
+import { VerifiedQuoteSlot } from "@/components/story/VerifiedQuoteSlot";
 import { PageHero } from "@/components/layout/PageHero";
 import { ConnectedParts } from "@/components/visuals/ConnectedParts";
 import { FinalCTA } from "@/components/sections/FinalCTA";
@@ -8,14 +9,14 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { siteConfig } from "@/config/site";
+import { primaryCta, siteConfig } from "@/config/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "About Dev2Scale",
   description:
-    "Dev2Scale is a founder-led digital growth and automation partner for businesses in India and beyond — combining web development, automation and performance marketing.",
+    "Dev2Scale is a founder-led team building connected web, automation and growth systems for D2C brands, SMEs and scaling businesses in India and beyond — combining web development, automation and performance marketing.",
   path: "/about",
 });
 
@@ -40,10 +41,10 @@ export default function AboutPage() {
         eyebrow="About"
         title="We connect the parts of a business"
         accent="that usually work alone."
-        intro={`${siteConfig.name} combines web development, automation and performance marketing for small and medium-sized businesses — primarily in India, and open to clients anywhere. Our view is simple: the website, the inbox and the ad account are usually built by different people who never talk to each other, and the business loses customers in between.`}
+        intro={`${siteConfig.name} combines web development, automation and performance marketing for D2C brands, growing SMEs and ambitious service businesses — primarily in India, and open to clients anywhere. Our view is simple: the website, the inbox and the ad account are usually built by different people who never talk to each other, and the business loses customers in between.`}
         actions={
           <Button href="/contact" size="lg">
-            Talk to us
+            {primaryCta.label}
           </Button>
         }
         aside={
@@ -54,8 +55,8 @@ export default function AboutPage() {
         }
       />
 
-      <Section tone="paper">
-        <SectionHeading
+      <Section tone="paper" spacing="compact">
+        <SectionHeading size="compact"
           index="01"
           eyebrow="How we work"
           title="Founder-led,"
@@ -65,8 +66,8 @@ export default function AboutPage() {
         <FounderNote />
       </Section>
 
-      <Section tone="canvas">
-        <SectionHeading
+      <Section tone="canvas" spacing="compact">
+        <SectionHeading size="compact"
           index="02"
           eyebrow="What we bring"
           title="Three disciplines that"
@@ -76,11 +77,11 @@ export default function AboutPage() {
         <PillarsTriptych />
       </Section>
 
-      <Section tone="paper">
-        <SectionHeading index="03" eyebrow="What we don’t do" title="A few things" accent="we’ll never do." layout="stacked" />
+      <Section tone="paper" spacing="compact">
+        <SectionHeading size="compact" index="03" eyebrow="What we don’t do" title="A few things" accent="we’ll never do." />
         <RevealGroup as="ul" className="grid gap-x-12 md:grid-cols-2">
           {notThis.map((t, i) => (
-            <RevealItem as="li" key={t} className="flex gap-5 border-t border-ink/15 py-7">
+            <RevealItem as="li" key={t} className="flex gap-5 border-t border-ink/15 py-5">
               <span className="font-mono text-xs text-ink-muted">{String(i + 1).padStart(2, "0")}</span>
               <p className="font-display text-xl font-medium leading-snug tracking-[-0.015em] text-ink sm:text-[1.375rem]">{t}</p>
             </RevealItem>
@@ -88,6 +89,7 @@ export default function AboutPage() {
         </RevealGroup>
       </Section>
 
+      <VerifiedQuoteSlot />
       <FinalCTA />
     </main>
   );

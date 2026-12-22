@@ -14,9 +14,10 @@ src/app/            routes (server components by default), api/, sitemap, robots
 src/components/
   layout/           Navbar, Footer, PageHero, LegalShell — page chrome
   ui/               primitives: Button, Container, Section, SectionHeading, Reveal,
-                    Accordion, Breadcrumbs, JsonLd, Logo, PricingCard …
+                    Accordion, Breadcrumbs, JsonLd, Logo, DeviceFrame …
+  story/            slots that render nothing when their data is empty
   sections/         composed sections (home/, demos/, ContactForm, FinalCTA …)
-src/content/        typed copy & data (agency, home, services, demos) — no JSX
+src/data/        typed copy & data (agency, home, services, demos) — no JSX
 src/config/site.ts  identity, contact channels, nav, footer
 src/lib/            seo.ts, schema.ts, contact.ts, animations.ts, utils.ts
 ```
@@ -26,7 +27,7 @@ src/lib/            seo.ts, schema.ts, contact.ts, animations.ts, utils.ts
    primitive with a prop before writing a near-duplicate.
 2. **Server first.** Only add `"use client"` for state, effects, browser APIs or Framer
    Motion. Keep client islands small; pass plain data down.
-3. **Content lives in `src/content`.** Components receive data via props or import typed
+3. **Content lives in `src/data`.** Components receive data via props or import typed
    content. No business facts hard-coded in JSX.
 4. **Links:** internal → `next/link` (Button does this automatically for `/` and `#`
    hrefs); external → `target="_blank" rel="noopener noreferrer"`.
@@ -45,7 +46,7 @@ src/lib/            seo.ts, schema.ts, contact.ts, animations.ts, utils.ts
     `lib/contact.ts` / route handlers only.
 
 ## Adding a page
-1. Content → `src/content/…`. 2. Route `src/app/<slug>/page.tsx` exporting
+1. Content → `src/data/…`. 2. Route `src/app/<slug>/page.tsx` exporting
 `metadata = buildMetadata({...})`. 3. Compose `PageHero` + sections + `FinalCTA`.
 4. Add breadcrumb + relevant JSON-LD via `JsonLd`. 5. Add to `sitemap.ts` and, if
 primary, `navLinks`/footer. 6. Run `npm run typecheck && npm run lint && npm run build`.

@@ -7,7 +7,7 @@ interface SectionProps {
   children: React.ReactNode;
   id?: string;
   tone?: SectionTone;
-  spacing?: "default" | "tight" | "none";
+  spacing?: "default" | "tight" | "compact" | "none";
   /** Hairline at the top edge — used between same-tone sections. */
   divider?: boolean;
   className?: string;
@@ -45,6 +45,7 @@ export function Section({
         TONES[tone],
         spacing === "default" && "py-section",
         spacing === "tight" && "py-section-tight",
+        spacing === "compact" && "py-9 lg:py-[3.75rem]",
         divider && (tone === "night" ? "border-t border-line-dark" : "border-t"),
         id && "scroll-mt-20",
         className,

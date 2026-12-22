@@ -1,3 +1,5 @@
+import { FAQSection } from "@/components/sections/FAQSection";
+import { contactFaqs } from "@/data/home";
 import { CalendarDays, Facebook, Instagram, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { ContactForm } from "@/components/sections/ContactForm";
@@ -5,7 +7,6 @@ import { directChannels } from "@/components/sections/FinalCTA";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
-import { isContactConfigured } from "@/lib/contact-delivery";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -24,7 +25,7 @@ const crumbs = [
 const nextSteps = [
   "We read your message and reply by email or WhatsApp.",
   "If it’s a fit, we book a free consultation to understand the business.",
-  "You receive a written proposal with scope, price and milestones.",
+  "You receive a written proposal with scope, investment and milestones.",
 ];
 
 export default function ContactPage() {
@@ -46,16 +47,17 @@ export default function ContactPage() {
     <main id="main">
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero
+        compact
         breadcrumbs={crumbs}
         eyebrow="Contact"
         title="Let’s talk about"
         accent="your project."
         intro="Tell us what you want to build, automate or grow. A short message is enough — we’ll come back with questions or a time to talk. The first consultation is free and there’s no obligation."
       />
-      <Section tone="paper">
+      <Section tone="paper" spacing="compact">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7 lg:order-2">
-            <ContactForm configured={isContactConfigured()} channels={directChannels()} />
+            <ContactForm channels={directChannels()} />
           </div>
           <aside className="lg:col-span-5 lg:order-1" aria-label="Other ways to reach us">
             <h2 className="label font-mono text-ink-muted">Prefer another way?</h2>
@@ -84,7 +86,7 @@ export default function ContactPage() {
 
             {socials.length ? (
               <>
-                <h2 className="label mt-12 font-mono text-ink-muted">Follow our work</h2>
+                <h2 className="label mt-8 font-mono text-ink-muted">Follow our work</h2>
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {socials.map(({ href, icon: Icon, label }) => (
                     <li key={label}>
@@ -104,10 +106,10 @@ export default function ContactPage() {
               </>
             ) : null}
 
-            <h2 className="label mt-12 font-mono text-ink-muted">What happens next</h2>
+            <h2 className="label mt-8 font-mono text-ink-muted">What happens next</h2>
             <ol className="mt-5 space-y-4">
               {nextSteps.map((s, i) => (
-                <li key={s} className="flex gap-4 text-[0.9375rem] leading-relaxed text-ink-soft">
+                <li key={s} className="flex gap-4 text-support text-ink-soft">
                   <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
                   {s}
                 </li>
@@ -116,6 +118,7 @@ export default function ContactPage() {
           </aside>
         </div>
       </Section>
+      <FAQSection items={contactFaqs} title="Before you write to us." tone="canvas" withSchema={false} />
     </main>
   );
 }

@@ -6,11 +6,14 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button, TextLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { StatusTag } from "@/components/ui/DeviceFrame";
+import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
+import { prototypeSystem } from "@/data/systems";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
-import { receptionist as r } from "@/content/work";
+import { receptionist as r } from "@/data/work";
+import { primaryCta } from "@/config/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -50,10 +53,10 @@ export default function ReceptionistPrototypePage() {
               </div>
               <h1 className="mt-6 font-display text-display-lg font-semibold">
                 One phone call,
-                <span className="block text-white/45">handled from hello to next step.</span>
+                <span className="block text-white/65">handled from hello to next step.</span>
               </h1>
             </div>
-            <div className="motion-safe:animate-fade-up lg:col-span-5">
+            <div className="lg:col-span-5">
               <p className="text-lead text-white/70">
                 Step through a real test call with an AI receptionist: what it understood, what it captured, and what happens
                 after the caller hangs up.
@@ -63,13 +66,13 @@ export default function ReceptionistPrototypePage() {
 
           <div className="mt-12 lg:mt-14">
             <CallReplay moments={r.moments} nextActions={r.nextActions} />
-            <p className="mt-4 max-w-3xl text-sm text-white/50">{r.source}</p>
+            <p className="mt-4 max-w-3xl text-sm text-white/70">{r.source}</p>
           </div>
         </Container>
       </section>
 
       {/* The problem */}
-      <Section tone="canvas">
+      <Section tone="canvas" spacing="tight">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Eyebrow index="01">The problem it solves</Eyebrow>
@@ -93,10 +96,23 @@ export default function ReceptionistPrototypePage() {
         </div>
       </Section>
 
-      {/* What the test showed */}
-      <Section tone="paper">
+      <Section tone="night" spacing="tight" id="system">
         <SectionHeading
           index="02"
+          size="compact"
+          tone="dark"
+          eyebrow="Under the hood"
+          title="From ring to record,"
+          accent="with a way out to a person."
+        />
+        <SystemDiagramSlot diagram={prototypeSystem} />
+      </Section>
+
+      {/* What the test showed */}
+      <Section tone="paper" spacing="tight">
+        <SectionHeading
+          index="03"
+          size="compact"
           eyebrow="What the test call showed"
           title="What worked,"
           accent="and what we’d change."
@@ -131,9 +147,10 @@ export default function ReceptionistPrototypePage() {
       </Section>
 
       {/* Dental configuration */}
-      <Section tone="canvas">
+      <Section tone="canvas" spacing="tight">
         <SectionHeading
-          index="03"
+          index="04"
+          size="compact"
           eyebrow="Configured for a dental practice"
           title="The rules we wrote"
           accent="for a dental front desk."
@@ -158,7 +175,7 @@ export default function ReceptionistPrototypePage() {
             </p>
           </div>
           <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
-            <Button href={r.summary.cta.href} className="max-sm:h-auto max-sm:min-h-12 max-sm:whitespace-normal max-sm:py-3 max-sm:text-center">{r.summary.cta.label}</Button>
+            <Button href={r.summary.ctaHref}>{primaryCta.label}</Button>
             <TextLink href="/services/ai-systems">About AI systems</TextLink>
           </div>
         </div>

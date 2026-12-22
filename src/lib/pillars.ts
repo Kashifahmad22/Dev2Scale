@@ -1,4 +1,4 @@
-import type { PillarId } from "@/content/agency";
+import type { PillarId } from "@/data/agency";
 
 /**
  * Pillar colour coding, from the logo. Build = electric blue, Automate = cyan,

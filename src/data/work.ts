@@ -8,7 +8,7 @@
  * - Numbers carry their source (`evidence`) and a plain-language note.
  * - Empty arrays / null fields render nothing — never fill them with guesses.
  */
-import type { Evidence } from "@/content/agency";
+import type { Evidence } from "@/data/agency";
 
 export type ProjectStatus = "client-project" | "prototype";
 
@@ -32,6 +32,13 @@ export interface Figure {
   note: string;
 }
 
+export interface Decision {
+  title: string;
+  body: string;
+  /** The obvious other route. With one, the decision renders as a callout card. */
+  alternative?: string;
+}
+
 export interface ProjectSummary {
   slug: string;
   href: string;
@@ -41,10 +48,11 @@ export interface ProjectSummary {
   status: ProjectStatus;
   headline: string;
   dek: string;
-  /** Journey touchpoints (content/journey.ts) this work strengthens. */
+  /** Journey touchpoints (data/journey.ts) this work strengthens. */
   touchpoints: string[];
   capabilities: string[];
-  cta: { label: string; href: string };
+  /** Contextual contact link; the wording is always primaryCta.label. */
+  ctaHref: string;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -66,9 +74,11 @@ export const gharbeyond = {
     dek: "We designed and built gharbeyond.com for a travel agency in Begusarai, Bihar — destinations, packages with prices and itineraries, and a trip planner that sends a complete enquiry straight to the agency’s WhatsApp.",
     touchpoints: ["Visit", "Enquire", "Reply"],
     capabilities: ["Website design", "Front-end development", "Content structure", "WhatsApp enquiry flow", "Launch on Vercel"],
-    cta: { label: "Discuss a website like this", href: "/contact?need=websites" },
+    ctaHref: "/contact?need=websites",
   } satisfies ProjectSummary,
   liveUrl: "https://gharbeyond.com",
+  /** Where the screenshots come from; shown under the gallery. */
+  captureSource: "live site, captured Dec 2026",
   facts: [
     { label: "Client", value: "Ghar Beyond, travel agency · Begusarai, Bihar" },
     { label: "What we did", value: "Design, development and launch" },
@@ -132,21 +142,24 @@ export const gharbeyond = {
   decisions: [
     {
       title: "Enquiries go where the agency already replies",
+      alternative: "A contact form that emails a shared inbox",
       body: "The planner hands off to WhatsApp — the channel the team works in all day — with every answer pre-filled. Arriving from a destination page pre-selects that destination.",
     },
     {
       title: "Prices shown, with the honest caveat",
+      alternative: "Hide prices behind “contact us”",
       body: "“Starts from” figures on every card help visitors self-qualify; each package says pricing is confirmed for the traveller’s dates, so nobody feels baited.",
     },
     {
       title: "Content the agency can extend",
+      alternative: "Hard-code every trip into its own page",
       body: "Destinations and packages live in two data files. Adding a trip is one new entry and an image — no rebuild of the design.",
     },
     {
       title: "Fast, simple, cheap to run",
       body: "A static multi-page site with no framework and no build step, hosted on Vercel, with page titles, a sitemap and robots file for search.",
     },
-  ],
+  ] satisfies Decision[],
   demonstrates: [
     "We design for the enquiry, not just the homepage: the site is built around the moment a visitor decides to ask.",
     "We connect the website to how the business actually replies — here, WhatsApp.",
@@ -180,7 +193,7 @@ export const pshStore = {
     dek: "We designed and built the online store for PSH (Patna Saree Handloom), the saree and ethnic-wear sister brand of Patna Fashion. Catalogue, filters, festive collections, Razorpay checkout and the admin behind it, and we run Meta campaigns for both brands.",
     touchpoints: ["Discover", "Visit", "Enquire"],
     capabilities: ["Store design", "Catalogue structure", "Filters & collections", "Cart & checkout", "Razorpay payments", "Store admin", "Meta campaigns"],
-    cta: { label: "Discuss a store like this", href: "/contact?need=ecommerce" },
+    ctaHref: "/contact?need=ecommerce",
   } satisfies ProjectSummary,
   /** Where the store is reachable today (preview deployment). */
   previewUrl: "https://frontend-omega-red-85.vercel.app/",
@@ -192,6 +205,8 @@ export const pshStore = {
    */
   domainLive: false,
   launchStatus: "Built · launching soon",
+  /** Where the screenshots come from; shown under the gallery. */
+  captureSource: "preview build, captured Dec 2026",
   facts: [
     { label: "Client", value: "PSH Sarees & Ethnic Wear · sister brand of Patna Fashion" },
     { label: "What we did", value: "Store design and development" },
@@ -317,21 +332,24 @@ export const pshStore = {
   decisions: [
     {
       title: "Built to be the place ads point to",
+      alternative: "Send every campaign to the homepage",
       body: "Festive collection pages (Dhanteras, Diwali, Chhath) and price bands give each campaign a landing page that matches its message, instead of the homepage.",
     },
     {
       title: "Pay online, no chat needed",
+      alternative: "Take orders and payment details over chat",
       body: "Razorpay takes UPI, cards and netbanking at checkout, so a buyer can order without messaging the shop first.",
     },
     {
       title: "Honest about what’s not there yet",
+      alternative: "Publish empty category pages",
       body: "Suits and kurtis are marked “Coming soon”, and product details are shown as supplied, so nobody lands on an empty page.",
     },
     {
       title: "Built for the phone",
       body: "Filters in a drawer, swipeable product photos and a sticky Add to cart bar, so the whole path works on a small screen.",
     },
-  ],
+  ] satisfies Decision[],
   demonstrates: [
     "We build stores around how a category is actually bought: occasion, fabric and budget for sarees.",
     "We give campaigns somewhere worth landing: a page per festival and per price band.",
@@ -365,7 +383,7 @@ export const patnaFashion = {
     dek: "Meta “Call now” ads for a men’s fashion showroom in Begusarai during the Durga Puja season — real stock, one clear offer, and calls as the measure.",
     touchpoints: ["Discover", "Enquire"],
     capabilities: ["Campaign strategy", "Creative direction", "Meta Ads setup", "Call-focused optimisation"],
-    cta: { label: "Talk about your marketing", href: "/contact?need=marketing" },
+    ctaHref: "/contact?need=marketing",
   } satisfies ProjectSummary,
   /** Business-reported outcome — always shown with `attributionNote`. */
   outcome: [
@@ -418,10 +436,12 @@ export const patnaFashion = {
     },
     {
       title: "One offer, impossible to miss",
+      alternative: "A list of discounts",
       body: "“Buy 2 Get 1 Free” takes up half the frame. No list of discounts — one reason to visit.",
     },
     {
       title: "Real shop, real stock",
+      alternative: "Stock photography",
       body: "Filmed inside the showroom: the actual shirts on the counter, the actual sherwanis on the rail. No stock photography.",
     },
     {
@@ -430,9 +450,10 @@ export const patnaFashion = {
     },
     {
       title: "Calls as the result",
+      alternative: "Ask for a form or a website visit",
       body: "A call bar on the creative and a “Call now” button. Campaigns are optimised for calls placed, so the measure matches what the shop wants: people asking.",
     },
-  ],
+  ] satisfies Decision[],
   creatives: [
     {
       src: pf("creative-buy-2-get-1"),
@@ -483,7 +504,7 @@ export const callAgent = {
     dek: "Patna Fashion’s ads are built to produce calls — 445 calls placed across the account. We built an AI call agent for the showroom, designed for exactly that moment: a customer calling while the counter is busy.",
     touchpoints: ["Enquire", "Reply"],
     capabilities: ["Voice agent design", "Call handling"],
-    cta: { label: "Explore what we can build", href: "/contact?need=ai-systems" },
+    ctaHref: "/contact?need=ai-systems",
   } satisfies ProjectSummary,
   /** e.g. "Live on the showroom number since …" — null until confirmed. */
   status: null as string | null,
@@ -531,7 +552,7 @@ export const receptionist = {
     dek: "A workflow demonstration built from a recorded test call, plus the configuration we wrote for a dental practice. Not a client deployment.",
     touchpoints: ["Enquire", "Reply", "Record", "Follow up"],
     capabilities: ["Voice agent design", "Conversation design", "Data capture", "Escalation rules"],
-    cta: { label: "See how it could support your customers", href: "/contact?need=ai-systems" },
+    ctaHref: "/contact?need=ai-systems",
   } satisfies ProjectSummary,
   source:
     "Built from a recorded test call with a template voice assistant for a fictional clinic, run on Vapi. Lines are quoted from the transcript and trimmed; the caller’s personal details are replaced with placeholders. This was a test: no real appointment or reminder was created.",
@@ -629,10 +650,60 @@ export const receptionist = {
 
 /* -------------------------------------------------------------------------- */
 
-export const portfolio: ProjectSummary[] = [
-  gharbeyond.summary,
-  pshStore.summary,
-  patnaFashion.summary,
-  callAgent.summary,
-  receptionist.summary,
+/** Filters on /work. */
+export const workFilters = ["Websites", "eCommerce", "Automation & AI", "Performance Marketing"] as const;
+export type WorkFilter = (typeof workFilters)[number];
+
+export interface WorkCard {
+  project: ProjectSummary;
+  filters: WorkFilter[];
+  /** Screen or creative; text-led cards have none. */
+  shot?: Shot;
+  portrait?: boolean;
+  /** The caveat or evidence line that must travel with this project. */
+  note: string;
+  /** Large figure for the reported result, with `note` as its attribution. */
+  figure?: { value: string; sentence: string };
+  link: string;
+  external?: { label: string; href: string };
+}
+
+export const workCards: WorkCard[] = [
+  {
+    project: gharbeyond.summary,
+    filters: ["Websites"],
+    shot: gharbeyond.walkthrough[1].shot,
+    note: "Live at gharbeyond.com. We don’t publish traffic or booking numbers: none have been shared with us.",
+    link: "Read the case study",
+    external: { label: "Visit the live site", href: gharbeyond.liveUrl },
+  },
+  {
+    project: pshStore.summary,
+    filters: ["eCommerce", "Websites", "Performance Marketing"],
+    shot: pshStore.walkthrough[4].shot,
+    note: `${pshStore.launchStatus}: no store sales yet. PSH’s own Meta ads: ${pshStore.ads.figures[0].value} calls placed across three ad sets, verified in Ads Manager.`,
+    link: "Read the case study",
+    external: { label: pshLinkText, href: pshStore.previewUrl },
+  },
+  {
+    project: patnaFashion.summary,
+    filters: ["Performance Marketing"],
+    shot: patnaFashion.creatives[0],
+    portrait: true,
+    figure: { value: patnaFashion.outcome[0].value, sentence: patnaFashion.outcomeSentence },
+    note: `Business-reported. ${patnaFashion.attributionNote} Verified in Ads Manager: 445 calls placed across the account’s 11 campaigns (${patnaFashion.account.period}).`,
+    link: "Read the case study",
+  },
+  {
+    project: callAgent.summary,
+    filters: ["Automation & AI"],
+    note: callAgent.pendingNote,
+    link: "Where the calls come from",
+  },
+  {
+    project: receptionist.summary,
+    filters: ["Automation & AI"],
+    note: "Not a client deployment. No results are claimed.",
+    link: "Step through the call",
+  },
 ];

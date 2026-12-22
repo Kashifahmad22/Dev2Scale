@@ -7,7 +7,7 @@ export const metadata = { title: "Page not found", robots: { index: false, follo
 const links = [
   { label: "Services", href: "/services" },
   { label: "Solutions & demos", href: "/solutions" },
-  { label: "Pricing", href: "/pricing" },
+  { label: "Process", href: "/process" },
   { label: "Work", href: "/work" },
 ];
 

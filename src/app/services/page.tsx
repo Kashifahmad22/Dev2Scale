@@ -1,3 +1,5 @@
+import { EcosystemDiagram } from "@/components/visuals/EcosystemDiagram";
+import { toolset } from "@/data/home";
 import { PageHero } from "@/components/layout/PageHero";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { ServicesIndex } from "@/components/sections/ServicesIndex";
@@ -6,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { primaryCta } from "@/config/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -30,29 +33,42 @@ export default function ServicesPage() {
         eyebrow="Services"
         title="Everything between a visitor and a customer,"
         accent="built and connected."
-        intro="Five services across three capabilities. Use one on its own, or connect them so your website, operations and marketing work as a single system."
+        intro="Five services across three capabilities, for D2C brands, growing SMEs and service firms. Use one on its own, or connect them so your website, operations and marketing work as a single system."
         actions={
           <>
             <Button href="/contact" size="lg">
-              Help me choose
+              {primaryCta.label}
             </Button>
-            <Button href="/pricing" size="lg" variant="secondary">
-              See pricing
+            <Button href="/work" size="lg" variant="secondary">
+              See our work
             </Button>
           </>
         }
+        aside={<EcosystemDiagram />}
       />
-      <Section tone="canvas">
+      <Section tone="canvas" spacing="compact">
         <SectionHeading
+          size="compact"
           index="01"
           eyebrow="All services"
           title="Choose by the problem"
           accent="you need solved."
-          description="Each service page covers the problem, what’s included, how the project runs, pricing and FAQs."
+          description="Each service page covers the problem, what’s included, how we scope it and common questions."
         />
         <ServicesIndex headingLevel="h3" />
       </Section>
       <Pillars tone="paper" />
+      <Section tone="canvas" spacing="compact">
+        <div className="flex flex-col gap-2 lg:flex-row lg:items-baseline lg:gap-10">
+          <h2 className="title-item flex-none text-ink">Tools we build with</h2>
+          <p className="text-support text-ink-soft">
+            {toolset.join(" · ")}
+            <span className="mt-1 block text-sm text-ink-muted">
+              Listed because we use them in client work, not as partnerships or endorsements.
+            </span>
+          </p>
+        </div>
+      </Section>
       <FinalCTA
         title="Not sure where to start?"
         accent="That’s what the first call is for."
