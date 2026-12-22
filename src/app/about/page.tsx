@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Check } from "lucide-react";
 import { VerifiedQuoteSlot } from "@/components/story/VerifiedQuoteSlot";
 import { PageHero } from "@/components/layout/PageHero";
 import { ConnectedParts } from "@/components/visuals/ConnectedParts";
@@ -10,6 +12,7 @@ import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { primaryCta, siteConfig } from "@/config/site";
+import { credibilityPoints } from "@/data/home";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -55,7 +58,7 @@ export default function AboutPage() {
         }
       />
 
-      <Section tone="paper" spacing="compact">
+      <Section spacing="compact">
         <SectionHeading size="compact"
           index="01"
           eyebrow="How we work"
@@ -64,9 +67,22 @@ export default function AboutPage() {
           description="You work directly with the people building your system."
         />
         <FounderNote />
+        <ul className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+          {credibilityPoints.map((c) => (
+            <li key={c.title} className="border-t border-ink/15 py-4">
+              <h3 className="flex items-center gap-2 text-lg font-semibold text-ink">
+                <Check size={17} strokeWidth={2.5} aria-hidden className="flex-none text-accent" />
+                <Link href={c.href} className="underline-offset-4 hover:underline">
+                  {c.title}
+                </Link>
+              </h3>
+              <p className="mt-1.5 text-support text-ink-soft">{c.body}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
-      <Section tone="canvas" spacing="compact">
+      <Section spacing="compact">
         <SectionHeading size="compact"
           index="02"
           eyebrow="What we bring"
@@ -77,7 +93,7 @@ export default function AboutPage() {
         <PillarsTriptych />
       </Section>
 
-      <Section tone="paper" spacing="compact">
+      <Section spacing="compact">
         <SectionHeading size="compact" index="03" eyebrow="What we don’t do" title="A few things" accent="we’ll never do." />
         <RevealGroup as="ul" className="grid gap-x-12 md:grid-cols-2">
           {notThis.map((t, i) => (

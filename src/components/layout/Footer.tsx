@@ -32,7 +32,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line-dark bg-void text-white/70">
-      <Container className="py-7 lg:py-12">
+      <Container className="py-7 lg:py-9">
         <div className="grid grid-cols-2 gap-x-8 gap-y-5 lg:grid-cols-12">
           <div className="col-span-2 lg:col-span-4">
             <Logo tone="inverse" />

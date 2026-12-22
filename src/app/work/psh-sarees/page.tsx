@@ -1,4 +1,3 @@
-import { ChevronDown } from "lucide-react";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import {
   CaseBody,
@@ -17,6 +16,7 @@ import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
 import { VerifiedQuoteSlot } from "@/components/story/VerifiedQuoteSlot";
 import { Button, TextLink } from "@/components/ui/Button";
 import { EvidenceShot, ScreenPair } from "@/components/ui/DeviceFrame";
+import { Disclosure } from "@/components/ui/Disclosure";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { pshSystem } from "@/data/systems";
 import { patnaFashion, pshFrameUrl, pshLinkLabel, pshLinkText, pshStore as ps } from "@/data/work";
@@ -127,12 +127,7 @@ export default function PshSareesPage() {
         >
           <FigureRow source={`Verified in Meta Ads Manager · PSH ad account · ${ps.ads.period}`} figures={ps.ads.figures} />
           <p className="mt-5 max-w-3xl text-sm text-ink-soft">{ps.ads.caveat}</p>
-          <details className="group mt-5 rounded border border-line bg-card">
-            <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-4 px-5 font-medium text-ink">
-              Ad sets and the Ads Manager screenshot
-              <ChevronDown size={18} aria-hidden className="flex-none transition-transform duration-200 group-open:rotate-180" />
-            </summary>
-            <div className="border-t border-line px-5 pb-3 pt-4">
+          <Disclosure summary="Ad sets and the Ads Manager screenshot" className="mt-5">
             <table className="w-full border-collapse text-left text-support">
               <caption className="sr-only">Calls placed, cost per call and spend for the three PSH ad sets shown</caption>
               <thead>
@@ -163,8 +158,7 @@ export default function PshSareesPage() {
               >
                 Open the screenshot full size
               </a>
-            </div>
-          </details>
+          </Disclosure>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 sm:gap-10">
             <div className="border-t border-ink/15 pt-4">
               <h3 className="font-semibold text-ink">PSH Chhath Puja campaign</h3>

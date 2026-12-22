@@ -44,12 +44,12 @@ export default function ReceptionistPrototypePage() {
       <section className="relative overflow-hidden bg-night pb-12 pt-[calc(var(--header-height)+2.5rem)] text-white lg:pb-16">
         <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_70%_at_70%_30%,black,transparent_85%)]" />
         <Container className="relative">
-          <Breadcrumbs items={crumbs} tone="dark" />
+          <Breadcrumbs items={crumbs} />
           <div className="mt-10 grid gap-10 sm:mt-14 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-3">
-                <StatusTag status="prototype" tone="dark" />
-                <Eyebrow tone="dark">{r.summary.category} · workflow demonstration</Eyebrow>
+                <StatusTag status="prototype" />
+                <Eyebrow>{r.summary.category} · workflow demonstration</Eyebrow>
               </div>
               <h1 className="mt-6 font-display text-display-lg font-semibold">
                 One phone call,
@@ -72,7 +72,7 @@ export default function ReceptionistPrototypePage() {
       </section>
 
       {/* The problem */}
-      <Section tone="canvas" spacing="tight">
+      <Section spacing="tight">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Eyebrow index="01">The problem it solves</Eyebrow>
@@ -96,11 +96,10 @@ export default function ReceptionistPrototypePage() {
         </div>
       </Section>
 
-      <Section tone="night" spacing="tight" id="system">
+      <Section spacing="tight" id="system">
         <SectionHeading
           index="02"
           size="compact"
-          tone="dark"
           eyebrow="Under the hood"
           title="From ring to record,"
           accent="with a way out to a person."
@@ -109,7 +108,7 @@ export default function ReceptionistPrototypePage() {
       </Section>
 
       {/* What the test showed */}
-      <Section tone="paper" spacing="tight">
+      <Section spacing="tight">
         <SectionHeading
           index="03"
           size="compact"
@@ -147,7 +146,7 @@ export default function ReceptionistPrototypePage() {
       </Section>
 
       {/* Dental configuration */}
-      <Section tone="canvas" spacing="tight">
+      <Section spacing="tight">
         <SectionHeading
           index="04"
           size="compact"

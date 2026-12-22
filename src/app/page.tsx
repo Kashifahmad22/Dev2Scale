@@ -16,7 +16,7 @@ export const metadata = buildMetadata({
   path: "/",
 });
 
-/** Seven sections: dark (hero, before/after, system, work, demo) → light (process) → dark (contact). */
+/** Seven short sections on one dark theme; the two grounds alternate in globals.css. */
 export default function HomePage() {
   return (
     <main id="main">

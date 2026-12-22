@@ -11,7 +11,6 @@ interface SectionHeadingProps {
   description?: React.ReactNode;
   /** Optional element (e.g. a link) under the description. */
   action?: React.ReactNode;
-  tone?: "light" | "dark";
   /** "split": title left, description right on large screens. */
   layout?: "split" | "stacked";
   /** "compact": smaller title and margins, for pages made of short sections. */
@@ -25,24 +24,22 @@ interface SectionHeadingProps {
 export function Eyebrow({
   index,
   children,
-  tone = "light",
   className,
 }: {
   index?: string;
   children: React.ReactNode;
-  tone?: "light" | "dark";
   className?: string;
 }) {
   return (
     <p
       className={cn(
         "label flex items-center gap-3",
-        tone === "dark" ? "text-white/70" : "text-ink-muted",
+        "text-ink-muted",
         className,
       )}
     >
-      <span aria-hidden className={cn("h-[3px] w-6 flex-none", tone === "dark" ? "bg-gradient-to-r from-brand-amber to-accent-bright" : "bg-gradient-to-r from-brand-orange to-accent-bright")} />
-      {index ? <span className={tone === "dark" ? "text-white/70" : "text-ink-muted"}>{index} /</span> : null}
+      <span aria-hidden className="h-[3px] w-6 flex-none bg-gradient-to-r from-brand-amber to-accent-bright" />
+      {index ? <span>{index} /</span> : null}
       <span>{children}</span>
     </p>
   );
@@ -59,14 +56,12 @@ export function SectionHeading({
   accent,
   description,
   action,
-  tone = "light",
   layout = "split",
   size = "default",
   as: Tag = "h2",
   id,
   className,
 }: SectionHeadingProps) {
-  const dark = tone === "dark";
   const compact = size === "compact";
   return (
     <Reveal
@@ -77,14 +72,14 @@ export function SectionHeading({
       )}
     >
       <div className={cn(layout === "split" && compact ? "lg:col-span-8" : "lg:col-span-7")}>
-        <Eyebrow index={index} tone={tone}>
+        <Eyebrow index={index}>
           {eyebrow}
         </Eyebrow>
         <Tag
           id={id}
           className={cn(
-            compact ? "mt-3 text-[clamp(1.75rem,1.35rem+1.6vw,2.625rem)] font-semibold leading-[1.08] tracking-[-0.03em]" : "mt-5 text-display-md",
-            dark ? "text-white" : "text-ink",
+            compact ? "mt-3 text-[clamp(1.75rem,1.35rem+1.1vw,2.25rem)] font-semibold leading-[1.08] tracking-[-0.03em]" : "mt-5 text-display-md",
+            "text-ink",
             layout === "stacked" && "max-w-4xl",
           )}
         >
@@ -92,7 +87,7 @@ export function SectionHeading({
           {accent ? (
             <>
               {" "}
-              <span className={dark ? "text-white/65" : "text-ink-muted"}>{accent}</span>
+              <span className="text-ink-muted">{accent}</span>
             </>
           ) : null}
         </Tag>
@@ -112,7 +107,7 @@ export function SectionHeading({
             <div
               className={cn(
                 compact ? "text-body" : "text-lead",
-                dark ? "text-white/70" : "text-ink-soft",
+                "text-ink-soft",
               )}
             >
               {description}

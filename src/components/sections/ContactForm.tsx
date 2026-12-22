@@ -166,7 +166,7 @@ export function ContactForm({ channels, compact = false, className }: ContactFor
   }
 
   const surface = cn(
-    compact ? "theme-dark min-w-0 bg-[#0A1020] p-5 sm:p-8 lg:p-10" : "rounded-xl border bg-card p-6 sm:p-8",
+    compact ? "min-w-0 bg-card p-5 sm:p-8" : "rounded-xl border bg-card p-6 sm:p-8",
     className,
   );
 
@@ -282,7 +282,7 @@ export function ContactForm({ channels, compact = false, className }: ContactFor
           <textarea
             id="field-message"
             name="message"
-            rows={compact ? 3 : 5}
+            rows={compact ? 2 : 5}
             required
             maxLength={LIMITS.message}
             defaultValue={draft?.message}
@@ -292,7 +292,7 @@ export function ContactForm({ channels, compact = false, className }: ContactFor
               e.currentTarget.dataset.prefilled = "false";
             }}
             placeholder="E.g. Enquiries come in on WhatsApp and Instagram, but nobody follows up after the first reply…"
-            className={cn("field py-3", compact ? "field-line min-h-[5.5rem]" : "min-h-[8.5rem]")}
+            className={cn("field py-3", compact ? "field-line min-h-[4.25rem]" : "min-h-[8.5rem]")}
           />
           <FieldError id="error-message" message={errors.message} />
         </div>

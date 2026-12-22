@@ -17,7 +17,7 @@ export const heroContent = {
   /** Three display lines; the middle one is outlined over the glass mark. */
   headline: ["Websites, AI", "& ad systems", "built to scale."],
   intro:
-    "Good businesses lose customers in the gaps. We build your website or online store, WhatsApp and AI automation, and performance ads to work as one system.",
+    "We connect your website, WhatsApp, AI and ads into one system, so fewer customers slip away.",
   secondaryCta: { label: "See how it works", href: "#system" },
 };
 
@@ -40,7 +40,7 @@ export interface HomeGap {
 /** Six places customers slip away and what changes, in the order a customer meets them. */
 export const homeGaps: HomeGap[] = [
   { title: "Ads you can’t measure", after: "Every campaign tied to enquiries", pillar: "grow", short: "Hard-to-track ads" },
-  { title: "An outdated website", after: "A mobile-first site built to convert", pillar: "build", short: "Outdated site" },
+  { title: "An outdated website", after: "A fast site built to convert", pillar: "build", short: "Outdated site" },
   { title: "Missed calls and slow replies", after: "Instant WhatsApp and call replies", pillar: "automate", short: "Missed calls" },
   { title: "Manual spreadsheet copying", after: "Leads logged automatically", pillar: "automate", short: "Manual work" },
   { title: "Tools that don’t talk", after: "Website, WhatsApp and CRM in sync", pillar: "automate", short: "Disconnected tools" },
@@ -52,15 +52,6 @@ export const systemFlow = {
   inputs: ["Meta & Google Ads", "Website & Store", "WhatsApp & Calls", "Spreadsheets & Inbox"],
   outputs: ["Instant Replies", "Qualified Leads", "Booked Calls & Orders", "Clear Tracking"],
 };
-
-/** What we build, one card per service page. */
-export const capabilities = [
-  { title: "Websites", body: "Fast, clear and easy to enquire from.", href: "/services/websites" },
-  { title: "Online stores", body: "Built to sell, simple to run.", href: "/services/ecommerce" },
-  { title: "Automation", body: "Follow-ups and records that run themselves.", href: "/services/automation" },
-  { title: "AI receptionists", body: "Calls and chats answered after hours.", href: "/services/ai-systems" },
-  { title: "Performance ads", body: "Spend you can trace to enquiries.", href: "/services/performance-marketing" },
-];
 
 /** Four things a visitor can check for themselves. */
 export const credibilityPoints = [
@@ -90,7 +81,7 @@ export const credibilityPoints = [
 export const homeCta = {
   title: "Tell us where you’re losing customers.",
   accent: "We’ll map the fix.",
-  body: "A free, no-obligation chat. You leave with a practical next step, whether or not you work with us.",
+  body: "A free chat. You leave with a practical next step either way.",
 };
 
 /** Technologies we build with — listed as tools, not as partnerships. */

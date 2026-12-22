@@ -402,6 +402,8 @@ export const patnaFashion = {
   ] satisfies Figure[],
   outcomeSentence:
     "₹2 lakh+ in business-reported sales during the campaign period, alongside approximately ₹2,000 in Meta advertising spend.",
+  /** One-line caveat for the homepage card; the full note stays on the case study. */
+  attributionShort: "Reported by the business, not independently attributed to the ads.",
   attributionNote:
     "Sales were reported by the business during the campaign period. The full amount has not been independently attributed to advertising.",
   /** Ads Manager, all campaigns with delivery in the account. Verified from a screenshot. */

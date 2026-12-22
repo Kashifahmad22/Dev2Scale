@@ -28,7 +28,7 @@ export function ClothArt({ className }: { className?: string }) {
 
 export function StoreMock({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cn("theme-dark", FRAME, className)}>
+    <div aria-hidden className={cn(FRAME, className)}>
       <FrameBar url="studioarc.in/linen-throw" />
       <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
         <span className="text-sm font-semibold text-ink">Studio Arc</span>

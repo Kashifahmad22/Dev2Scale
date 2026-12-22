@@ -132,13 +132,12 @@ export function TextLink({
   href: string;
   children: React.ReactNode;
   className?: string;
-  tone?: "accent" | "ink" | "light";
+  tone?: "accent" | "ink";
 }) {
   const classes = cn(
     "group inline-flex items-center gap-1.5 font-medium",
     tone === "accent" && "text-accent hover:text-accent-hover",
     tone === "ink" && "text-ink hover:text-accent",
-    tone === "light" && "text-white hover:text-white",
     className,
   );
   const inner = (

@@ -57,7 +57,7 @@ If copy needs a fact we do not have: leave a config field empty (renders nothing
 in the QA report — never write a plausible placeholder.
 
 ## Visual identity (summary — tokens live in `tailwind.config.ts`)
-- Obsidian (`#03050C`, `#070B18`, `#0D1426`) and cool white (`#F6F8FC`, `#EDF1F8`), about 90% of
+- Obsidian (`#03050C`, `#070B18`, `#0D1426`) with cool white type; no light sections. About 90% of
   any screen.
 - Ember `#FFA81F → #FA5A1E` = spark, problems, attention, Grow. Electric blue `#1C93FF → #0757F2` =
   systems, clarity, results, Build and Automate. No cyan, beige or purple.

@@ -13,7 +13,7 @@ const links = [
 
 export default function NotFound() {
   return (
-    <main id="main" className="theme-dark relative flex min-h-[80svh] items-center overflow-hidden bg-void pb-20 pt-[calc(var(--header-height)+3rem)]">
+    <main id="main" className="relative flex min-h-[80svh] items-center overflow-hidden bg-void pb-20 pt-[calc(var(--header-height)+3rem)]">
       <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(60%_60%_at_50%_40%,black,transparent_80%)]" />
       <Container className="relative">
         <Eyebrow index="404">Page not found</Eyebrow>

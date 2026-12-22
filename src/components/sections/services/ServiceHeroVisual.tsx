@@ -4,7 +4,6 @@ import { CampaignBoard } from "@/components/visuals/CampaignBoard";
 import { StoreMock } from "@/components/visuals/StoreMock";
 import { WebsiteMock } from "@/components/visuals/WebsiteMock";
 import { WorkflowCanvas } from "@/components/visuals/WorkflowCanvas";
-import { cn } from "@/lib/utils";
 
 /**
  * One product visual per service, shown in the service-page hero. Each shows
@@ -21,12 +20,12 @@ const VISUALS: Record<ServiceSlug, { label: string; node: React.ReactNode }> = {
   "performance-marketing": { label: "a campaign for a fictional store, tracked from ad to sale, with weekly scale, keep or stop calls", node: <CampaignBoard bare /> },
 };
 
-export function ServiceHeroVisual({ slug, dark = false }: { slug: ServiceSlug; dark?: boolean }) {
+export function ServiceHeroVisual({ slug }: { slug: ServiceSlug }) {
   const { label, node } = VISUALS[slug];
   return (
     <figure aria-label={`Illustration: ${label}`} className="w-full">
       {node}
-      <figcaption className={cn("label mt-4", dark ? "text-white/70" : "text-ink-muted")}>Illustration · {label}</figcaption>
+      <figcaption className="label mt-4 text-ink-muted">Illustration · {label}</figcaption>
     </figure>
   );
 }

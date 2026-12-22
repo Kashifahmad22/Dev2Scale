@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
  */
 export function Hero() {
   return (
-    <section className="relative flex min-h-[min(100svh,60rem)] flex-col overflow-hidden bg-void text-white">
+    <section className="relative flex min-h-[min(100svh,51rem)] flex-col overflow-hidden bg-void text-white">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(46%_60%_at_0%_100%,rgba(250,90,30,0.26),transparent_70%),radial-gradient(50%_60%_at_100%_0%,rgba(7,87,242,0.34),transparent_70%)]"
@@ -25,7 +25,7 @@ export function Hero() {
         className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(75%_75%_at_50%_45%,black,transparent_90%)]"
       />
       <Container className="relative flex flex-1 flex-col pt-[calc(var(--header-height)+0.5rem)]">
-        <div className="relative flex flex-1 flex-col items-center justify-center py-5 text-center sm:py-8 short:!py-3 squat:!py-1">
+        <div className="relative flex flex-1 flex-col items-center justify-center py-5 text-center sm:py-6 short:!py-3 squat:!py-1">
           <div className="relative w-full">
             <HeroStage className="absolute left-1/2 top-0 h-48 w-full -translate-x-1/2 -translate-y-1/2 sm:top-1/2 sm:h-[128%] sm:w-[106%] sm:-translate-y-[45.5%] lg:h-[150%] lg:w-[72rem]">
               <div className="w-[17rem] sm:w-[31rem] lg:w-[48rem] squat:!w-[9.5rem] max-sm:[@media(max-height:600px)]:hidden [transform:perspective(900px)_rotateX(8deg)_rotateY(-12deg)]">
@@ -52,7 +52,7 @@ export function Hero() {
             <Button href={primaryCta.href} size="lg" variant="ember">
               {primaryCta.label}
             </Button>
-            <TextLink href={heroContent.secondaryCta.href} tone="light" className="min-h-11">
+            <TextLink href={heroContent.secondaryCta.href} tone="ink" className="min-h-11">
               {heroContent.secondaryCta.label}
             </TextLink>
           </div>

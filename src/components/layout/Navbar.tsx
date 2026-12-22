@@ -94,14 +94,12 @@ export function Navbar() {
 
   const whatsapp = getWhatsAppUrl();
   const solid = scrolled || mobileOpen;
-  // Transparent only over a dark hero; the two text-only pages start light.
-  const overLight = pathname === "/privacy" || pathname === "/terms";
 
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ease-clean",
-        solid || overLight ? "border-b border-line-dark bg-void/[0.98]" : "border-b border-transparent bg-transparent",
+        solid ? "border-b border-line-dark bg-void/[0.98]" : "border-b border-transparent bg-transparent",
       )}
     >
       <a
@@ -142,7 +140,7 @@ export function Navbar() {
                   hidden={!servicesOpen}
                   className="absolute left-1/2 top-full w-[34rem] -translate-x-1/2 pt-3"
                 >
-                  <div className="overflow-hidden theme-dark rounded-xl border bg-card shadow-soft">
+                  <div className="overflow-hidden rounded-xl border bg-card shadow-soft">
                     <ul className="grid grid-cols-2 gap-1 p-2">
                       {services.map((s) => (
                         <li key={s.slug}>
@@ -212,7 +210,7 @@ export function Navbar() {
         ref={mobilePanel}
         id="mobile-menu"
         hidden={!mobileOpen}
-        className="h-[calc(100dvh-var(--header-height))] theme-dark overflow-y-auto border-t bg-void lg:hidden"
+        className="h-[calc(100dvh-var(--header-height))] overflow-y-auto border-t bg-void lg:hidden"
       >
         <div className="flex min-h-full flex-col px-5 pb-8 pt-4 sm:px-8">
           <ul>

@@ -3,32 +3,12 @@
 @tailwind utilities;
 
 /*
- * Dev2Scale design system: obsidian and cool white, lit by the logo.
- * Themed values are RGB channels, read by tailwind.config.ts.
+ * Dev2Scale design system: one obsidian theme, lit by the logo.
+ * Values are RGB channels, read by tailwind.config.ts.
  */
-:root,
-.theme-light {
-  --c-canvas: 246 248 252;
-  --c-paper: 237 241 248;
-  --c-card: 255 255 255;
-  --c-ink: 7 13 31;
-  --c-ink-soft: 59 71 92;
-  --c-ink-muted: 71 85 105;
-  --c-accent-soft: 230 239 255;
-  --c-ember-soft: 255 238 230;
-  --c-success: 15 107 82;
-  --c-success-soft: 227 244 237;
-  --c-danger: 180 35 24;
-  --c-danger-soft: 253 236 234;
-  --c-warning: 133 77 14;
-  --c-warning-soft: 255 243 219;
-  --line: rgba(7, 13, 31, 0.1);
-  --line-strong: rgba(7, 13, 31, 0.24);
-}
-
-.theme-dark {
-  --c-canvas: 7 11 24;
-  --c-paper: 17 26 48;
+:root {
+  --c-canvas: 3 5 12;
+  --c-paper: 7 11 24;
   --c-card: 13 20 38;
   --c-ink: 248 250 252;
   --c-ink-soft: 203 213 225;
@@ -41,13 +21,8 @@
   --c-danger-soft: 62 24 12;
   --c-warning: 255 168 31;
   --c-warning-soft: 52 32 8;
-  --line: rgba(255, 255, 255, 0.11);
+  --line: rgba(255, 255, 255, 0.1);
   --line-strong: rgba(255, 255, 255, 0.26);
-}
-
-.theme-light,
-.theme-dark {
-  color: rgb(var(--c-ink));
 }
 
 :root {
@@ -108,6 +83,14 @@
 }
 
 @layer components {
+  /* The page alternates two near-black grounds, starting on void with the hero. */
+  main > section {
+    background-color: #03050c;
+  }
+  main > section:nth-of-type(even) {
+    background-color: #070b18;
+  }
+
   /* Editorial metadata label: mono, uppercase, tracked. */
   .label {
     font-family: var(--font-mono), ui-monospace, monospace;
@@ -160,7 +143,7 @@
 
   /* Form controls share one look. 16px text prevents iOS zoom. */
   .field {
-    @apply block w-full rounded-lg border border-strong bg-card px-3.5 text-base text-ink transition-colors placeholder:text-ink-muted/70 hover:border-ink/40 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper;
+    @apply block w-full rounded-lg border border-strong bg-card px-3.5 text-base text-ink transition-colors placeholder:text-ink-muted/70 hover:border-ink/40 focus:border-accent-bright focus:outline-none focus:ring-2 focus:ring-accent-bright/25 disabled:cursor-not-allowed disabled:bg-paper;
   }
   /* Hairline variant: one rule under the text (contact finale). */
   .field-line {
@@ -172,14 +155,7 @@
 }
 
 @layer utilities {
-  /* Fine paper grid used behind illustrative compositions. */
-  .grid-paper {
-    background-image:
-      linear-gradient(rgba(7, 13, 31, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(7, 13, 31, 0.045) 1px, transparent 1px);
-    background-size: 32px 32px;
-  }
-
+  /* Faint architectural grid. */
   .grid-paper-dark {
     background-image:
       linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
@@ -187,24 +163,12 @@
     background-size: 40px 40px;
   }
 
-  /* On dark, brand text steps up to the shade that reads. */
-  .theme-dark .text-accent,
-  .theme-dark .text-signal {
-    color: #6db8ff;
-  }
-  .theme-dark .text-ember {
-    color: #ff8a5c;
-  }
-  .theme-dark .theme-light .text-accent {
-    color: #0757f2;
-  }
-
   /* 1px outlined display word; the fill stays for forced-colours users. */
   @media (min-width: 640px) {
     .text-outline {
       font-family: var(--font-outline), var(--font-sans), sans-serif;
-      -webkit-text-fill-color: rgba(3, 5, 12, 0.45);
-      -webkit-text-stroke: 1.5px #f8fafc;
+      -webkit-text-fill-color: rgba(3, 5, 12, 0.62);
+      -webkit-text-stroke: 2px #f8fafc;
       text-shadow: 0 0 22px rgba(3, 5, 12, 0.85);
     }
   }
@@ -222,7 +186,7 @@
  */
 @media (min-width: 768px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .dial {
-    height: 330vh;
+    height: 168vh;
   }
   .dial .dial-stage {
     position: sticky;
@@ -244,19 +208,19 @@
     --d: calc(var(--i) - var(--p, 0));
     position: absolute;
     left: calc(50% - 12rem);
-    top: max(16.25rem, 50svh - 11rem);
+    top: max(15.75rem, 50svh - 10.5rem);
     width: 24rem;
-    height: min(29rem, 100svh - 17.75rem);
+    height: min(25rem, 100svh - 17rem);
     transform-origin: 50% 125rem;
     transform: rotate(calc(var(--d) * 14deg));
     will-change: transform;
   }
   .dial .dial-numeral {
-    font-size: 15rem;
+    font-size: 14rem;
   }
-  /* The step in the centre lights up; the rest stay obsidian. */
+  /* The step in the centre lights up; the rest stay dark. */
   .dial .dial-top {
-    background-color: #070d1f;
+    background-color: #070b18;
   }
   .dial-lit {
     display: block;
@@ -269,12 +233,27 @@
   }
 }
 
-/* Room for the fuller explanation on taller screens. */
-@media (min-width: 768px) and (min-height: 820px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .dial .dial-summary {
-    display: none;
+/*
+ * Cards and headings drift up a little as they enter. Scroll-linked CSS on the
+ * compositor: no JavaScript, never fully hidden, and simply still in browsers
+ * without view timelines.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 20%;
+    }
   }
-  .dial .dial-detail {
-    display: block;
+}
+@keyframes rise {
+  from {
+    opacity: 0.8; /* text stays above AA contrast throughout */
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

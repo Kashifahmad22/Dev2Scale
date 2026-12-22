@@ -1,39 +1,38 @@
 import type { Config } from "tailwindcss";
 import plugin from "tailwindcss/plugin";
 
-/** A colour whose value switches inside `.theme-dark` / `.theme-light` (globals.css). */
+/** A colour whose value is a CSS variable (globals.css). */
 const themed = (name: string) => `rgb(var(--c-${name}) / <alpha-value>)`;
 
 /**
- * Dev2Scale design system: obsidian and cool white, lit by the logo.
+ * Dev2Scale design system: one obsidian theme, lit by the logo.
  *
  * About 90% neutral. Ember (#FFA81F → #FA5A1E) marks leaks, attention and the
  * active step; electric blue (#1C93FF → #0757F2) marks systems, clarity and
- * results. Surface and text tokens are CSS variables in src/app/globals.css, so
- * one `.theme-dark` wrapper flips a whole component. See CLAUDE.md → Design system.
+ * results. There is no light theme. See CLAUDE.md → Design system.
  */
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        // Themed: light by default, remapped by .theme-dark.
+        // Surfaces and type.
         canvas: themed("canvas"),
         paper: themed("paper"),
         card: themed("card"),
         ink: { DEFAULT: themed("ink"), soft: themed("ink-soft"), muted: themed("ink-muted") },
-        // Fixed surfaces and type for dark bands.
-        void: "#03050C", // hero, system diagram, contact finale, footer
+        // The two alternating grounds, the card surface and dark type.
+        void: "#03050C", // first ground, footer
         night: { DEFAULT: "#070B18", soft: "#0D1426" },
         obsidian: "#070D1F", // text on white or ember, whatever the theme
-        // Electric blue. DEFAULT for fills and text on light; bright on dark.
+        // Electric blue. DEFAULT is for fills under white text; text-* uses the readable step below.
         accent: {
           DEFAULT: "#0757F2",
           hover: "#0546C6",
           soft: themed("accent-soft"),
           bright: "#1C93FF",
         },
-        // Logo ember. DEFAULT is the text-safe shade on light; bright is for fills and dark.
+        // Logo ember. bright is for fills; text-* uses the readable step below.
         ember: {
           DEFAULT: "#B93C0A",
           soft: themed("ember-soft"),
@@ -56,11 +55,17 @@ const config: Config = {
         danger: { DEFAULT: themed("danger"), soft: themed("danger-soft"), bright: "#FF8A5C" },
         warning: { DEFAULT: themed("warning"), soft: themed("warning-soft") },
       },
+      // Brand hues as text, stepped up to pass AA on obsidian.
+      textColor: {
+        accent: { DEFAULT: "#6DB8FF", hover: "#A9D5FF" },
+        signal: { DEFAULT: "#6DB8FF" },
+        ember: { DEFAULT: "#FF8A5C" },
+      },
       borderColor: {
         DEFAULT: "var(--line)",
         line: "var(--line)",
         strong: "var(--line-strong)",
-        "line-dark": "rgba(255, 255, 255, 0.11)",
+        "line-dark": "rgba(255, 255, 255, 0.1)",
       },
       fontFamily: {
         display: ["var(--font-sans)", "system-ui", "sans-serif"],
@@ -103,9 +108,9 @@ const config: Config = {
       // Architectural: 2–6px. `rounded-full` is for primary buttons and dots only.
       borderRadius: { sm: "2px", DEFAULT: "3px", md: "3px", lg: "4px", xl: "4px", "2xl": "6px", "3xl": "6px" },
       boxShadow: {
-        soft: "0 1px 2px rgba(7,13,31,0.04), 0 24px 48px -28px rgba(7,13,31,0.28)",
-        lift: "0 1px 2px rgba(7,13,31,0.05), 0 30px 60px -30px rgba(7,87,242,0.35)",
-        nav: "0 12px 32px -24px rgba(7,13,31,0.35)",
+        soft: "0 24px 48px -28px rgba(0,0,0,0.8)",
+        lift: "0 24px 60px -30px rgba(28,147,255,0.45)",
+        nav: "0 12px 32px -24px rgba(0,0,0,0.8)",
       },
       transitionTimingFunction: {
         clean: "cubic-bezier(0.16, 1, 0.3, 1)",

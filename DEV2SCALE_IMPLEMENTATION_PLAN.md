@@ -154,3 +154,14 @@ broke apart oddly between sections, and showcase cards were boxes inside boxes. 
   floating overlapping cards and beige mock art are gone. Rules: `premium-agency-design` skill.
 - `Selected Work` and `/work` show both Patna Fashion creatives side by side, cropped by the card, not
   one creative on a dark slab.
+
+## One dark theme, shorter homepage (December 2026)
+
+- **One theme.** Light tokens, `.theme-dark` / `.theme-light` and all `tone` props are gone. Two dark
+  grounds alternate by CSS, so a new section cannot break the pattern.
+- **Hero 3D on every device with WebGL.** The earlier limits (768px, data saver, hardware GPU) hid it
+  from too many visitors. Instead, resolution steps down when frames run slow.
+- **Motion.** Entrances use CSS view timelines: no JavaScript, compositor only.
+- **Homepage.** Under 5,800px at 1440×900. The arc is 168vh (was 330vh). Engagement models stay on
+  `/process`; the trust points moved to `/about`; the service row was removed.
+- **PSH ads accordion** mounts its table and screenshot on first open (`ui/Disclosure`).

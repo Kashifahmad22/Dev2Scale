@@ -15,7 +15,7 @@ const PARTS = [
 
 export function ConnectedParts({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cn("theme-dark overflow-hidden rounded border border-line bg-card", className)}>
+    <div aria-hidden className={cn("overflow-hidden rounded border border-line bg-card", className)}>
       <ul className="divide-y divide-line">
         {PARTS.map((p) => {
           const Icon = p.icon;

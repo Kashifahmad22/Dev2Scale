@@ -24,7 +24,7 @@ export function Industries() {
             onClick={() => setFilter(name)}
             className={cn(
               "min-h-11 rounded border px-4 text-sm font-medium transition-colors duration-200",
-              name === filter ? "border-ink bg-ink text-white" : "border-strong text-ink hover:border-ink",
+              name === filter ? "border-ink bg-ink text-obsidian" : "border-strong text-ink hover:border-ink",
             )}
           >
             {name}

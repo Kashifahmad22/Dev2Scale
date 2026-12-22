@@ -1,7 +1,7 @@
 import { Accordion } from "@/components/ui/Accordion";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
-import { Section, type SectionTone } from "@/components/ui/Section";
+import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/Button";
 import type { FaqItem } from "@/data/home";
@@ -14,17 +14,15 @@ export function FAQSection({
   items,
   index,
   title = "Questions we’re asked before every project.",
-  tone = "canvas",
   withSchema = true,
 }: {
   items: FaqItem[];
   index?: string;
   title?: string;
-  tone?: SectionTone;
   withSchema?: boolean;
 }) {
   return (
-    <Section tone={tone} spacing="compact" id="faq" aria-labelledby="faq-title">
+    <Section spacing="compact" id="faq" aria-labelledby="faq-title">
       {withSchema ? <JsonLd data={faqSchema(items)} /> : null}
       <div className="grid gap-8 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">

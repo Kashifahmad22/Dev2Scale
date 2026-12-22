@@ -38,7 +38,6 @@ export default function SolutionsPage() {
     <main id="main">
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero
-        tone="night"
         wideAside
         aside={<EnquiryJourney />}
         breadcrumbs={crumbs}
@@ -58,7 +57,7 @@ export default function SolutionsPage() {
         }
       />
 
-      <Section tone="paper" spacing="compact" id="gaps">
+      <Section spacing="compact" id="gaps">
         <SectionHeading size="compact" index="01" eyebrow="Problem → solution" title="Find your problem." accent="See the fix." />
         <RevealGroup as="ul" className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {problems.map((p) => {
@@ -81,10 +80,9 @@ export default function SolutionsPage() {
         </RevealGroup>
       </Section>
 
-      <Section tone="night" spacing="compact" id="demos">
+      <Section spacing="compact" id="demos">
         <SectionHeading size="compact"
           index="02"
-          tone="dark"
           eyebrow="Interactive lab"
           title="Click through the systems"
           accent="we build."
@@ -93,7 +91,7 @@ export default function SolutionsPage() {
         <InteractiveDemos lens />
       </Section>
 
-      <Section tone="canvas" spacing="compact">
+      <Section spacing="compact">
         <SectionHeading size="compact"
           index="03"
           eyebrow="Industries"

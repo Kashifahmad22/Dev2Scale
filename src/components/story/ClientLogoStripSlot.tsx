@@ -6,7 +6,7 @@ import { clientLogos, type ClientLogo } from "@/data/media";
 export function ClientLogoStripSlot({ clients = clientLogos }: { clients?: ClientLogo[] }) {
   if (clients.length < 4) return null;
   return (
-    <section aria-label="Clients we’ve worked with" className="border-y border-line bg-canvas py-10">
+    <section aria-label="Clients we’ve worked with" className="border-y border-line py-10">
       <Container>
         <ul className="flex flex-wrap items-center justify-between gap-x-12 gap-y-8">
           {clients.map((c) => {

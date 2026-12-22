@@ -10,9 +10,10 @@ const SCALE = 1 / 48;
 const WIDTH = 6.9;
 
 /** The pieces never move further apart than this share of the mark: it always reads as the logo. */
-const MAX_SPREAD = 0.1;
+const MAX_SPREAD = 0.08;
 /** How far each piece sits forward or back when the mark opens, in world units. */
 const LAYER = [0.34, -0.12, 0.2, -0.12, 0.34];
+const DUST = 56;
 
 const GLASS: Record<Side, { base: string; edge: string }> = {
   ember: { base: "#0B0908", edge: "#FFA81F" },
@@ -111,10 +112,12 @@ function Mark() {
     const { x, y } = pointer.current;
     const scroll = Math.min(window.scrollY / window.innerHeight, 1);
     const { damp } = THREE.MathUtils;
-    g.rotation.y = damp(g.rotation.y, -0.28 + x * 0.2 + scroll * 0.3 + Math.sin(t * 0.35) * 0.04, 3, delta);
-    g.rotation.x = damp(g.rotation.x, 0.13 + y * 0.12, 3, delta);
-    g.position.y = Math.sin(t * 0.6) * 0.05;
-    spread.current = damp(spread.current, Math.min(MAX_SPREAD, Math.hypot(x, y) * 0.035 + scroll * 0.12), 4, delta);
+    g.rotation.y = damp(g.rotation.y, -0.28 + x * 0.24 + scroll * 0.3 + Math.sin(t * 0.45) * 0.11, 2.6, delta);
+    g.rotation.x = damp(g.rotation.x, 0.13 + y * 0.14 + Math.sin(t * 0.37) * 0.035, 2.6, delta);
+    g.position.y = Math.sin(t * 0.7) * 0.1;
+    // Drifts back by about 8% of the camera distance as the hero scrolls away.
+    g.position.z = damp(g.position.z, scroll * -0.65, 4, delta);
+    spread.current = damp(spread.current, Math.min(MAX_SPREAD, Math.hypot(x, y) * 0.035 + scroll * 0.08 + (1 + Math.sin(t * 0.7)) * 0.008), 4, delta);
     const open = spread.current / MAX_SPREAD;
     g.children.forEach((piece, i) => {
       const { home } = parts[i];
@@ -145,20 +148,71 @@ function Mark() {
   );
 }
 
+/** A few motes of light around the mark, ember on the left and blue on the right. */
+function Dust() {
+  const points = useRef<THREE.Points>(null);
+  const { positions, colors } = useMemo(() => {
+    const positions = new Float32Array(DUST * 3);
+    const colors = new Float32Array(DUST * 3);
+    const ember = new THREE.Color("#FFA81F");
+    const blue = new THREE.Color("#1C93FF");
+    // Fixed scatter from irrational steps: the same calm field on every visit.
+    for (let i = 0; i < DUST; i++) {
+      const x = ((i * 0.618034) % 1) * 2 - 1;
+      positions.set([x * 6, (((i * 0.754878) % 1) * 2 - 1) * 2.7, (((i * 0.569841) % 1) * 2 - 1) * 1.8 - 0.6], i * 3);
+      (x < 0 ? ember : blue).toArray(colors, i * 3);
+    }
+    return { positions, colors };
+  }, []);
+  useFrame(({ clock }) => {
+    const p = points.current;
+    if (!p) return;
+    p.rotation.y = Math.sin(clock.elapsedTime * 0.08) * 0.14;
+    p.position.y = Math.sin(clock.elapsedTime * 0.25) * 0.16;
+  });
+  return (
+    <points ref={points}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+        <bufferAttribute attach="attributes-color" args={[colors, 3]} />
+      </bufferGeometry>
+      <pointsMaterial size={0.035} vertexColors transparent opacity={0.55} depthWrite={false} sizeAttenuation />
+    </points>
+  );
+}
+
+/** Steps the resolution down when frames run slow, so the page stays smooth on weak GPUs. */
+function SteadyFrames() {
+  const setDpr = useThree((s) => s.setDpr);
+  const run = useRef({ frames: 0, time: 0, step: 0 });
+  useFrame((_, delta) => {
+    const r = run.current;
+    if (r.step > 1 || delta > 1) return;
+    r.frames += 1;
+    r.time += delta;
+    if (r.frames < 30) return;
+    if (r.time / r.frames > 1 / 40) setDpr([1, 0.6][r.step++]);
+    r.frames = 0;
+    r.time = 0;
+  });
+  return null;
+}
+
 export default function MarkScene({
   active,
   onReady,
   onLost,
 }: {
-  /** Rendering stops while the hero is off screen. */
+  /** False once the hero is off screen: rendering stops. */
   active: boolean;
   onReady: () => void;
   onLost: () => void;
 }) {
+  const small = window.innerWidth < 768;
   return (
     <Canvas
       frameloop={active ? "always" : "never"}
-      dpr={[1, 1.5]}
+      dpr={small ? 1 : [1, 1.5]}
       camera={{ position: [0, 0, 8.1], fov: 38 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ pointerEvents: "none" }}
@@ -179,7 +233,7 @@ export default function MarkScene({
       <directionalLight position={[5, 3, 4]} intensity={2.4} color="#1C93FF" />
       <directionalLight position={[4, -4, 2]} intensity={1.8} color="#0757F2" />
       {/* Studio panels baked once into a small cube map: no HDR download, no post-processing. */}
-      <Environment resolution={256} frames={1}>
+      <Environment resolution={small ? 64 : 256} frames={1}>
         <Lightformer intensity={3} color="#ffffff" position={[0, 5, 3]} scale={[9, 0.6, 1]} target={[0, 0, 0]} />
         <Lightformer intensity={5} color="#FF7A2A" position={[-6, 0, 1]} scale={[3, 7, 1]} target={[0, 0, 0]} />
         <Lightformer intensity={5} color="#1C93FF" position={[6, 0, 1]} scale={[3, 7, 1]} target={[0, 0, 0]} />
@@ -188,6 +242,8 @@ export default function MarkScene({
         <Lightformer intensity={1.4} color="#C9DBFF" position={[-2.6, -1.2, 6.2]} rotation-z={0.5} scale={[0.9, 7, 1]} />
       </Environment>
       <Mark />
+      <Dust />
+      <SteadyFrames />
     </Canvas>
   );
 }

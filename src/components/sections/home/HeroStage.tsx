@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 const MarkScene = dynamic(() => import("@/components/visuals/MarkScene"), { ssr: false });
 
-const CAPABLE = "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
+const STILL = "(prefers-reduced-motion: reduce)";
 
 /** Any WebGL or loading failure leaves the poster in place. */
 class SceneBoundary extends Component<{ children: React.ReactNode; onError: () => void }, { failed: boolean }> {
@@ -22,18 +22,13 @@ class SceneBoundary extends Component<{ children: React.ReactNode; onError: () =
   }
 }
 
-/** Tablet up, motion allowed, data saver off, and a real GPU (software rendering is refused). */
+/** Motion allowed and WebGL available. Slow GPUs keep the mark at a lower resolution (MarkScene). */
 function canRender3D() {
-  if (!window.matchMedia(CAPABLE).matches) return false;
-  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
-  if (connection?.saveData) return false;
+  if (window.matchMedia(STILL).matches) return false;
   try {
-    const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
-    if (!gl) return false;
-    const info = gl.getExtension("WEBGL_debug_renderer_info");
-    const renderer = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : "");
-    gl.getExtension("WEBGL_lose_context")?.loseContext();
-    return !/swiftshader|llvmpipe|software|basic render/i.test(renderer);
+    const gl = document.createElement("canvas").getContext("webgl2");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return Boolean(gl);
   } catch {
     return false;
   }
@@ -41,12 +36,13 @@ function canRender3D() {
 
 /**
  * Hero centrepiece, and the only WebGL on the site. `children` is the
- * server-rendered SVG poster, painted with the page. On capable screens the
- * Three.js mark loads after the page has finished and fades in over it.
+ * server-rendered SVG poster, painted with the page. The Three.js mark loads
+ * after the page has finished and fades in over it; the poster stays only with
+ * reduced motion or without WebGL.
  *
- * Both fade to nothing over the first 60% of the hero's scroll. At zero, or
- * when the hero is off screen, the render loop stops and so does the scroll
- * listener: the rest of the page does no WebGL work at all.
+ * The mark stays alive while any of the hero is on screen and dims as it
+ * leaves. Once the hero is gone the render loop and the scroll listener stop:
+ * the rest of the page does no WebGL work at all.
  */
 export function HeroStage({ children, className }: { children: React.ReactNode; className?: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -56,17 +52,19 @@ export function HeroStage({ children, className }: { children: React.ReactNode; 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const start = () => {
-      timer = setTimeout(() => canRender3D() && setMode("loading"), 200);
+      // Phones get a few seconds to settle first; the poster is already on screen.
+      const wait = window.innerWidth < 768 ? 3000 : 200;
+      timer = setTimeout(() => canRender3D() && setMode("loading"), wait);
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
-    const capable = window.matchMedia(CAPABLE);
-    const onChange = () => !capable.matches && setMode("poster");
-    capable.addEventListener("change", onChange);
+    const still = window.matchMedia(STILL);
+    const onChange = () => still.matches && setMode("poster");
+    still.addEventListener("change", onChange);
     return () => {
       clearTimeout(timer);
       window.removeEventListener("load", start);
-      capable.removeEventListener("change", onChange);
+      still.removeEventListener("change", onChange);
     };
   }, []);
 
@@ -74,14 +72,13 @@ export function HeroStage({ children, className }: { children: React.ReactNode; 
     const el = root.current;
     const hero = el?.closest("section");
     if (!el || !hero || typeof IntersectionObserver === "undefined") return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const still = window.matchMedia(STILL);
     let height = hero.offsetHeight;
     let frame = 0;
     const fade = () => {
       frame = 0;
-      const gone = Math.min(1, Math.max(0, (window.scrollY / height - 0.1) / 0.5));
+      const gone = Math.min(1, Math.max(0, (window.scrollY / height - 0.3) / 0.65));
       el.style.opacity = still.matches ? "1" : String(1 - gone);
-      setActive(gone < 1);
     };
     const onScroll = () => {
       frame ||= requestAnimationFrame(fade);
@@ -90,6 +87,7 @@ export function HeroStage({ children, className }: { children: React.ReactNode; 
       if (entry.isIntersecting) {
         height = hero.offsetHeight;
         window.addEventListener("scroll", onScroll, { passive: true });
+        setActive(true);
         fade();
       } else {
         window.removeEventListener("scroll", onScroll);
