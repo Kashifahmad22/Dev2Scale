@@ -1,3 +1,7 @@
+import { EngagementModels } from "@/components/sections/EngagementModels";
+import { FAQSection } from "@/components/sections/FAQSection";
+import { OwnershipTable } from "@/components/sections/OwnershipTable";
+import { processFaqs } from "@/data/home";
 import { PageHero } from "@/components/layout/PageHero";
 import { ProjectTracker } from "@/components/visuals/ProjectTracker";
 import { FinalCTA } from "@/components/sections/FinalCTA";
@@ -51,22 +55,38 @@ export default function ProcessPage() {
           </figure>
         }
       />
-      <Section tone="canvas">
-        <SectionHeading index="01" eyebrow="The process" title="Discover → Strategize → Build →" accent="Launch → Optimize." />
-        <ProcessSteps layout="timeline" />
+      <Section tone="canvas" spacing="compact">
+        <SectionHeading size="compact" index="01" eyebrow="The process" title="Discover → Strategize → Build →" accent="Launch → Optimize." />
+        <ProcessSteps />
       </Section>
-      <Section tone="paper">
-        <SectionHeading index="02" eyebrow="What you can count on" title="Commitments that" accent="protect you." />
-        <ol className="grid gap-x-10 sm:grid-cols-2">
+      <Section tone="paper" spacing="compact">
+        <SectionHeading size="compact" index="02" eyebrow="What you can count on" title="Commitments that" accent="protect you." />
+        <ol className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
           {commitments.map((c, i) => (
-            <li key={c.title} className="border-t border-ink/15 py-6">
+            <li key={c.title} className="border-t border-ink/15 py-4">
               <p className="label text-accent">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-3 text-xl font-semibold text-ink">{c.title}</h3>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">{c.body}</p>
+              <h3 className="mt-2 text-xl font-semibold text-ink">{c.title}</h3>
+              <p className="mt-1.5 text-support text-ink-soft">{c.body}</p>
             </li>
           ))}
         </ol>
       </Section>
+      <Section tone="canvas" spacing="compact" id="ownership">
+        <SectionHeading
+          size="compact"
+          index="03"
+          eyebrow="Ownership & hand-over"
+          title="What you own,"
+          accent="and what we hand over."
+          description="Every item that applies to your project is ticked off with you before we call it finished."
+        />
+        <OwnershipTable />
+      </Section>
+      <Section tone="paper" spacing="compact" id="engagement">
+        <SectionHeading size="compact" index="04" eyebrow="How we engage" title="Three ways to work with us." accent="Scope and investment in writing." />
+        <EngagementModels />
+      </Section>
+      <FAQSection items={processFaqs} index="05" title="Questions about working together." tone="canvas" />
       <FinalCTA />
     </main>
   );

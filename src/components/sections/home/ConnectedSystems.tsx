@@ -26,22 +26,24 @@ import {
   RotateCcw,
   Tag,
 } from "lucide-react";
-import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/SectionHeading";
-import { TextReveal } from "@/components/motion/TextReveal";
+import { LensToggle, type Lens } from "@/components/story/DualLensShowcase";
+import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
+import { Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { JourneyLine } from "@/components/visuals/JourneyLine";
 import { stations, type StageId } from "@/data/stations";
+import { stationSystems } from "@/data/systems";
 import { EASE_CLEAN } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 
 /**
- * Chapter 3 — Envision. One lead travels Attract → Convert → Respond →
- * Qualify → Close, and the journey's gaps close as it goes. A short narrated
- * sequence, not a scroll scene: it plays once while the machine is in view
- * (progress on every station; pauses on hover, on the pause button or when the
- * visitor picks a station) and ends with every gap closed. Reduced motion: no
- * autoplay, the visitor steps through. The same compact layout at every width
- * keeps the section about one screen tall. Fictional business; no metrics.
+ * Connected systems: the services as five stations of one journey. A lead
+ * travels Attract → Convert → Respond → Qualify → Close and the journey's gaps
+ * close as it goes. It plays once while in view (pauses on hover, on the pause
+ * button, when a station is picked, or in the architecture view). The lens
+ * toggle swaps the customer-facing screen for the system behind it
+ * (data/systems.ts). Reduced motion: no autoplay, the visitor steps through.
+ * Fictional business; no metrics.
  */
 
 const STAGES = stations;
@@ -54,41 +56,20 @@ const gapLabel = (closes: number[]) =>
 /** Seconds each station stays on screen while playing. */
 const STEP_SECONDS = 4.2;
 
-export function ConversionMachine() {
+export function ConnectedSystems() {
   return (
-    <section
-      id="machine"
-      aria-labelledby="machine-title"
-      className="relative z-10 -mt-6 overflow-hidden rounded-t-[1.75rem] bg-night py-section-tight text-white lg:-mt-10 lg:rounded-t-[3rem] lg:py-24"
-    >
-      <div
-        aria-hidden
-        className="grid-paper-dark pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)]"
+    <Section tone="night" id="services" spacing="compact" aria-labelledby="systems-title">
+      <SectionHeading
+        id="systems-title"
+        tone="dark"
+        eyebrow="Connected systems"
+        title="Close the gaps, and the journey"
+        accent="becomes one system."
+        description="Website, replies, records and marketing, built to work together. Follow one enquiry through five stations, then see how each is wired."
+        size="compact"
       />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-40 top-1/3 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(closest-side,rgba(28,147,255,0.16),transparent)]"
-      />
-      <Container className="relative">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <div className="lg:col-span-8">
-            <Eyebrow tone="dark">The connected journey</Eyebrow>
-            <TextReveal
-              as="h2"
-              id="machine-title"
-              tone="dark"
-              className="mt-5 max-w-[22ch] font-display text-display-md font-semibold"
-              text="Close the gaps, and the journey becomes one system."
-              muted="Website, replies, records and marketing — built to work together."
-            />
-          </div>
-          <p className="max-w-sm text-support text-white/65 lg:col-span-4 lg:justify-self-end">
-            Follow one enquiry through five stations. Each one closes a gap you just recognised.
-          </p>
-        </div>
-        <Player />
-      </Container>
-    </section>
+      <Player />
+    </Section>
   );
 }
 
@@ -102,6 +83,7 @@ function Player() {
   const [paused, setPaused] = useState(false);
   const [hover, setHover] = useState(false);
   const [finished, setFinished] = useState(false);
+  const [lens, setLens] = useState<Lens>("business");
   const progress = useMotionValue(0);
   const last = STAGES.length - 1;
   /** Stations completed before the current one (all of them once finished). */
@@ -114,7 +96,7 @@ function Player() {
     s >= STAGES.length ? 1 : (s + p) / STAGES.length,
   );
 
-  const playing = !reduce && !paused && !finished && !hover && inView;
+  const playing = !reduce && !paused && !finished && !hover && inView && lens === "business";
 
   // Fill the current station's bar; on completion move on, or finish after the last one.
   useEffect(() => {
@@ -183,10 +165,10 @@ function Player() {
         // Pause while a mouse rests on the player (touch taps don't count: they never "leave").
         onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
         onPointerLeave={(e) => e.pointerType === "mouse" && setHover(false)}
-        className="mt-10 grid gap-5 lg:mt-12 lg:grid-cols-12 lg:gap-10"
+        className="grid gap-5 lg:grid-cols-12 lg:gap-10"
       >
         {/* Stations: compact tabs on phones and tablets, a vertical list on desktop */}
-        <div className="lg:col-span-5">
+        <div className="min-w-0 lg:col-span-5">
           <ol className="grid grid-cols-5 gap-1.5 lg:hidden">
             {STAGES.map((s, i) => (
               <li key={s.id}>
@@ -226,7 +208,7 @@ function Player() {
                     onClick={() => select(i)}
                     aria-current={on ? "step" : undefined}
                     className={cn(
-                      "relative w-full rounded-xl px-5 py-4 text-left transition-colors duration-300",
+                      "relative w-full rounded-xl px-5 py-2.5 text-left transition-colors duration-200",
                       on ? "text-white" : "text-white/70 hover:text-white/80",
                     )}
                   >
@@ -253,7 +235,8 @@ function Player() {
         </div>
 
         {/* The machine */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
+          <LensToggle lens={lens} onChange={setLens} controls="systems" className="mb-3" />
           <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-night-soft shadow-[0_40px_120px_-50px_rgba(11,95,232,0.55)]">
             {/* Whole-journey progress */}
             <motion.span
@@ -265,7 +248,12 @@ function Player() {
               <JourneyLine mode="connect" tone="dark" closed={closed} />
             </div>
 
-            <div className="relative grid h-[19.5rem] place-items-center overflow-hidden p-5 sm:h-[21rem] sm:p-8">
+            <div
+              role="tabpanel"
+              id="systems-business"
+              aria-labelledby="systems-business-tab"
+              className={cn("relative grid h-[19.5rem] place-items-center overflow-hidden p-5 sm:h-[19.5rem] sm:p-6", lens !== "business" && "hidden")}
+            >
               <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 opacity-50" />
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
@@ -273,7 +261,7 @@ function Player() {
                   initial={{ opacity: 0, y: 28, scale: 0.96, rotateX: 8 }}
                   animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
                   exit={{ opacity: 0, y: -18, scale: 0.98 }}
-                  transition={{ duration: 0.5, ease: EASE_CLEAN }}
+                  transition={{ duration: 0.35, ease: EASE_CLEAN }}
                   style={{ transformPerspective: 900 }}
                   className="relative w-full max-w-sm"
                 >
@@ -295,18 +283,27 @@ function Player() {
               </AnimatePresence>
             </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-2.5 font-mono text-xs text-white/70 sm:px-5">
+            <div
+              role="tabpanel"
+              id="systems-system"
+              aria-labelledby="systems-system-tab"
+              hidden={lens !== "system"}
+            >
+              <SystemDiagramSlot diagram={stationSystems[stage.id]} dense framed={false} />
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-2.5 text-xs text-white/70 sm:px-5">
               <span className="flex min-w-0 items-center gap-2">
                 <span className="h-1.5 w-1.5 flex-none rounded-full bg-signal-bright" />
                 <span className="truncate">{stage.craft}</span>
               </span>
-              <span className="flex-none">Illustration · fictional business</span>
+              <span className="flex-none">{lens === "business" ? "Fictional business" : "Typical build"}</span>
             </div>
           </div>
 
           {/* The current station, in words */}
           <div className="mt-5 flex items-start justify-between gap-5">
-            <div className="min-h-[6.5rem] sm:min-h-[5.5rem]">
+            <div className="min-h-[7rem] sm:min-h-[6rem]">
               <p className="text-lg font-medium text-white">{stage.title}</p>
               <p className="mt-1 max-w-md text-support text-white/65">{stage.body}</p>
               <Link

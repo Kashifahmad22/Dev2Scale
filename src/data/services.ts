@@ -373,6 +373,11 @@ export const services: ServiceContent[] = [
         answer:
           "We build in error notifications so failures are visible, not silent. Support terms after launch are agreed in the proposal.",
       },
+      {
+        question: "Can you work with our existing CRM?",
+        answer:
+          "In most cases. If your CRM or tool has an API, webhook or native integration, we can connect enquiries, conversations and bookings to it. We confirm compatibility during scoping, before you commit.",
+      },
     ],
     related: ["ai-systems", "websites", "performance-marketing"],
     cta: {
@@ -597,6 +602,11 @@ export const services: ServiceContent[] = [
       {
         question: "How do payments work?",
         answer: "The management fee is a monthly retainer paid in advance.",
+      },
+      {
+        question: "Do you manage advertising?",
+        answer:
+          "Yes. Our growth retainers cover Meta Ads or Google Ads setup, audience research, creative and copy support, optimisation and monthly reporting, focused on enquiries and sales rather than clicks.",
       },
     ],
     related: ["websites", "ecommerce", "automation"],

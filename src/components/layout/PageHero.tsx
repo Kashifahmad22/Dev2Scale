@@ -18,6 +18,8 @@ interface PageHeroProps {
   tone?: "canvas" | "paper" | "night";
   /** Give the aside half the width (large product visuals). */
   wideAside?: boolean;
+  /** Shorter hero for index pages: smaller title, less padding. */
+  compact?: boolean;
   className?: string;
 }
 
@@ -33,13 +35,15 @@ export function PageHero({
   facts,
   tone = "canvas",
   wideAside = false,
+  compact = false,
   className,
 }: PageHeroProps) {
   const dark = tone === "night";
   return (
     <section
       className={cn(
-        "relative overflow-hidden pb-16 pt-[calc(var(--header-height)+2.5rem)] sm:pb-20 lg:pb-24",
+        "relative overflow-hidden pt-[calc(var(--header-height)+2rem)]",
+        compact ? "pb-10 lg:pb-14" : "pb-14 lg:pb-[4.5rem]",
         dark ? "bg-night text-white" : cn("border-b", tone === "paper" ? "bg-paper" : "bg-canvas"),
         className,
       )}
@@ -55,10 +59,10 @@ export function PageHero({
       />
       <Container className="relative">
         {breadcrumbs ? <Breadcrumbs items={breadcrumbs} tone={dark ? "dark" : "light"} /> : null}
-        <div className={cn("mt-10 sm:mt-14", aside ? "lg:grid lg:grid-cols-12 lg:items-center lg:gap-12" : null)}>
+        <div className={cn(compact ? "mt-7" : "mt-8 sm:mt-10", aside ? "lg:grid lg:grid-cols-12 lg:items-center lg:gap-12" : null)}>
           <div className={cn(aside ? (wideAside ? "lg:col-span-6" : "lg:col-span-7") : "max-w-4xl")}>
             <Eyebrow tone={dark ? "dark" : "light"}>{eyebrow}</Eyebrow>
-            <h1 className={cn("mt-6", aside ? "text-display-lg" : "max-w-[18ch] text-display-xl", dark ? "text-white" : "text-ink")}>
+            <h1 className={cn("mt-6", compact ? "max-w-[24ch] text-display-md" : aside ? "text-display-lg" : "max-w-[18ch] text-display-xl", dark ? "text-white" : "text-ink")}>
               {title}
               {accent ? (
                 <>

@@ -1,3 +1,5 @@
+import { EcosystemDiagram } from "@/components/visuals/EcosystemDiagram";
+import { toolset } from "@/data/home";
 import { PageHero } from "@/components/layout/PageHero";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { ServicesIndex } from "@/components/sections/ServicesIndex";
@@ -42,9 +44,11 @@ export default function ServicesPage() {
             </Button>
           </>
         }
+        aside={<EcosystemDiagram />}
       />
-      <Section tone="canvas">
+      <Section tone="canvas" spacing="compact">
         <SectionHeading
+          size="compact"
           index="01"
           eyebrow="All services"
           title="Choose by the problem"
@@ -54,6 +58,17 @@ export default function ServicesPage() {
         <ServicesIndex headingLevel="h3" />
       </Section>
       <Pillars tone="paper" />
+      <Section tone="canvas" spacing="compact">
+        <div className="flex flex-col gap-2 lg:flex-row lg:items-baseline lg:gap-10">
+          <h2 className="title-item flex-none text-ink">Tools we build with</h2>
+          <p className="text-support text-ink-soft">
+            {toolset.join(" · ")}
+            <span className="mt-1 block text-sm text-ink-muted">
+              Listed because we use them in client work, not as partnerships or endorsements.
+            </span>
+          </p>
+        </div>
+      </Section>
       <FinalCTA
         title="Not sure where to start?"
         accent="That’s what the first call is for."

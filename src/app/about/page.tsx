@@ -1,3 +1,4 @@
+import { VerifiedQuoteSlot } from "@/components/story/VerifiedQuoteSlot";
 import { PageHero } from "@/components/layout/PageHero";
 import { ConnectedParts } from "@/components/visuals/ConnectedParts";
 import { FinalCTA } from "@/components/sections/FinalCTA";
@@ -54,8 +55,8 @@ export default function AboutPage() {
         }
       />
 
-      <Section tone="paper">
-        <SectionHeading
+      <Section tone="paper" spacing="compact">
+        <SectionHeading size="compact"
           index="01"
           eyebrow="How we work"
           title="Founder-led,"
@@ -65,8 +66,8 @@ export default function AboutPage() {
         <FounderNote />
       </Section>
 
-      <Section tone="canvas">
-        <SectionHeading
+      <Section tone="canvas" spacing="compact">
+        <SectionHeading size="compact"
           index="02"
           eyebrow="What we bring"
           title="Three disciplines that"
@@ -76,11 +77,11 @@ export default function AboutPage() {
         <PillarsTriptych />
       </Section>
 
-      <Section tone="paper">
-        <SectionHeading index="03" eyebrow="What we don’t do" title="A few things" accent="we’ll never do." layout="stacked" />
+      <Section tone="paper" spacing="compact">
+        <SectionHeading size="compact" index="03" eyebrow="What we don’t do" title="A few things" accent="we’ll never do." />
         <RevealGroup as="ul" className="grid gap-x-12 md:grid-cols-2">
           {notThis.map((t, i) => (
-            <RevealItem as="li" key={t} className="flex gap-5 border-t border-ink/15 py-7">
+            <RevealItem as="li" key={t} className="flex gap-5 border-t border-ink/15 py-5">
               <span className="font-mono text-xs text-ink-muted">{String(i + 1).padStart(2, "0")}</span>
               <p className="font-display text-xl font-medium leading-snug tracking-[-0.015em] text-ink sm:text-[1.375rem]">{t}</p>
             </RevealItem>
@@ -88,6 +89,7 @@ export default function AboutPage() {
         </RevealGroup>
       </Section>
 
+      <VerifiedQuoteSlot />
       <FinalCTA />
     </main>
   );

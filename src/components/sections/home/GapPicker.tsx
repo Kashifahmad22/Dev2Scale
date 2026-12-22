@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const NOT_SURE = "Not sure where it leaks";
 
 /**
- * Chapter 8 — Act. The six gaps return as choices. Picking one pre-fills
+ * The six gaps return as choices. Picking one pre-fills
  * the enquiry form's support type and starts the challenge in the visitor's
  * terms; they can edit everything.
  */
@@ -27,11 +27,11 @@ export function GapPicker() {
   }
 
   return (
-    <fieldset>
-      <legend className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-white/70">
+    <fieldset className="min-w-0">
+      <legend className="text-support font-medium text-white">
         Which gap sounds like your business?
       </legend>
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="no-scrollbar -mx-5 mt-3 flex gap-2 overflow-x-auto px-5 py-0.5 sm:mx-0 sm:flex-wrap sm:px-0">
         {[...journeyGaps.map((g) => g.problem.title), NOT_SURE].map((title, i) => {
           const on = picked === title;
           return (
@@ -41,7 +41,7 @@ export function GapPicker() {
               aria-pressed={on}
               onClick={() => pick(title)}
               className={cn(
-                "inline-flex min-h-[2.75rem] items-center gap-2 rounded-full border px-4 text-sm transition-colors duration-200",
+                "inline-flex min-h-[2.75rem] flex-none items-center gap-2 rounded-full border px-4 text-sm transition-colors duration-200",
                 "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-bright",
                 on
                   ? "border-white bg-white text-ink"
@@ -60,7 +60,7 @@ export function GapPicker() {
           );
         })}
       </div>
-      <p className="mt-3 text-sm text-white/70" aria-live="polite">
+      <p className="mt-2 text-sm text-white/70" aria-live="polite">
         {picked ? "We’ve started your message — add a line or two in your own words." : "Pick one to start your message, or just write to us."}
       </p>
       {picked ? (

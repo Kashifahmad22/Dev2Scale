@@ -58,21 +58,21 @@ export default function SolutionsPage() {
         }
       />
 
-      <Section tone="paper">
-        <SectionHeading index="01" eyebrow="Problem → solution" title="Find your problem." accent="See the fix." />
+      <Section tone="paper" spacing="compact" id="gaps">
+        <SectionHeading size="compact" index="01" eyebrow="Problem → solution" title="Find your problem." accent="See the fix." />
         <RevealGroup as="ul" className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {problems.map((p) => {
             const pillar = pillarStyles[p.fix];
             const link = SOLUTION_LINKS[p.fix];
             return (
-              <RevealItem as="li" key={p.title} className="flex flex-col border-t border-ink/15 pb-10 pt-6">
+              <RevealItem as="li" key={p.title} className="flex flex-col border-t border-ink/15 pb-7 pt-5">
                 <p className="flex items-center gap-2.5 text-support font-semibold text-ink">
                   <span aria-hidden className={cn("h-1.5 w-1.5 flex-none rounded-[1px]", pillar.dot)} />
                   {p.title}
                 </p>
                 <p className="mt-4 text-xl font-medium leading-snug tracking-[-0.01em] text-ink">{p.quote}</p>
                 <p className="mt-3 flex-1 text-support text-ink-soft">{p.cost}</p>
-                <TextLink href={link.href} tone="ink" className="mt-5 text-[0.9375rem]">
+                <TextLink href={link.href} tone="ink" className="mt-5 text-support">
                   The fix: {link.label}
                 </TextLink>
               </RevealItem>
@@ -81,20 +81,20 @@ export default function SolutionsPage() {
         </RevealGroup>
       </Section>
 
-      <Section tone="night" id="demos">
-        <SectionHeading
+      <Section tone="night" spacing="compact" id="demos">
+        <SectionHeading size="compact"
           index="02"
           tone="dark"
-          eyebrow="Interactive demonstrations"
+          eyebrow="Interactive lab"
           title="Click through the systems"
           accent="we build."
-          description="Illustrative versions of real workflows. They’re not connected to any client’s system — the point is to show the logic, so you can picture it in your business."
+          description="Illustrative versions of real workflows, each with the architecture behind it: switch between Business View and System Architecture. They’re not connected to any client’s system — the point is to show the logic, so you can picture it in your business."
         />
-        <InteractiveDemos />
+        <InteractiveDemos lens />
       </Section>
 
-      <Section tone="canvas">
-        <SectionHeading
+      <Section tone="canvas" spacing="compact">
+        <SectionHeading size="compact"
           index="03"
           eyebrow="Industries"
           title="Where these solutions"

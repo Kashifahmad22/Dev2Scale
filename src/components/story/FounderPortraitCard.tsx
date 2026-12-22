@@ -8,7 +8,11 @@ import { cn } from "@/lib/utils";
  * Before a photo is set it draws a monogram inside a blueprint frame (corner
  * marks, 4:5 construction lines), so the slot reads as designed, not missing.
  */
-export function FounderPortraitCard({ className }: { className?: string }) {
+export function FounderPortraitCard({ compact = false, className }: {
+  /** Portrait beside the text instead of above it. */
+  compact?: boolean;
+  className?: string;
+}) {
   const { name, role, portrait, statement, links } = founder;
   const socials = [
     { href: links.linkedin, icon: Linkedin, label: "LinkedIn" },
@@ -17,8 +21,8 @@ export function FounderPortraitCard({ className }: { className?: string }) {
   ].filter((s) => s.href);
 
   return (
-    <figure className={cn("overflow-hidden rounded-2xl border border-ink/10 bg-card shadow-soft", className)}>
-      <div className="relative aspect-[4/5] max-h-[26rem] w-full overflow-hidden bg-night">
+    <figure className={cn("overflow-hidden rounded-2xl border border-ink/10 bg-card shadow-soft", compact && "flex", className)}>
+      <div className={cn("relative overflow-hidden bg-night", compact ? "aspect-[4/5] w-[42%] flex-none" : "aspect-[4/5] max-h-[26rem] w-full")}>
         {portrait ? (
           <Image
             src={portrait}
@@ -31,7 +35,7 @@ export function FounderPortraitCard({ className }: { className?: string }) {
           <Blueprint />
         )}
       </div>
-      <figcaption className="p-5 sm:p-6">
+      <figcaption className={cn("p-5 sm:p-6", compact && "self-center p-4")}>
         <p className="font-display text-xl font-semibold tracking-[-0.015em] text-ink">{name || role}</p>
         {name ? <p className="mt-0.5 text-sm text-ink-muted">{role}</p> : null}
         <p className="mt-2 text-support text-ink-soft">{statement}</p>
@@ -69,7 +73,7 @@ function Blueprint() {
       <span className={cn(corner, "right-5 top-5 border-r border-t")} />
       <span className={cn(corner, "bottom-5 left-5 border-b border-l")} />
       <span className={cn(corner, "bottom-5 right-5 border-b border-r")} />
-      <span className="absolute left-1/2 top-1/2 grid aspect-square w-[46%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-night font-display text-[clamp(2.25rem,1.5rem+2vw,3.25rem)] font-semibold tracking-[-0.04em] text-white">
+      <span className="absolute left-1/2 top-1/2 grid aspect-square w-[52%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-night font-display text-[1.75rem] sm:text-[2.25rem] font-semibold tracking-[-0.04em] text-white">
         {founderMonogram}
       </span>
     </div>

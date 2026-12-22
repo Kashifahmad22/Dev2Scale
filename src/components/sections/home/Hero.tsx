@@ -26,13 +26,13 @@ export function Hero() {
         aria-hidden
         className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_70%_30%,black,transparent_85%)]"
       />
-      <Container className="relative pt-[calc(var(--header-height)+2rem)] lg:pt-[calc(var(--header-height)+2.5rem)]">
+      <Container className="relative pt-[calc(var(--header-height)+1.25rem)] lg:pt-[calc(var(--header-height)+2.5rem)]">
         <p className="label flex items-center gap-3 text-white/70">
           <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-danger-bright" />
           {heroContent.eyebrow}
         </p>
 
-        <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-end">
           <h1 className="font-display text-display-2xl font-semibold lg:col-span-8">
             {lines.map((line, i) => (
               <span key={line} className={cn("block", i === lines.length - 1 ? "text-white/65" : "text-white")}>
@@ -43,7 +43,7 @@ export function Hero() {
 
           <div className="lg:col-span-4 lg:pb-3">
             <p className="max-w-[30rem] text-lead text-white/80">{heroContent.intro}</p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-start">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-start">
               <Button href={primaryCta.href} size="lg" variant="inverse">
                 {primaryCta.label}
               </Button>
@@ -54,7 +54,7 @@ export function Hero() {
           </div>
         </div>
 
-        <figure className="mt-10 border-t border-white/10 pt-6 lg:mt-14">
+        <figure className="mt-8 border-t border-white/10 pt-5 lg:mt-12">
           <JourneyLine mode="flow" tone="dark" />
           <figcaption className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-sm text-white/70">
             <span className="flex items-center gap-2">
@@ -65,18 +65,18 @@ export function Hero() {
           </figcaption>
         </figure>
 
-        <ul className="mt-8 grid border-t border-white/10 sm:grid-cols-3">
+        <ul className="mt-5 grid grid-cols-3 border-t border-white/10">
           {pillars.map((p, i) => (
             <li
               key={p.id}
               className={cn(
-                "relative flex items-baseline gap-3 py-4 sm:block sm:py-6",
-                i > 0 && "border-t border-white/10 sm:border-l sm:border-t-0 sm:pl-6",
+                "relative py-4 sm:py-5",
+                i > 0 && "border-l border-white/10 pl-4 sm:pl-6",
               )}
             >
-              <span aria-hidden className={cn("absolute top-[-1px] h-[3px] w-8", BAR[p.id], i > 0 && "max-sm:hidden")} />
-              <p className="w-24 flex-none font-display text-lg font-semibold sm:w-auto">{p.label}</p>
-              <p className="text-sm text-white/70 sm:mt-1">{p.services.map((s) => s.label).join(" · ")}</p>
+              <span aria-hidden className={cn("absolute top-[-1px] h-[3px] w-8", BAR[p.id])} />
+              <p className="font-display text-lg font-semibold">{p.label}</p>
+              <p className="mt-1 text-xs leading-5 text-white/70 sm:text-sm">{p.services.map((s) => s.label).join(" · ")}</p>
             </li>
           ))}
         </ul>

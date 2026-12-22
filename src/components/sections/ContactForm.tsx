@@ -166,7 +166,8 @@ export function ContactForm({ channels, tone = "light", compact = false, classNa
   }
 
   const surface = cn(
-    "rounded-xl border p-6 sm:p-8",
+    "rounded-xl border sm:p-8",
+    compact ? "p-5" : "p-6",
     tone === "dark" ? "border-white/10 bg-white text-ink" : "bg-card",
     className,
   );
@@ -247,7 +248,7 @@ export function ContactForm({ channels, tone = "light", compact = false, classNa
           : "Add an email or a phone number, whichever you’d like us to reply on."}
       </p>
 
-      <fieldset disabled={busy} className="mt-6 grid gap-5 sm:grid-cols-2">
+      <fieldset disabled={busy} className={cn("grid sm:grid-cols-2", compact ? "mt-4 gap-4" : "mt-6 gap-5")}>
         <legend className="sr-only">Your details</legend>
         <Field name="name" label="Your name" required autoComplete="name" maxLength={LIMITS.name} error={errors.name} defaultValue={draft?.name} />
         {compact ? (
@@ -330,7 +331,7 @@ export function ContactForm({ channels, tone = "light", compact = false, classNa
         ) : null}
       </div>
 
-      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <Button type="submit" size="lg" disabled={busy} arrow={busy ? false : "right"}>
           {busy ? (
             <>

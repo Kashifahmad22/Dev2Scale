@@ -3,14 +3,9 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { GapPicker } from "@/components/sections/home/GapPicker";
+import { cn } from "@/lib/utils";
 import { finalCtaContent } from "@/data/home";
 import { getWhatsAppUrl, primaryCta, siteConfig } from "@/config/site";
-
-const NEXT_STEPS = [
-  "Tell us about the business and what isn’t working.",
-  "We reply with questions or a time for a short call.",
-  "You get a recommendation, with scope and investment in writing, before anything starts.",
-];
 
 export function directChannels() {
   const whatsapp = getWhatsAppUrl("Hi Dev2Scale, I’d like to discuss a project.");
@@ -22,29 +17,27 @@ export function directChannels() {
 }
 
 /**
- * Closing CTA band. `withForm` embeds the enquiry form (homepage); otherwise
- * it links to /contact and direct channels.
+ * Closing CTA band. Links to /contact and the direct channels; `quickForm`
+ * (homepage) adds the gap chips and the compact enquiry form, which posts to
+ * the same /api/contact endpoint as the full form.
  */
 export function FinalCTA({
   title = finalCtaContent.title,
   accent = finalCtaContent.accent,
   body = finalCtaContent.body,
-  ctaHref = "/contact",
-  withForm = false,
-  withGaps = false,
+  ctaHref = primaryCta.href,
+  quickForm = false,
 }: {
   title?: string;
   accent?: string;
   body?: string;
   /** Contextual destination, e.g. /contact?need=websites. */
   ctaHref?: string;
-  withForm?: boolean;
-  /** Homepage: the journey gaps as chips that pre-fill the form. */
-  withGaps?: boolean;
+  quickForm?: boolean;
 }) {
   const whatsapp = getWhatsAppUrl("Hi Dev2Scale, I’d like to discuss a project.");
   return (
-    <section className="relative overflow-hidden bg-night py-section text-white" aria-labelledby="final-cta-title">
+    <section className={cn("relative overflow-hidden bg-night text-white", quickForm ? "py-9 lg:py-[3.75rem]" : "py-section-tight")} aria-labelledby="final-cta-title">
       {/* Brand light, from the logo: ember rising bottom-left, electric blue top-right. */}
       <div
         aria-hidden
@@ -52,58 +45,46 @@ export function FinalCTA({
       />
       <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_80%_at_20%_20%,black,transparent_80%)]" />
       <Container className="relative">
-        <Eyebrow tone="dark">{finalCtaContent.eyebrow}</Eyebrow>
-        <h2 id="final-cta-title" className="mt-8 max-w-[18ch] font-display text-display-xl font-semibold text-white lg:max-w-[20ch]">
-          {title} {accent ? <span className="accent-serif font-normal text-accent-bright">{accent}</span> : null}
-        </h2>
-
-        <div className={withForm ? "mt-14 grid gap-12 border-t border-white/15 pt-12 lg:grid-cols-12 lg:gap-16" : "mt-10"}>
-          <div className={withForm ? "lg:col-span-5" : "max-w-2xl"}>
-            <p className="text-lead text-white/75">{body}</p>
-            {withForm && withGaps ? (
-              <div className="mt-10">
+        <div className={quickForm ? "grid gap-7 lg:grid-cols-12 lg:gap-14" : undefined}>
+          <div className={quickForm ? "min-w-0 lg:col-span-6" : undefined}>
+            <Eyebrow tone="dark">{finalCtaContent.eyebrow}</Eyebrow>
+            <h2
+              id="final-cta-title"
+              className={
+                quickForm
+                  ? "mt-4 font-display text-display-md font-semibold text-white"
+                  : "mt-6 max-w-[22ch] font-display text-display-lg font-semibold text-white"
+              }
+            >
+              {title} <span className="accent-serif font-normal text-accent-bright">{accent}</span>
+            </h2>
+            <p className={cn("max-w-2xl text-white/75", quickForm ? "mt-4 text-body" : "mt-5 text-lead")}>{body}</p>
+            {quickForm ? (
+              <div className="mt-5">
                 <GapPicker />
               </div>
             ) : null}
-            {withForm ? (
-              <ol className="mt-10 space-y-5">
-                {NEXT_STEPS.map((step, i) => (
-                  <li key={step} className="flex gap-4 text-support text-white/80">
-                    <span className="font-mono text-xs text-signal-bright">{String(i + 1).padStart(2, "0")}</span>
-                    {step}
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              {!withForm ? (
+            <div className={cn("mt-6 flex gap-3", quickForm ? "flex-wrap" : "flex-col sm:flex-row sm:flex-wrap")}>
+              {!quickForm ? (
                 <Button href={ctaHref} size="lg" variant="inverse">
                   {primaryCta.label}
                 </Button>
               ) : null}
               {whatsapp ? (
-                <Button href={whatsapp} size="lg" variant="outline-inverse" arrow="external">
+                <Button href={whatsapp} size={quickForm ? "md" : "lg"} variant="outline-inverse" arrow="external">
                   WhatsApp us
                 </Button>
               ) : null}
-              {siteConfig.contact.calendly ? (
-                <Button href={siteConfig.contact.calendly} size="lg" variant="outline-inverse" arrow="external">
-                  Book a 30-min call
+              {quickForm && siteConfig.contact.calendly ? (
+                <Button href={siteConfig.contact.calendly} variant="outline-inverse" arrow="external">
+                  Book a call
                 </Button>
               ) : null}
             </div>
-            {withForm && siteConfig.contact.email ? (
-              <p className="mt-8 text-sm text-white/70">
-                Prefer email?{" "}
-                <a href={`mailto:${siteConfig.contact.email}`} className="text-white/80 underline underline-offset-2 hover:text-white">
-                  {siteConfig.contact.email}
-                </a>
-              </p>
-            ) : null}
           </div>
-          {withForm ? (
-            <div className="lg:col-span-7">
-              <ContactForm channels={directChannels()} tone="dark" />
+          {quickForm ? (
+            <div className="lg:col-span-6">
+              <ContactForm channels={directChannels()} tone="dark" compact />
             </div>
           ) : null}
         </div>

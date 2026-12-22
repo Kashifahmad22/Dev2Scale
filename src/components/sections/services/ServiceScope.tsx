@@ -40,13 +40,13 @@ function Anatomy({ items, kind }: { items: Item[]; kind: "page" | "store" }) {
       </Reveal>
       <RevealGroup as="ol" className="lg:col-span-7">
         {items.map((d, i) => (
-          <RevealItem as="li" key={d.title} className="grid grid-cols-[3rem_1fr] gap-4 border-t border-ink/15 py-7 sm:grid-cols-[4rem_1fr]">
+          <RevealItem as="li" key={d.title} className="grid grid-cols-[3rem_1fr] gap-4 border-t border-ink/15 py-4 sm:grid-cols-[4rem_1fr]">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent font-mono text-xs font-medium text-white">
               {i + 1}
             </span>
             <div>
               <h3 className="title-item text-ink">{d.title}</h3>
-              <p className="mt-2 text-body text-ink-soft">{d.body}</p>
+              <p className="mt-1 text-support text-ink-soft">{d.body}</p>
             </div>
           </RevealItem>
         ))}
@@ -207,7 +207,7 @@ function IndexList({ items, accent }: { items: Item[]; accent: string }) {
   return (
     <RevealGroup as="ol" className="border-b border-ink/15">
       {items.map((d, i) => (
-        <RevealItem as="li" key={d.title} className="grid gap-3 border-t border-ink/15 py-7 sm:grid-cols-12 sm:gap-8 lg:py-9">
+        <RevealItem as="li" key={d.title} className="grid gap-3 border-t border-ink/15 py-4 sm:grid-cols-12 sm:gap-8 lg:py-9">
           <span className={cn("font-mono text-xs sm:col-span-1 sm:pt-3", accent)}>{String(i + 1).padStart(2, "0")}</span>
           <h3 className="font-display text-[clamp(1.625rem,1.2rem+1.4vw,2.5rem)] font-medium leading-[1.05] tracking-[-0.03em] text-ink sm:col-span-6">
             {d.title}

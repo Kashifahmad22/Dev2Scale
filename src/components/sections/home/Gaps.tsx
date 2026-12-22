@@ -22,21 +22,21 @@ export function Gaps() {
   const [active, setActive] = useState(0);
 
   return (
-    <Section tone="canvas" id="gaps" spacing="tight" aria-labelledby="gaps-title">
+    <Section tone="canvas" id="gaps" spacing="compact" aria-labelledby="gaps-title">
       <SectionHeading
         id="gaps-title"
         eyebrow="Where customers slip away"
         title="Most growth problems aren’t marketing problems."
         accent="They’re connection problems."
         description="The website, the inbox, the spreadsheet and the ad account each work on their own. Customers are lost in the gaps between them. Which of these sounds familiar?"
-        className="mb-8 lg:mb-10"
+        size="compact"
       />
 
       <div
         role="tablist"
         aria-label="Six gaps where customers are lost"
         onKeyDown={(e) => onTabListKeyDown(e, active, setActive)}
-        className="flex flex-wrap gap-2"
+        className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-0.5 sm:mx-0 sm:flex-wrap sm:px-0"
       >
         {journeyGaps.map((g, i) => {
           const on = i === active;
@@ -51,7 +51,7 @@ export function Gaps() {
               tabIndex={on ? 0 : -1}
               onClick={() => setActive(i)}
               className={cn(
-                "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors duration-200",
+                "inline-flex min-h-11 flex-none items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors duration-200",
                 on ? "border-ink bg-ink text-white" : "border-strong text-ink hover:border-ink",
               )}
             >
@@ -63,7 +63,7 @@ export function Gaps() {
       </div>
 
       <div className="mt-5 overflow-hidden rounded-2xl border border-line bg-card shadow-soft">
-        <div className="border-b border-line px-4 pt-6 sm:px-6">
+        <div className="border-b border-line px-4 pt-5 sm:px-6">
           <JourneyLine mode="inspect" tone="light" active={active} />
         </div>
         <div className="grid">
@@ -75,7 +75,7 @@ export function Gaps() {
                 role="tabpanel"
                 id={`gap-panel-${i}`}
                 aria-labelledby={`gap-tab-${i}`}
-                className={cn("grid gap-6 p-5 [grid-area:1/1] sm:p-8 lg:grid-cols-12 lg:gap-10", i !== active && "invisible")}
+                className={cn("grid gap-5 p-5 [grid-area:1/1] sm:p-7 lg:grid-cols-12 lg:gap-10", i !== active && "invisible")}
               >
                 <div className="lg:col-span-7">
                   <p className="label text-danger">

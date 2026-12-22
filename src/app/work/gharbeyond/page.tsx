@@ -1,16 +1,24 @@
 import { FinalCTA } from "@/components/sections/FinalCTA";
+import {
+  CaseBody,
+  CaseHero,
+  Chapter,
+  ContextBlock,
+  DecisionCallouts,
+  PhoneRow,
+  Statements,
+} from "@/components/sections/work/CaseStudy";
 import { JourneyStrip } from "@/components/sections/work/JourneyStrip";
 import { ScreenGallery } from "@/components/sections/work/ScreenGallery";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { BeforeAfterCompare } from "@/components/story/BeforeAfterCompare";
+import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
+import { VerifiedQuoteSlot } from "@/components/story/VerifiedQuoteSlot";
 import { Button, TextLink } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { BrowserFrame, PhoneFrame, StatusTag } from "@/components/ui/DeviceFrame";
+import { BrowserFrame, PhoneFrame } from "@/components/ui/DeviceFrame";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
-import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
+import { comparisons } from "@/data/media";
+import { gharBeyondSystem } from "@/data/systems";
 import { gharbeyond as gb } from "@/data/work";
-import { primaryCta } from "@/config/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -27,181 +35,85 @@ const crumbs = [
   { label: "Ghar Beyond", href: "/work/gharbeyond" },
 ];
 
+const chapters = [
+  { id: "context", label: "Context" },
+  { id: "screens", label: "Screens" },
+  { id: "system", label: "How it works" },
+  { id: "decisions", label: "Key decisions" },
+  { id: "results", label: "What this shows" },
+];
+
 export default function GharBeyondPage() {
   const s = gb.summary;
   return (
     <main id="main">
       <JsonLd data={breadcrumbSchema(crumbs)} />
-
-      {/* Hero: the work itself, large */}
-      <section className="relative overflow-hidden bg-canvas pb-16 pt-[calc(var(--header-height)+2.5rem)] lg:pb-24">
-        <div aria-hidden className="grid-paper pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
-        <Container className="relative">
-          <Breadcrumbs items={crumbs} />
-          <div className="mt-10 grid gap-10 sm:mt-14 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <div className="flex flex-wrap items-center gap-3">
-                <StatusTag status={s.status} />
-                <Eyebrow>Case study · {s.category}</Eyebrow>
-              </div>
-              <h1 className="mt-6 font-display text-display-xl font-semibold text-ink">
-                Ghar Beyond
-                <span className="block text-ink-muted">Browsing, turned into a planned enquiry.</span>
-              </h1>
-            </div>
-            <div className="lg:col-span-4 lg:pb-3">
-              <p className="text-lead text-ink-soft">{s.dek}</p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Button href={gb.liveUrl} variant="secondary" arrow="external">
-                  Visit gharbeyond.com
-                </Button>
-              </div>
-            </div>
+      <CaseHero
+        crumbs={crumbs}
+        summary={s}
+        title="Ghar Beyond"
+        accent="Browsing, turned into a planned enquiry."
+        visual={
+          <div className="relative">
+            <BrowserFrame shot={gb.hero.desktop} url="gharbeyond.com" priority sizes="(min-width: 1024px) 600px, 100vw" className="lg:mr-[10%]" />
+            <PhoneFrame shot={gb.hero.mobile} crop sizes="160px" className="absolute -bottom-6 right-0 hidden w-[22%] sm:block" />
           </div>
+        }
+      >
+        <Button href={gb.liveUrl} variant="secondary" arrow="external" className="mt-6">
+          Visit gharbeyond.com
+        </Button>
+      </CaseHero>
 
-          <div className="relative mt-14 lg:mt-20">
-            <BrowserFrame shot={gb.hero.desktop} url="gharbeyond.com" priority sizes="(min-width: 1280px) 1100px, 100vw" className="lg:mr-[12%]" />
-            <PhoneFrame
-              shot={gb.hero.mobile}
-              crop
-              sizes="(min-width: 1024px) 240px, 30vw"
-              className="absolute -bottom-10 right-0 hidden w-[19%] max-w-[15rem] sm:block"
-            />
-          </div>
+      <CaseBody chapters={chapters} facts={gb.facts}>
+        <Chapter id="context" index={1} label="Context" title="The business," accent="and the challenge.">
+          <ContextBlock context={gb.context} challenge={gb.challenge} />
+        </Chapter>
 
-          <dl className="mt-16 grid gap-x-8 gap-y-5 border-t border-ink/15 pt-6 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
-            {gb.facts.map((f) => (
-              <div key={f.label}>
-                <dt className="label text-ink-muted">{f.label}</dt>
-                <dd className="mt-1.5 text-support text-ink">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
-      </section>
-
-      {/* Context + challenge */}
-      <Section tone="paper">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
-            <Eyebrow index="01">The business</Eyebrow>
-            <p className="mt-6 font-display text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] font-medium leading-snug tracking-[-0.02em] text-ink">
-              {gb.context}
-            </p>
-          </Reveal>
-          <Reveal delay={0.08} className="lg:col-span-6 lg:col-start-7">
-            <Eyebrow index="02">The challenge</Eyebrow>
-            <ol className="mt-6 divide-y divide-ink/15 border-y border-ink/15">
-              {gb.challenge.map((c, i) => (
-                <li key={c} className="grid grid-cols-[2.5rem_1fr] gap-2 py-5">
-                  <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
-                  <p className="text-body text-ink-soft">{c}</p>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
-        </div>
-      </Section>
-
-      {/* Walkthrough */}
-      <Section tone="canvas" spacing="tight" className="pt-section">
-        <SectionHeading
-          index="03"
-          eyebrow="What we designed and built"
+        <Chapter
+          id="screens"
+          index={2}
+          label="What we designed and built"
           title="Five screens,"
           accent="one path to an enquiry."
-          description="Real screens from the live site. Each one answers the question a traveller has at that point — and moves them one step closer to asking."
-        />
-        <ScreenGallery id="gb" steps={gb.walkthrough} url="gharbeyond.com" source={gb.captureSource} />
-      </Section>
+          intro="Real screens from the live site. Each one answers the question a traveller has at that point, and moves them one step closer to asking."
+        >
+          <ScreenGallery id="gb" steps={gb.walkthrough} url="gharbeyond.com" source={gb.captureSource} />
+          <PhoneRow
+            title="The same journey, sized for a thumb."
+            body="Every page is designed for small screens: stacked cards, readable prices, a menu that stays out of the way, and WhatsApp one tap away from anywhere on the site."
+            shots={gb.mobile}
+          />
+        </Chapter>
 
-      {/* Mobile */}
-      <Section tone="night">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <Reveal className="lg:col-span-4">
-            <Eyebrow index="04" tone="dark">
-              On the phone
-            </Eyebrow>
-            <h2 className="mt-6 font-display text-display-md font-semibold text-white">
-              The same journey,
-              <span className="block text-white/65">sized for a thumb.</span>
-            </h2>
-            <p className="mt-5 text-body text-white/70">
-              Every page is designed for small screens: stacked cards, readable prices, a menu that stays out of the way, and
-              WhatsApp one tap away from anywhere on the site.
-            </p>
-          </Reveal>
-          <div className="grid grid-cols-3 gap-3 sm:gap-5 lg:col-span-8">
-            {gb.mobile.map((shot, i) => (
-              <Reveal key={shot.src} delay={i * 0.08}>
-                <figure>
-                  <PhoneFrame shot={shot} crop sizes="(min-width: 1024px) 260px, 32vw" />
-                  <figcaption className="mt-3 text-center font-mono text-xs font-medium uppercase tracking-[0.12em] text-white/70">
-                    {shot.caption}
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </Section>
+        <Chapter id="system" index={3} label="How it works" title="One planner," accent="one complete message.">
+          <SystemDiagramSlot diagram={gharBeyondSystem} />
+          <BeforeAfterCompare comparison={comparisons.gharbeyondEnquiry} className="mt-8" />
+        </Chapter>
 
-      {/* Decisions */}
-      <Section tone="paper">
-        <SectionHeading
-          index="05"
-          eyebrow="Implementation decisions"
-          title="Small choices"
-          accent="that decide whether people ask."
-        />
-        <ol className="grid gap-x-12 md:grid-cols-2">
-          {gb.decisions.map((d, i) => (
-            <li key={d.title} className="border-t border-ink/15 py-7">
-              <p className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="title-item mt-3 text-ink">{d.title}</h3>
-              <p className="mt-2 text-support text-ink-soft">{d.body}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
+        <Chapter id="decisions" index={4} label="Key decisions" title="Small choices" accent="that decide whether people ask.">
+          <DecisionCallouts decisions={gb.decisions} />
+        </Chapter>
 
-      {/* What it demonstrates */}
-      <Section tone="canvas">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Eyebrow index="06">What this shows</Eyebrow>
-            <h2 className="mt-6 font-display text-display-md font-semibold text-ink">
-              A website is one stage
-              <span className="block text-ink-muted">of a longer journey.</span>
-            </h2>
-            <JourneyStrip lit={s.touchpoints} className="mt-10 max-w-md" />
-            <p className="mt-4 text-sm text-ink-muted">This project strengthens Visit, Enquire and Reply.</p>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <ul className="divide-y divide-ink/15 border-y border-ink/15">
-              {gb.demonstrates.map((d) => (
-                <li key={d} className="py-5 text-body text-ink">
-                  {d}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 rounded-xl border border-ink/15 bg-card p-5 text-support text-ink-soft">
-              <strong className="font-semibold text-ink">About results. </strong>
-              {gb.honesty}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Button href={s.ctaHref}>{primaryCta.label}</Button>
-              <TextLink href="/services/websites">How we build websites</TextLink>
-            </div>
-          </div>
-        </div>
-      </Section>
+        <Chapter id="results" index={5} label="What this shows" title="A website is one stage" accent="of a longer journey.">
+          <Statements items={gb.demonstrates} />
+          <p className="mt-5 rounded-xl border border-ink/15 bg-card p-5 text-support text-ink-soft">
+            <strong className="font-semibold text-ink">About results. </strong>
+            {gb.honesty}
+          </p>
+          <JourneyStrip lit={s.touchpoints} className="mt-8 max-w-xl" />
+          <TextLink href="/services/websites" className="mt-6">
+            How we build websites
+          </TextLink>
+        </Chapter>
+      </CaseBody>
 
+      <VerifiedQuoteSlot href={s.href} />
       <FinalCTA
         title="Need a website that presents your business professionally?"
         accent="Let’s discuss it."
-        body="Tell us what you sell and how customers reach you today. We’ll tell you what the site should do — and what it shouldn’t."
-        ctaHref="/contact?need=websites"
+        body="Tell us what you sell and how customers reach you today. We’ll tell you what the site should do, and what it shouldn’t."
+        ctaHref={s.ctaHref}
       />
     </main>
   );

@@ -60,7 +60,7 @@ export function ReceptionistDemo() {
       }
     >
       <div className="grid gap-4 sm:grid-cols-5">
-        <ol className="max-h-[22rem] min-h-[16rem] space-y-2.5 overflow-y-auto pr-1 sm:col-span-3" aria-live="polite">
+        <ol className="max-h-[22rem] min-h-[13rem] sm:min-h-[16rem] space-y-2.5 overflow-y-auto pr-1 sm:col-span-3" aria-live="polite">
           {lines.slice(0, shown).map((line, i) =>
             line.speaker === "system" ? (
               <li key={i} className="rounded-lg border border-success/25 bg-success-soft px-3 py-2 text-xs font-medium text-success">
@@ -85,7 +85,7 @@ export function ReceptionistDemo() {
         </ol>
         <div className="rounded-lg border bg-canvas p-4 sm:col-span-2">
           <p className="label text-ink-muted">Captured by the agent</p>
-          <dl className="mt-3 space-y-3">
+          <dl className="mt-3 grid grid-cols-2 gap-3 sm:block sm:space-y-3">
             {FIELDS.map((f) => (
               <div key={f}>
                 <dt className="text-xs text-ink-muted">{f}</dt>

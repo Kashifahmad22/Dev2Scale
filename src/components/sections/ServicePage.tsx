@@ -4,7 +4,10 @@ import { PageHero } from "@/components/layout/PageHero";
 import { InteractiveDemos } from "@/components/sections/demos/InteractiveDemos";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { FinalCTA } from "@/components/sections/FinalCTA";
-import { LoomWalkthrough } from "@/components/sections/LoomWalkthrough";
+import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
+import { attributionSystem, automationSystem, demoSystems } from "@/data/systems";
+import { VideoWalkthroughFrame } from "@/components/story/VideoWalkthroughFrame";
+import { walkthroughs } from "@/data/media";
 import { ServiceHeroVisual } from "@/components/sections/services/ServiceHeroVisual";
 import { ServiceScope } from "@/components/sections/services/ServiceScope";
 import { Button, TextLink } from "@/components/ui/Button";
@@ -80,8 +83,8 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
     switch (block) {
       case "problem":
         return (
-          <Section key={block} tone={nextTone()}>
-            <SectionHeading index={nextIndex()} eyebrow="The problem" title={s.problem.title} description={s.problem.intro} />
+          <Section key={block} spacing="compact" tone={nextTone()}>
+            <SectionHeading size="compact" index={nextIndex()} eyebrow="The problem" title={s.problem.title} description={s.problem.intro} />
             <RevealGroup as="ol" className="grid gap-x-10 md:grid-cols-3">
               {s.problem.points.map((p, i) => (
                 <RevealItem as="li" key={p.title} className="border-t border-ink/15 pb-2 pt-6">
@@ -95,13 +98,12 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         );
       case "scope":
         return (
-          <Section key={block} tone={nextTone()} id="scope">
-            <SectionHeading
+          <Section key={block} spacing="compact" tone={nextTone()} id="scope">
+            <SectionHeading size="compact"
               index={nextIndex()}
               eyebrow="Scope"
               title={s.deliverables.title}
               accent={SCOPE_ACCENT[s.slug]}
-              layout="stacked"
             />
             <ServiceScope service={s} />
           </Section>
@@ -110,11 +112,11 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         return <Feature key={block} service={s} index={nextIndex()} tone={isDemo ? "night" : nextTone()} />;
       case "useCases":
         return (
-          <Section key={block} tone={nextTone()}>
-            <SectionHeading index={nextIndex()} eyebrow="Use cases" title={s.useCases.title} />
+          <Section key={block} spacing="compact" tone={nextTone()}>
+            <SectionHeading size="compact" index={nextIndex()} eyebrow="Use cases" title={s.useCases.title} />
             <RevealGroup as="ul" className="border-t border-ink/15">
               {s.useCases.items.map((u) => (
-                <RevealItem as="li" key={u.who} className="grid gap-2 border-b border-ink/15 py-6 sm:grid-cols-12 sm:gap-8 lg:py-7">
+                <RevealItem as="li" key={u.who} className="grid gap-2 border-b border-ink/15 py-4 sm:grid-cols-12 sm:gap-8">
                   <h3 className="title-item text-ink sm:col-span-5">{u.who}</h3>
                   <p className="text-body text-ink-soft sm:col-span-7">{u.what}</p>
                 </RevealItem>
@@ -223,7 +225,7 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
   switch (service.feature) {
     case "website-proof":
       return (
-        <Section tone={tone} spacing="tight" id="proof">
+        <Section tone={tone} spacing="compact" id="proof">
           <BuildShowcase
             project={gharbeyond.summary}
             kicker={`${index} / A website we built · live`}
@@ -237,7 +239,7 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
 
     case "ecommerce-proof":
       return (
-        <Section tone={tone} spacing="tight" id="proof">
+        <Section tone={tone} spacing="compact" id="proof">
           <BuildShowcase
             project={pshStore.summary}
             kicker={`${index} / A store we built · ${pshStore.launchStatus}`}
@@ -251,8 +253,8 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
 
     case "demo-follow-up":
       return (
-        <Section tone={tone} id="demo">
-          <SectionHeading
+        <Section tone={tone} spacing="compact" id="demo">
+          <SectionHeading size="compact"
             index={index}
             tone="dark"
             eyebrow="Demonstration"
@@ -261,13 +263,14 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
             description="Two workflows we commonly build. Change the inputs and watch what the system does. Fictional data; nothing is sent."
           />
           <InteractiveDemos ids={["follow-up", "crm"]} />
+          <SystemDiagramSlot diagram={automationSystem} className="mt-10" />
         </Section>
       );
 
     case "demo-receptionist":
       return (
-        <Section tone={tone} id="demo">
-          <SectionHeading
+        <Section tone={tone} spacing="compact" id="demo">
+          <SectionHeading size="compact"
             index={index}
             tone="dark"
             eyebrow="Demonstration"
@@ -276,16 +279,17 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
             description="Step through an after-hours call, or play the customer in a WhatsApp qualification flow. Fictional businesses; runs in your browser."
           />
           <InteractiveDemos ids={["receptionist", "whatsapp"]} />
-          <div className="mt-16 grid gap-8 border-t border-line-dark pt-12 lg:grid-cols-12">
-            <div className="lg:col-span-4">
+          <SystemDiagramSlot diagram={demoSystems.receptionist} className="mt-10" />
+          <div className="mt-10 grid gap-8 border-t border-line-dark pt-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
               <p className="label text-white/70">Recorded walkthrough</p>
               <h3 className="mt-3 text-2xl font-semibold text-white">A lead-qualification bot, start to finish.</h3>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-white/70">
                 A short screen recording of a qualification flow in action. It loads from Loom only when you press play.
               </p>
             </div>
-            <div className="lg:col-span-8">
-              <LoomWalkthrough loomId="0dc081748b674312b101950c26ad8b1a" title="Lead qualification bot walkthrough" />
+            <div className="lg:col-span-7">
+              <VideoWalkthroughFrame video={walkthroughs.aiSystems} />
             </div>
           </div>
         </Section>
@@ -293,14 +297,15 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
 
     case "performance":
       return (
-        <Section tone={tone} id="proof">
-          <SectionHeading
+        <Section tone={tone} spacing="compact" id="proof">
+          <SectionHeading size="compact"
             index={index}
             eyebrow="Proof"
             title="A campaign we ran,"
             accent="with its caveats."
             description="Your advertising budget is always separate from our fee, and paid from your own ad account."
           />
+          <SystemDiagramSlot diagram={attributionSystem} className="mb-8" />
           <Reveal>
             <CaseStudyFeature study={workItems[0]} showCta={false} />
           </Reveal>
@@ -317,7 +322,7 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
 function EngagementTeaser({ service, index, tone }: { service: ServiceContent; index: string; tone: SectionTone }) {
   const model = engagementModels.find((m) => m.id === ENGAGEMENT[service.slug])!;
   return (
-    <Section tone={tone} spacing="tight" id="engagement">
+    <Section tone={tone} spacing="compact" id="engagement">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
           <Eyebrow index={index}>{service.approach.title}</Eyebrow>
@@ -358,7 +363,7 @@ function EngagementTeaser({ service, index, tone }: { service: ServiceContent; i
 function RelatedServices({ current, tone }: { current: ServiceContent; tone: SectionTone }) {
   const related = current.related.map((slug) => services.find((x) => x.slug === slug)!);
   return (
-    <Section tone={tone} spacing="tight" aria-labelledby="related-title">
+    <Section tone={tone} spacing="compact" aria-labelledby="related-title">
       <div className="grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-3">
           <h2 id="related-title" className="label text-ink-muted">

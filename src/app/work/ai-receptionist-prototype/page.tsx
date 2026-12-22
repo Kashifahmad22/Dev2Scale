@@ -6,6 +6,8 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button, TextLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { StatusTag } from "@/components/ui/DeviceFrame";
+import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
+import { prototypeSystem } from "@/data/systems";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -70,7 +72,7 @@ export default function ReceptionistPrototypePage() {
       </section>
 
       {/* The problem */}
-      <Section tone="canvas">
+      <Section tone="canvas" spacing="tight">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Eyebrow index="01">The problem it solves</Eyebrow>
@@ -94,10 +96,23 @@ export default function ReceptionistPrototypePage() {
         </div>
       </Section>
 
-      {/* What the test showed */}
-      <Section tone="paper">
+      <Section tone="night" spacing="tight" id="system">
         <SectionHeading
           index="02"
+          size="compact"
+          tone="dark"
+          eyebrow="Under the hood"
+          title="From ring to record,"
+          accent="with a way out to a person."
+        />
+        <SystemDiagramSlot diagram={prototypeSystem} />
+      </Section>
+
+      {/* What the test showed */}
+      <Section tone="paper" spacing="tight">
+        <SectionHeading
+          index="03"
+          size="compact"
           eyebrow="What the test call showed"
           title="What worked,"
           accent="and what we’d change."
@@ -132,9 +147,10 @@ export default function ReceptionistPrototypePage() {
       </Section>
 
       {/* Dental configuration */}
-      <Section tone="canvas">
+      <Section tone="canvas" spacing="tight">
         <SectionHeading
-          index="03"
+          index="04"
+          size="compact"
           eyebrow="Configured for a dental practice"
           title="The rules we wrote"
           accent="for a dental front desk."

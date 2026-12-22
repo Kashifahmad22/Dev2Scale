@@ -32,8 +32,8 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line-dark bg-night text-white/70">
-      <Container className="py-10 lg:py-16">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-9 lg:grid-cols-12">
+      <Container className="py-9 lg:py-12">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-7 lg:grid-cols-12">
           <div className="col-span-2 lg:col-span-4">
             <Logo tone="inverse" />
             <p className="mt-4 max-w-sm text-support text-white/70">{footerContent.statement}</p>
