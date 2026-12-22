@@ -20,7 +20,8 @@ const sans = localFont({
   display: "swap",
 });
 
-// One outlined display word. A static cut, because a variable font's outlines
+// One outlined display word. A static cut (letters merged with
+// fontTools removeOverlaps), because the stock files' outlines
 // show the overlaps between strokes.
 const outline = localFont({
   src: "./fonts/inter-tight-latin-700-outline.woff2",

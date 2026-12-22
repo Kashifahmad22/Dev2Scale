@@ -39,8 +39,10 @@ QA report. Demos must be labelled as demonstrations. Never publish service price
 ## Stack
 
 Next.js 14.2 (App Router) · React 18 · TypeScript (strict) · Tailwind CSS 3.4 ·
-Lucide React. Motion is plain CSS. No UI kit, no form library, no CSS-in-JS.
-Do not add dependencies without a documented reason.
+Lucide React. Motion is plain CSS, with two exceptions that load on demand and only on `/`:
+`three` + `@react-three/fiber` + `@react-three/drei` (hero sculpture) and `framer-motion` (process
+arc). Never import either from a component that is in the first load. No UI kit, no form library,
+no CSS-in-JS. Do not add dependencies without a documented reason.
 
 ```
 src/app/            routes (server components), api/contact, sitemap, robots,
@@ -57,9 +59,9 @@ src/components/
                     VerifiedQuoteSlot, ClientLogoStripSlot, BeforeAfterCompare,
                     FounderPortraitCard — empty data renders nothing
   motion/           ScrollProgress (see motion-system skill)
-  visuals/          BookedEnquiry (homepage example) + product illustrations with fictional
-                    businesses: EnquiryJourney, WebsiteMock, StoreMock, WorkflowCanvas,
-                    CallConsole, CampaignBoard
+  visuals/          MarkPoster + MarkScene (the logo as lit glass: SVG and Three.js) and product
+                    illustrations with fictional businesses: EnquiryJourney, WebsiteMock,
+                    StoreMock, WorkflowCanvas, CallConsole, CampaignBoard
 src/data/           agency.ts (engagement models, work, process, terms), home.ts,
                     founder.ts (portrait + bio), systems.ts (diagrams), media.ts
                     (Loom links, client logos, before/after), ownership.ts,
@@ -71,53 +73,62 @@ src/lib/            seo.ts, schema.ts, contact.ts, utils.ts
 
 ## Design system
 
-Tokens are defined once in `tailwind.config.ts` (mirrored as CSS variables in
-`src/app/globals.css`). Use token classes, never raw hex in components (mock UI
-inside illustrations excepted).
+"Obsidian and cool white, lit by the logo" (founder decision, December 2026). About 90% neutral;
+colour comes only from the logo and carries meaning everywhere:
 
-| Token | Value | Use |
+- **Ember** (`#FFA81F → #FA5A1E`): the spark, leaks and problems, attention, the active step.
+- **Electric blue** (`#1C93FF → #0757F2`): engineered systems, automation, clarity, results.
+
+Surface and text tokens are CSS variables in `src/app/globals.css`, read by `tailwind.config.ts`.
+Wrap a block in `theme-dark` (or `theme-light` inside it) and `bg-card`, `text-ink`, `border-line`
+and the rest flip. Use token classes, never raw hex in components (mock UI excepted).
+
+| Token | Light / dark | Use |
 | --- | --- | --- |
-| `canvas` | `#FAF8F4` | page background (warm white) |
-| `paper` | `#F3F0E9` | alternate section background |
-| `card` | `#FFFFFF` | cards, mock UI |
-| `night` | `#070B1F` | dark bands, footer |
-| `ink` / `ink-soft` / `ink-muted` | `#0B1533` / `#434C69` / `#4C546E` | text |
-| `accent` | `#0B5FE8` (logo blue) | primary actions, **Build** |
-| `signal` | `#08788C` | restrained cyan, **Automate** |
-| `ember` / `ember-bright` | `#B8480A` / `#FF8A2A` | logo orange, **Grow**; `ember` is the only text-safe shade on light |
-| `brand-amber/orange/sky/blue` | logo gradient stops | logo mark, brand gradients, thin accents only — never text |
-| `line` | navy @ 10% | hairlines |
+| `canvas` / `paper` / `card` | `#F6F8FC` `#EDF1F8` `#FFFFFF` / `#070B18` `#111A30` `#0D1426` | themed surfaces |
+| `ink` / `ink-soft` / `ink-muted` | `#070D1F` `#3B475C` `#475569` / `#F8FAFC` `#CBD5E1` `#94A3B8` | themed text |
+| `void` / `night` / `night-soft` | `#03050C` / `#070B18` / `#0D1426` | fixed dark bands: heroes, contact, footer / alternates / cards |
+| `obsidian` | `#070D1F` | text on white or ember, whatever the theme |
+| `accent` (`-bright`) | `#0757F2` (`#1C93FF` on dark) | actions, **Build** |
+| `signal` (`-bright`) | `#0A66C2` (`#6DB8FF` on dark) | **Automate**, a lighter step of the same blue |
+| `ember` (`-bright`) | `#B93C0A` text on light (`#FA5A1E` fills, dark) | **Grow**, problems, attention |
+| `brand-amber/orange/sky/blue` | logo stops | gradients, markers, glass |
 
-Logo: `ui/Logo` — vector mark (`< >` with rising bars, ember → blue) + `font-brand`
-Montserrat wordmark "dev2scale"; same mark in `app/icon.svg` and `opengraph-image`.
+White text on ember fails contrast: buttons on ember use `text-obsidian`. No cyan, beige or purple.
 
-Type: `font-display` Bricolage Grotesque (headings), `font-sans` Inter (body),
-`font-mono` JetBrains Mono (labels/indices), `font-serif` Instrument Serif italic
-**only** in closing moments (final CTA, 404). Headings are two-tone: second clause in
-`text-ink-muted` (dark: `text-white/45`), same font. Display sizes: `text-display-2xl`
-(home hero), `-xl`, `-lg`, `-md`. Layout: `Container` (max 77.5rem), `Section`
-(`tone="canvas|paper|night"`), `SectionHeading` (marker bar + eyebrow), `PageHero`
-(`tone`, `wideAside`). Reading scale: `text-lead`, `text-body`, `text-support`,
-`title-item` (globals.css) — no ad-hoc 13–14px body copy.
+Logo: `ui/Logo` — vector mark + `font-brand` Montserrat wordmark. Never redraw or recolour it (only
+`dev` switches between ink and white). `lib/mark.ts` holds the same five polygons for the 3D hero.
 
-Direction: the homepage must pass a **10-second client test**. A D2C founder or SME owner
-understands what we build, for whom, and what to do next without clicking, waiting or decoding
-anything. Rules for `/` (founder decision, December 2026; older `DEV2SCALE_*` reports describe
-earlier versions):
+Type: Inter Tight for everything you read (400–800; headings tracked −0.025 to −0.045em), JetBrains
+Mono for `.label` eyebrows, indices and micro-labels (12px minimum, uppercase, 0.08–0.12em).
+Headings are two-tone: second clause `text-ink-muted` (dark: `text-white/65`). Reading scale:
+`text-lead`, `text-body`, `text-support`, `title-item`.
+
+Geometry: 2–6px radii (the `rounded-*` scale is remapped), 1px hairlines, faint architectural grid.
+`rounded-full` is for primary buttons and dots only; chips, tags and secondary buttons are square-cut.
+
+Layout: `Container` (max 77.5rem), `Section` (`tone="canvas|paper|night|void"`), `SectionHeading`,
+`PageHero` (night by default). Every page opens on a dark hero; the header is always dark. A new
+page with a light top must be added to `overLight` in `Navbar`.
+
+### The homepage
+
+It must pass a **10-second client test**: a D2C founder or SME owner understands what we build, for
+whom and what to do next without clicking, waiting or decoding anything.
 
 - Plain English only. No technical vocabulary (triggers, queues, UTM, CRM upsert, n8n…). Wiring
-  diagrams live on `/solutions` and the automation and AI service pages, behind an optional
-  "How it’s wired (for technical teams)" control.
-- One journey visual at most: the five steps in `home/ConnectedSystems`. No timelines elsewhere.
-- Nothing auto-advances, loops or enters on scroll. Everything is visible without a click.
+  diagrams live on `/solutions` and the automation and AI service pages, behind "How it’s wired (for
+  technical teams)".
+- Seven sections: `Hero`, `BeforeAfter`, `OneSystem`, `SelectedWork`, `DemoTeaser`, `ArcDial`,
+  `ContactFinale`. One process visual (the arc). No other timelines.
+- Nothing auto-advances and content never waits for motion. Ambient light on the wires and bridges is
+  decoration; scroll drives the arc.
 - No sideways-scrolling strips at any width; chips wrap.
-- Budget: about 6,000px tall at 1440 and 8,000px at 390; no section over about 900px at 1440
-  except Selected Work. The hero's three pillars stay inside the first screen on a phone.
+- The hero's three pillars stay inside the first screen on phones and low laptop windows (`short:`
+  and `squat:` variants).
 
-Night hero, night "What we build" and night closing CTA; realistic, labelled product visuals
-instead of icons. `Reveal`/`RevealGroup` are static layout wrappers. Routes with a night hero must be listed in `DARK_HERO_ROUTES` (Navbar). The
-art-direction principles, composition inventory and quality checklist are in
-`.claude/skills/premium-agency-design/SKILL.md`.
+Motion and WebGL rules: `.claude/skills/motion-system/SKILL.md`. Composition principles:
+`.claude/skills/premium-agency-design/SKILL.md`. Older `DEV2SCALE_*` reports describe earlier versions.
 
 ## Coding standards
 

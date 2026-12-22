@@ -108,3 +108,20 @@ auto-advancing players and sideways-scrolling chips. Decisions:
 - Case-study galleries mount only the selected screenshot, so no hidden tab holds an unloaded image.
 - `/services/ai-systems` answers Speed, Guardrails and Handover in words. No response-time figure is
   given because none has been measured.
+
+## Dark-first redesign with a WebGL hero (December 2026)
+
+Founder brief: a dark-first site built strictly on the logo's two colours, sharp geometry, a 3D mark,
+and a scroll-driven process. Decisions:
+
+- **Dependencies added:** `three`, `@react-three/fiber`, `@react-three/drei` (hero sculpture) and
+  `framer-motion` (process arc). All load on demand after the page, on capable desktops only.
+- **3D runs from 1024px up**, not 768px. Tablets have weaker GPUs and the poster looks the same at
+  that size. The poster is the first paint everywhere.
+- **Buttons on ember use obsidian text.** White on `#FA5A1E` is about 3.2:1 and fails AA.
+- **Cyan was retired.** Automate is now a lighter electric blue.
+- **Five service links, five cards.** The brief said four cards but listed five service pages.
+- The outlined headline word uses its own 11 KB font cut with merged contours; the stock files show
+  overlapping strokes when outlined.
+- Process steps 2 and 4 are now "Map & Design" and "Launch & Handover" on every page.
+- The Resend, founder-photo and testimonial slots are unchanged and still need real content.

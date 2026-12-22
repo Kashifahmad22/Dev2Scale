@@ -245,7 +245,7 @@ export function Navbar() {
             ))}
           </ul>
           <div className="mt-auto space-y-3 pt-8">
-            <Button href={primaryCta.href} size="lg" className="w-full">
+            <Button variant="ember" href={primaryCta.href} size="lg" className="w-full">
               {primaryCta.label}
             </Button>
             {whatsapp ? (

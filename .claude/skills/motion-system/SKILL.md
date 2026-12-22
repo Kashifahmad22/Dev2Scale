@@ -1,6 +1,6 @@
 ---
 name: motion-system
-description: Motion and interaction rules for the Dev2Scale site — a calm, static homepage, visitor-driven switches elsewhere, CSS-only animation, reduced-motion rules and hydration safety. Use when adding or changing any animation, scroll effect, hover effect or interactive visual.
+description: Motion and interaction rules for the Dev2Scale site — the WebGL hero and its fallbacks, the scroll-driven process arc, visitor-driven switches, CSS-first animation, reduced-motion rules and hydration safety. Use when adding or changing any animation, scroll effect, hover effect or interactive visual.
 ---
 
 # Motion system
@@ -10,11 +10,22 @@ The site is **calm by default**. Motion is feedback for something the visitor di
 demonstration they started. If an animation needs explaining, or the page works without it, leave
 it out.
 
-## The homepage does not move
-- No autoplay, loops, progress bars, play/pause controls, scroll entrances or pinned scenes on `/`.
-- Content is never behind a click, a hover or a sideways scroll.
-- At most one journey visual on the page (the five steps in `home/ConnectedSystems`).
-- The only players are demos the visitor starts (`ReceptionistDemo`), which always have pause.
+## What moves on the homepage
+| Piece | Driver | Fallback |
+| --- | --- | --- |
+| Glass mark (`home/HeroStage` → `visuals/MarkScene`) | slow float, pointer tilt, scroll turn | `MarkPoster` SVG: phones, tablets, reduced motion, data saver, software GPUs, lost context, any error |
+| Bridges and wires (`BeforeAfter`, `SystemFlow`) | ambient CSS loop; hover brightens one line | static lines under reduced motion |
+| Process arc (`home/ArcDial`, `.dial` in globals.css) | scroll position, forwards and back | numbered list: phones, low windows, reduced motion, no JS |
+
+- Content never waits for motion: no scroll entrances, no autoplaying steps, no play/pause controls.
+- The arc uses native scrolling with a sticky stage. Never intercept the wheel.
+
+### WebGL rules
+1. Load after `window.load` through `next/dynamic` with `ssr: false`. The headline is HTML at full
+   opacity and the poster is in the server response.
+2. Procedural geometry from `lib/mark.ts` only. No model or HDR downloads, no post-processing.
+3. `dpr` capped at 1.5, render loop off while the hero is off screen, delta clamped, everything disposed.
+4. Test with software rendering refused (the default in CI) *and* with it forced on.
 
 ## Verbs for the other pages
 | Verb | Means | Where |
@@ -26,9 +37,8 @@ it out.
 Everything else is still. `ui/Reveal` wrappers are static markup.
 
 ## Implementation
-1. **CSS only.** `framer-motion` was removed (it cost about 40 KB on every page). Use Tailwind
-   transitions and the keyframes in `tailwind.config.ts`. Don't add an animation package without a
-   documented reason in `CLAUDE.md`.
+1. **CSS first.** Tailwind transitions and the keyframes in `tailwind.config.ts`. `framer-motion` is
+   allowed only in `home/DialMotion`, which loads on demand.
 2. **Transform and opacity only.** Never animate layout properties on scroll.
 3. **LCP:** headline and intro are never hidden behind `opacity: 0`.
 4. **Hydration safety:** when reduced motion changes *what renders*, use `useSafeReducedMotion()`
@@ -40,7 +50,6 @@ Everything else is still. `ui/Reveal` wrappers are static markup.
 7. No scroll-jacking, no cursor followers, no autoplaying sound or video.
 
 ## QA
-- `document.getAnimations()` is empty on `/` after load.
 - Check with `prefers-reduced-motion: reduce` emulated: no hydration warnings, final states shown.
 - A tab strip wraps; it never needs sideways scrolling to reveal an option.
 - Run axe after scrolling the whole page.

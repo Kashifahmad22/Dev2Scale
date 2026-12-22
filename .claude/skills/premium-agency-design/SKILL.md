@@ -22,32 +22,21 @@ or choosing between layout options.
    bordered card only when the content is a discrete, comparable object (a package, a demo).
 
 ## Art direction (read first)
-The concept is **"one enquiry, followed end to end"**: a customer finds the business, gets
-an answer, becomes a booking or a sale, and the result feeds the next campaign. Every major
-visual should show a step in that story. Full rationale: `DEV2SCALE_DESIGN_DIRECTION.md`.
-
-**The homepage is one story, not a stack of sections** (`DEV2SCALE_STORYBOARD.md`):
-Understand (point-of-view hero) → Recognise (the gaps, in the visitor's words) → Envision
-(the same journey, connected) → Trust (what we make, demos, real work, how we work, prices)
-→ Act (pick your gap, start the conversation). Before adding a section, name the visitor's
-mindset at that point and the chapter it belongs to; if it has no story job, it doesn't go
-on the homepage. BUILD → AUTOMATE → GROW is the underlying philosophy — never let one
-capability (or the three pillars as a menu) lead the page. Avoid the default
-eyebrow + heading + paragraph + three cards + CTA unit.
+**Obsidian and cool white, lit by the logo.** Ember is what leaks or needs attention; electric blue
+is what we engineer and what it returns. Tokens, geometry and the homepage's seven sections are in
+`CLAUDE.md` → Design system. Avoid the default eyebrow + heading + paragraph + three cards + CTA unit.
 
 1. **Type is the composition.** Heroes and chapter openers are set at poster scale
    (`text-display-2xl` / `-xl`) with few words. Headings are **two-tone**: the main clause in
-   ink (or white), the second clause in `text-ink-muted` (dark: `text-white/45`) — same font.
-2. **Serif is an event, not a habit.** Instrument Serif italic appears only in closing moments
-   (final CTA, 404). Never in section headings, quotes or list items.
+   ink (or white), the second clause in `text-ink-muted` (dark: `text-white/65`) — same font.
+2. **Sharp geometry.** 2–6px radii, 1px hairlines, a faint grid. Pills are for primary buttons only.
 3. **Show the artefact.** Each discipline has a realistic, labelled product visual using a
    fictional business (Lakeside Dental, Studio Arc) — never skeleton bars, never real-looking
    metrics. Visuals live in `src/components/visuals/`.
-4. **Dark and light chapters.** Night surfaces carry the automation story (home hero, the
-   Automate chapter, demos, automation/AI heroes, closing CTA). Light surfaces carry build and
-   grow. Never two night sections back-to-back.
-5. **Signal motif.** Short 3px bars (accent = Build, signal = Automate, ink = Grow) mark
-   eyebrows, chapters and progress. Cyan `signal-bright` lights the running step on dark.
+4. **Dark and light chapters.** Heroes, systems, demos and contact are dark; work, process and detail
+   are light. Two dark sections may meet only when their tones differ (`void` and `night`).
+5. **Signal motif.** Short 3px bars (blue = Build, lighter blue = Automate, ember = Grow) mark
+   eyebrows, chapters and progress.
 6. **Motion that explains.** Loops are allowed only when they narrate a sequence (Enquiry
    Journey, workflow run); they show progress, pause on hover/focus and stop under
    `prefers-reduced-motion` (render the completed state).
@@ -64,10 +53,9 @@ eyebrow + heading + paragraph + three cards + CTA unit.
 - Type scale: `text-display-2xl` (home hero), `text-display-xl` (chapters, closing CTA),
   `text-display-lg` (page heroes, case-study client), `text-display-md` (section titles),
   `text-xl/2xl` for item titles. Body 16–18px, max ~68ch.
-- Radii: `rounded-xl` cards, `rounded-2xl` product visuals, `rounded-full` buttons/pills.
+- Radii: the scale is remapped to 2–6px. `rounded-full` for primary buttons and dots only.
 - Borders: hairlines. Shadows: `shadow-soft` only on floating product visuals.
-- `PageHero` takes `tone="canvas|paper|night"` and `wideAside` for large visuals; the
-  Navbar's `DARK_HERO_ROUTES` must list every route whose hero is night.
+- `PageHero` is night by default; `wideAside` for large visuals.
 
 ## Reading scale (use the classes, not ad-hoc sizes)
 Defined in `src/app/globals.css`:
@@ -82,8 +70,11 @@ Defined in `src/app/globals.css`:
 ## Composition inventory (pick, don't repeat)
 | Pattern | Where it is used | Component |
 | --- | --- | --- |
-| Poster hero + interactive console overlapping the next section | Home hero | `home/Hero`, `visuals/EnquiryJourney` |
-| Sticky statement + quote-led list | Home problems, Solutions | `home/Gaps` |
+| Poster type over the glass mark | Home hero | `home/Hero`, `home/HeroStage` |
+| Before/after matrix with bridges | Home | `home/BeforeAfter` |
+| Inputs → core → outcomes | Home | `home/SystemFlow` |
+| Scroll-turned arc of numbered cards | Home process | `home/ArcDial` |
+| Split contact card | Home close | `home/ContactFinale` |
 | Product-visual hero (half width) | Service pages | `PageHero` + `services/ServiceHeroVisual` |
 | Triptych joined by arrows | About, services overview | `home/Pillars` |
 | Annotated wireframe / pipeline / index / phases | Service scope sections | `ServiceScope` |
@@ -92,12 +83,11 @@ Defined in `src/app/globals.css`:
 | Filterable two-column cards | /work | `work/WorkGrid` |
 | System diagram | Home, services, work, prototype | `story/SystemDiagramSlot` |
 | Dark demo stage | Demos | `InteractiveDemos` |
-| Poster closing CTA (full-width headline, form below) | Every page end | `FinalCTA` |
+| Closing CTA band | Inner pages | `FinalCTA` |
 
 ## Background rhythm
-Home (seven sections plus the closing CTA): hero, gaps, connected systems, selected work, demo
-teaser, how we work, founder, closing CTA. Inner pages alternate
-canvas/paper automatically (the service template starts on canvas after a paper hero).
+Home: void hero → night → void → light work → night demo → light process → void contact. Inner pages
+open on a night hero, then alternate canvas and paper automatically.
 
 ## Mobile composition
 Reorder and resize, don't just stack: hero notes hidden, console below the copy, chapter
@@ -105,17 +95,12 @@ visuals below the text, secondary floating cards dropped (store card on `Website
 workflow nodes in a single column, creative crops shortened.
 
 ## Motion
-- Default is **still**, and the homepage does not move at all (motion-system skill). Nothing
-  enters on scroll or advances by itself.
-- Micro: arrow nudge / rotate on hover, underline grow on links, 150–200ms.
-- Narrative loops only (see principle 6). No parallax scroll-jacking, no cursor followers,
-  no decorative carousels.
+See the motion-system skill. Hover feedback 150–200ms; no entrances, cursor followers or carousels.
 
 ## Anti-patterns (reject in review)
-Purple/indigo gradients · blurred colour blobs · robot/brain illustrations · glass cards on
+Purple gradients · beige or cyan surfaces · robot/brain illustrations · glass cards on
 glass · every section a centred badge+h2+3 cards · emoji bullets · skeleton-bar "UI" · fake
-dashboards with invented numbers · logo walls of tools as "partners" · serif italic accents in
-section headings · "(01) LABEL ——" eyebrows · more than two font weights in a block.
+dashboards with invented numbers · logo walls of tools as "partners" · "(01) LABEL ——" eyebrows · more than two font weights in a block.
 
 ## Quality evaluation (before calling a page done)
 - [ ] Concept: does each major section show a step of the enquiry story, not just describe it?

@@ -143,6 +143,11 @@ const config: Config = {
     },
   },
   plugins: [
+    // Low viewports: a small laptop's window, and older phones. Keeps the hero in one screen.
+    plugin(({ addVariant }) => {
+      addVariant("short", "@media (min-width: 640px) and (max-height: 780px)");
+      addVariant("squat", "@media (max-width: 639px) and (max-height: 760px)");
+    }),
     // Where the homepage process turns on an arc (globals.css `.dial`, home/DialDriver).
     plugin(({ addVariant }) =>
       addVariant(

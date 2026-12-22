@@ -37,7 +37,7 @@ No service prices in public copy.
   "world-class", "leverage synergies", "game-changer", emoji in headings.
 - British/Indian English spelling is acceptable; be consistent within a page
   (site default: "optimise", "organisation").
-- Headlines may use the serif-italic accent on **one** word or phrase.
+- Headlines are two-tone; the second clause is muted.
 
 ## Claims policy (hard rules)
 May say: services we offer; our process; how we engage (written scope, no public prices);
@@ -57,17 +57,16 @@ If copy needs a fact we do not have: leave a config field empty (renders nothing
 in the QA report — never write a plausible placeholder.
 
 ## Visual identity (summary — tokens live in `tailwind.config.ts`)
-- Canvas warm white `#FAF8F4`; paper `#F3F0E9`; card white.
-- Ink navy `#0B1533` for type; secondary `#434C69`; muted `#4C546E`.
-- Colours come from the logo. Electric blue `#0B5FE8` = primary action + Build. Cyan
-  `#08788C` = Automate (sparingly). Ember orange = Grow (`#B8480A` for text on light,
-  `#FF8A2A` on dark / markers). Night `#070B1F` = dark bands/footer.
+- Obsidian (`#03050C`, `#070B18`, `#0D1426`) and cool white (`#F6F8FC`, `#EDF1F8`), about 90% of
+  any screen.
+- Ember `#FFA81F → #FA5A1E` = spark, problems, attention, Grow. Electric blue `#1C93FF → #0757F2` =
+  systems, clarity, results, Build and Automate. No cyan, beige or purple.
 - Logo: `components/ui/Logo` (vector mark + Montserrat "dev2scale" wordmark, "dev" in
   ink/white, "2scale" in blue). Don't redraw, recolour, stretch or add effects to the mark;
-  the logo gradient (amber → orange → blue) is for thin brand accents only, never fills.
-- Type: Bricolage Grotesque (display), Instrument Serif italic (accent only), Inter (body),
-  JetBrains Mono (labels, indices).
-- No purple gradients, glow blobs, robots, glassmorphism stacks, stock 3D.
+  the logo gradients may light accents, the ember button and the hero glass.
+- Type: Inter Tight (display and body), JetBrains Mono (labels, indices).
+- The one 3D object is our own mark, as lit glass, in the homepage hero. No stock 3D, robots,
+  purple gradients or glassmorphism stacks.
 
 ## Checklist
 - [ ] Copy explains what/who/why/next-step within the first screen of the page.
