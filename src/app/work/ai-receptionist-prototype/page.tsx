@@ -41,7 +41,7 @@ export default function ReceptionistPrototypePage() {
     <main id="main">
       <JsonLd data={breadcrumbSchema(crumbs)} />
 
-      <section data-gl="wave" className="relative overflow-hidden bg-night pb-12 pt-[calc(var(--header-height)+2.5rem)] text-white lg:pb-16">
+      <section className="relative overflow-hidden bg-night pb-12 pt-[calc(var(--header-height)+2.5rem)] text-white lg:pb-16">
         <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_70%_at_70%_30%,black,transparent_85%)]" />
         <Container className="relative">
           <Breadcrumbs items={crumbs} tone="dark" />

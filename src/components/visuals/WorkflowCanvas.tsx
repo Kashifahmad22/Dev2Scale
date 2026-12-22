@@ -120,7 +120,7 @@ export function WorkflowCanvas({ className }: { className?: string }) {
       role="img"
       aria-label="Illustration: a workflow runs when a website enquiry arrives — an AI step classifies it, a WhatsApp reply is sent, a CRM lead is created and the front desk is alerted, then a follow-up is sent if there is no reply in two days."
       className={cn(
-        "overflow-hidden rounded-2xl border border-white/10 bg-night-soft text-white",
+        "overflow-hidden rounded border border-white/10 bg-night-soft text-white",
         className,
       )}
     >
@@ -205,23 +205,21 @@ function Node({
   return (
     <div
       className={cn(
-        "relative flex min-w-0 items-center gap-2.5 rounded-xl border transition-all duration-500 ease-clean",
+        "relative flex min-w-0 items-center gap-3 rounded border transition-colors duration-500 ease-clean",
         compact ? "px-2.5 py-2" : "px-3 py-2.5",
-        state === "idle" && "border-white/10 bg-white/[0.03]",
+        state === "idle" && "border-white/10",
         state === "running" &&
-          "border-signal-bright bg-signal/20 shadow-[0_0_0_4px_rgba(92,208,227,0.12)]",
-        state === "done" && "border-white/20 bg-white/[0.06]",
+          "border-ember-bright bg-ember-bright/10",
+        state === "done" && "border-white/25",
       )}
     >
       <span
         className={cn(
-          "flex h-7 w-7 flex-none items-center justify-center rounded-lg lg:h-8 lg:w-8",
-          state === "idle"
-            ? "bg-white/10 text-white/60"
-            : "bg-signal text-white",
+          "flex-none transition-colors duration-500",
+          state === "idle" ? "text-white/50" : state === "running" ? "text-ember-bright" : "text-signal-bright",
         )}
       >
-        <Icon size={14} />
+        <Icon size={18} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/55">

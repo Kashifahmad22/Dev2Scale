@@ -16,7 +16,7 @@ phone) · 768 (tablet portrait) · 1024 (laptop / tablet landscape) · 1280 (sma
 `md 768`, `lg 1024`, `xl 1280`, `2xl 1536`.
 
 Common 320px overflow causes found here: a `truncate` flex child without `min-w-0`
-(`BrowserFrame` URL bar), and grid items at the default `min-width: auto` inside an implicit
+(`FrameBar` URL), and grid items at the default `min-width: auto` inside an implicit
 single-column grid (`JourneyStrip`). Fix the item (`min-w-0`), never `overflow-x: hidden` on
 the page.
 

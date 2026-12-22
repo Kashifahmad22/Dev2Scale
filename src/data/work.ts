@@ -657,9 +657,8 @@ export type WorkFilter = (typeof workFilters)[number];
 export interface WorkCard {
   project: ProjectSummary;
   filters: WorkFilter[];
-  /** Screen or creative; text-led cards have none. */
-  shot?: Shot;
-  portrait?: boolean;
+  /** One screen, or two tall creatives; text-led cards have none. */
+  shots?: Shot[];
   /** The caveat or evidence line that must travel with this project. */
   note: string;
   /** Large figure for the reported result, with `note` as its attribution. */
@@ -672,7 +671,7 @@ export const workCards: WorkCard[] = [
   {
     project: gharbeyond.summary,
     filters: ["Websites"],
-    shot: gharbeyond.walkthrough[1].shot,
+    shots: [gharbeyond.walkthrough[1].shot],
     note: "Live at gharbeyond.com. We don’t publish traffic or booking numbers: none have been shared with us.",
     link: "Read the case study",
     external: { label: "Visit the live site", href: gharbeyond.liveUrl },
@@ -680,7 +679,7 @@ export const workCards: WorkCard[] = [
   {
     project: pshStore.summary,
     filters: ["eCommerce", "Websites", "Performance Marketing"],
-    shot: pshStore.walkthrough[4].shot,
+    shots: [pshStore.walkthrough[4].shot],
     note: `${pshStore.launchStatus}: no store sales yet. PSH’s own Meta ads: ${pshStore.ads.figures[0].value} calls placed across three ad sets, verified in Ads Manager.`,
     link: "Read the case study",
     external: { label: pshLinkText, href: pshStore.previewUrl },
@@ -688,8 +687,7 @@ export const workCards: WorkCard[] = [
   {
     project: patnaFashion.summary,
     filters: ["Performance Marketing"],
-    shot: patnaFashion.creatives[0],
-    portrait: true,
+    shots: patnaFashion.creatives,
     figure: { value: patnaFashion.outcome[0].value, sentence: patnaFashion.outcomeSentence },
     note: `Business-reported. ${patnaFashion.attributionNote} Verified in Ads Manager: 445 calls placed across the account’s 11 campaigns (${patnaFashion.account.period}).`,
     link: "Read the case study",
@@ -706,15 +704,4 @@ export const workCards: WorkCard[] = [
     note: "Not a client deployment. No results are claimed.",
     link: "Step through the call",
   },
-];
-
-/** Real screenshots shown on the turning 3D drum (components/world/Gallery). */
-export const storeImages = ["home-desktop", "festive-desktop", "collection-desktop", "product-desktop", "price-desktop", "cart-desktop"].map(psh);
-export const galleryImages = [
-  gb("home-desktop"),
-  psh("home-desktop"),
-  gb("destinations-desktop"),
-  psh("festive-desktop"),
-  gb("packages-desktop"),
-  psh("product-desktop"),
 ];

@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { Navbar } from "@/components/layout/Navbar";
-import { WorldLoader } from "@/components/world/WorldLoader";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -86,7 +85,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Navbar />
         {children}
         <Footer />
-        <WorldLoader />
         <Analytics />
       </body>
     </html>

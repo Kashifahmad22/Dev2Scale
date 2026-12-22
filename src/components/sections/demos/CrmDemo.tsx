@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Check, Loader2, MessageCircle, RotateCcw, X } from "lucide-react";
 import { crmDemo } from "@/data/demos";
-import { DemoButton, DemoFrame } from "@/components/sections/demos/DemoFrame";
+import { DemoButton, DemoFrame, DemoPane } from "@/components/sections/demos/DemoFrame";
 import { cn } from "@/lib/utils";
 
 type Phase = "form" | "running" | "done" | "invalid";
@@ -40,8 +40,8 @@ export function CrmDemo() {
 
   return (
     <DemoFrame title={crmDemo.business} meta="Website enquiry form → CRM">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <form onSubmit={submit} className="space-y-3" aria-label="Sample enquiry form">
+      <div className="grid sm:grid-cols-2">
+        <form onSubmit={submit} className="space-y-3 p-4 sm:p-5" aria-label="Sample enquiry form">
           {(
             [
               ["name", "Name"],
@@ -95,9 +95,10 @@ export function CrmDemo() {
           </div>
         </form>
 
-        <div aria-live="polite">
+        <DemoPane side>
+          <div aria-live="polite">
           <p className="label text-ink-muted">What happens next</p>
-          <ol className="mt-3 space-y-2">
+          <ol className="mt-2 divide-y divide-line">
             {crmDemo.pipeline.map((step, i) => {
               const failed = phase === "invalid" && i === 0;
               const ok = !failed && (phase === "done" || (phase === "running" && i < progress));
@@ -105,22 +106,18 @@ export function CrmDemo() {
               return (
                 <li
                   key={step.id}
-                  className={cn(
-                    "flex gap-3 rounded-lg border px-3 py-2 transition-colors duration-300",
-                    ok && "border-signal/30 bg-signal-soft/60",
-                    failed && "border-danger/30 bg-danger-soft",
-                  )}
+                  className="flex gap-3 py-2.5"
                 >
                   <span
                     className={cn(
                       "mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full",
-                      ok ? "bg-signal text-white" : failed ? "bg-danger text-obsidian" : "bg-ink/10 text-ink-muted",
+                      ok ? "bg-accent text-white" : failed ? "bg-danger text-obsidian" : "bg-ink/10 text-ink-muted",
                     )}
                   >
                     {ok ? <Check size={12} aria-hidden /> : failed ? <X size={12} aria-hidden /> : active ? <Loader2 size={12} className="animate-spin" aria-hidden /> : null}
                   </span>
                   <span>
-                    <span className="block text-sm font-medium text-ink">{failed ? "Validation failed" : step.label}</span>
+                    <span className={cn("block text-sm font-medium", failed ? "text-danger" : "text-ink")}>{failed ? "Validation failed" : step.label}</span>
                     <span className="block text-xs leading-relaxed text-ink-muted">
                       {failed ? "Name and message are required — the lead is not created and the visitor sees the error." : step.detail}
                     </span>
@@ -130,30 +127,30 @@ export function CrmDemo() {
             })}
           </ol>
           {phase === "done" ? (
-            <div className="mt-4 space-y-3">
-              <div className="overflow-x-auto rounded-lg border">
-                <table className="w-full min-w-[18rem] text-left text-xs">
+            <div>
+              <div className="border-y border-line">
+                <table className="w-full text-left text-xs">
                   <caption className="sr-only">CRM record created</caption>
-                  <thead className="bg-paper text-ink-muted">
+                  <thead className="text-ink-muted">
                     <tr>
-                      <th className="px-3 py-2 font-medium">Contact</th>
+                      <th className="py-2 pr-3 font-medium">Contact</th>
                       <th className="px-3 py-2 font-medium">Interest</th>
                       <th className="px-3 py-2 font-medium">Stage</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr className="border-t">
-                      <td className="px-3 py-2 text-ink">{submitted.name}</td>
+                    <tr className="border-t border-line">
+                      <td className="py-2 pr-3 text-ink">{submitted.name}</td>
                       <td className="px-3 py-2 text-ink-soft">{submitted.interest}</td>
                       <td className="px-3 py-2">
-                        <span className="rounded bg-accent-soft px-2 py-0.5 text-accent">New</span>
+                        <span className="font-medium text-signal">New</span>
                       </td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <div className="theme-light flex gap-2.5 rounded-lg bg-[#EFEAE2] p-3">
-                <MessageCircle size={16} className="mt-0.5 flex-none text-[#0B6B3A]" aria-hidden />
+              <div className="flex gap-2.5 pt-3">
+                <MessageCircle size={16} className="mt-0.5 flex-none text-signal" aria-hidden />
                 <p className="text-xs leading-relaxed text-ink">
                   <span className="font-semibold">To customer:</span> Hi {first}, thanks for your enquiry about the{" "}
                   {submitted.interest.toLowerCase()}. Our next demo class timings are on the way.
@@ -161,7 +158,8 @@ export function CrmDemo() {
               </div>
             </div>
           ) : null}
-        </div>
+          </div>
+        </DemoPane>
       </div>
     </DemoFrame>
   );

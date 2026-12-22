@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, RotateCcw } from "lucide-react";
+import { ArrowUpRight, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const STEPS = [
@@ -19,14 +19,13 @@ const STEPS = [
 /** /services hero: the five services as one loop, each step feeding the next. */
 export function EcosystemDiagram() {
   return (
-    <figure className="rounded-2xl bg-night p-5 text-white shadow-lift sm:p-6">
-      <figcaption className="text-sm font-medium text-white/75">How the five services connect</figcaption>
-      <ol className="mt-4">
-        {STEPS.map((s, i) => (
+    <figure className="overflow-hidden rounded border border-line-dark bg-night-soft text-white">
+      <figcaption className="border-b border-line-dark px-5 py-3.5 text-sm font-medium text-white/75">How the five services connect</figcaption>
+      <ol className="divide-y divide-line-dark">
+        {STEPS.map((s) => (
           <li key={s.job}>
-            {i > 0 ? <ArrowDown size={14} aria-hidden className="my-1.5 ml-5 text-white/50" /> : null}
-            <div className="relative rounded-lg border border-white/15 bg-night-soft py-2.5 pl-5 pr-3">
-              <span aria-hidden className={cn("absolute inset-y-2.5 left-0 w-[3px] rounded-r", s.bar)} />
+            <div className="relative px-5 py-3.5">
+              <span aria-hidden className={cn("absolute inset-y-0 left-0 w-[3px]", s.bar)} />
               <p className="text-sm text-white/75">{s.job}</p>
               <p className="flex flex-wrap gap-x-5">
                 {s.services.map((l) => (
@@ -39,7 +38,7 @@ export function EcosystemDiagram() {
           </li>
         ))}
       </ol>
-      <p className="mt-4 flex items-start gap-2.5 border-t border-white/10 pt-4 text-sm text-white/80">
+      <p className="flex items-start gap-2.5 border-t border-line-dark px-5 py-4 text-sm text-white/80">
         <RotateCcw size={15} aria-hidden className="mt-0.5 flex-none text-ember-bright" />
         What sold goes back to the campaign, so the next budget follows real customers.
       </p>

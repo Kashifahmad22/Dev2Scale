@@ -12,15 +12,15 @@ export function FollowUpDemo() {
 
   return (
     <DemoFrame title="Enquiry follow-up sequence" meta="Website or ad lead · no reply yet">
-      <fieldset>
-        <legend className="text-sm font-medium text-ink">When does the lead reply?</legend>
-        <div className="mt-3 inline-flex flex-wrap gap-1 rounded-full border bg-paper p-1">
+      <fieldset className="border-b border-line">
+        <legend className="float-left w-full px-4 pb-1 pt-4 text-sm font-medium text-ink sm:px-5">When does the lead reply?</legend>
+        <div className="clear-both grid grid-cols-3 divide-x divide-line px-0">
           {followUpReplyOptions.map((opt, i) => (
             <label
               key={opt.label}
               className={cn(
-                "cursor-pointer rounded px-3.5 py-1.5 text-sm font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent",
-                choice === i ? "bg-white text-obsidian" : "text-ink-soft hover:text-ink",
+                "relative flex min-h-12 cursor-pointer items-center justify-center px-2 text-center text-sm font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-inset has-[:focus-visible]:ring-accent",
+                choice === i ? "text-ink after:bg-ember-bright" : "text-ink-soft hover:text-ink",
               )}
             >
               <input type="radio" name="reply-day" className="sr-only" checked={choice === i} onChange={() => setChoice(i)} />
@@ -30,7 +30,7 @@ export function FollowUpDemo() {
         </div>
       </fieldset>
 
-      <ol className="mt-6 space-y-0" aria-live="polite">
+      <ol className="px-4 pt-5 sm:px-5" aria-live="polite">
         {followUpSteps.map((step, i) => {
           const replied = replyDay !== null && step.day >= replyDay;
           const showReplyBefore = replyDay !== null && step.day === replyDay;
@@ -39,11 +39,11 @@ export function FollowUpDemo() {
               {showReplyBefore ? (
                 <div className="relative flex gap-4 pb-5">
                   <Rail last={false} tone="success" />
-                  <span className="relative z-10 flex h-7 w-7 flex-none items-center justify-center rounded-full bg-success text-white">
+                  <span className="relative z-10 flex h-7 w-7 flex-none items-center justify-center rounded-full bg-success text-obsidian">
                     <UserRound size={14} aria-hidden />
                   </span>
-                  <div className="rounded-lg border border-success/25 bg-success-soft px-3 py-2">
-                    <p className="text-sm font-semibold text-ink">Lead replied on Day {replyDay}</p>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-success">Lead replied on Day {replyDay}</p>
                     <p className="text-sm text-ink-soft">
                       Sequence stopped · assigned to a salesperson with the full history · CRM stage: In conversation
                     </p>

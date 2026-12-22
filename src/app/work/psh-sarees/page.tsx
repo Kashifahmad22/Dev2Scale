@@ -16,7 +16,7 @@ import { ScreenGallery } from "@/components/sections/work/ScreenGallery";
 import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
 import { VerifiedQuoteSlot } from "@/components/story/VerifiedQuoteSlot";
 import { Button, TextLink } from "@/components/ui/Button";
-import { BrowserFrame, EvidenceShot, PhoneFrame } from "@/components/ui/DeviceFrame";
+import { EvidenceShot, ScreenPair } from "@/components/ui/DeviceFrame";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { pshSystem } from "@/data/systems";
 import { patnaFashion, pshFrameUrl, pshLinkLabel, pshLinkText, pshStore as ps } from "@/data/work";
@@ -57,10 +57,7 @@ export default function PshSareesPage() {
         accent="Browse to checkout, no DMs."
         badge={ps.launchStatus}
         visual={
-          <div className="relative">
-            <BrowserFrame shot={ps.hero.desktop} url={pshFrameUrl} priority sizes="(min-width: 1024px) 600px, 100vw" className="lg:mr-[10%]" />
-            <PhoneFrame shot={ps.hero.mobile} crop sizes="160px" className="absolute -bottom-6 right-0 hidden w-[22%] sm:block" />
-          </div>
+          <ScreenPair desktop={ps.hero.desktop} mobile={ps.hero.mobile} url={pshFrameUrl} priority sizes="(min-width: 1024px) 480px, 80vw" />
         }
       >
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -130,12 +127,12 @@ export default function PshSareesPage() {
         >
           <FigureRow source={`Verified in Meta Ads Manager · PSH ad account · ${ps.ads.period}`} figures={ps.ads.figures} />
           <p className="mt-5 max-w-3xl text-sm text-ink-soft">{ps.ads.caveat}</p>
-          <details className="group mt-5 rounded-xl border border-line bg-card">
+          <details className="group mt-5 rounded border border-line bg-card">
             <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-4 px-5 font-medium text-ink">
               Ad sets and the Ads Manager screenshot
               <ChevronDown size={18} aria-hidden className="flex-none transition-transform duration-200 group-open:rotate-180" />
             </summary>
-            <div className="border-t border-line p-5">
+            <div className="border-t border-line px-5 pb-3 pt-4">
             <table className="w-full border-collapse text-left text-support">
               <caption className="sr-only">Calls placed, cost per call and spend for the three PSH ad sets shown</caption>
               <thead>
@@ -157,7 +154,7 @@ export default function PshSareesPage() {
                 ))}
               </tbody>
             </table>
-              <EvidenceShot shot={ps.ads.shot} className="mt-6" sizes="(min-width: 1024px) 800px, 100vw" />
+              <EvidenceShot shot={ps.ads.shot} className="-mx-5 mt-6 !rounded-none border-x-0" sizes="(min-width: 1024px) 800px, 100vw" />
               <a
                 href={ps.ads.shot.src}
                 target="_blank"

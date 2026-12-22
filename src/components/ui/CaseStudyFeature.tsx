@@ -22,27 +22,26 @@ export function CaseStudyFeature({
   const Heading = headingLevel;
   const pillar = pillarStyles[study.pillar];
   return (
-    <article className={cn("grid overflow-hidden rounded-xl border bg-card lg:grid-cols-12", className)}>
+    <article className={cn("grid overflow-hidden rounded border border-line bg-card lg:grid-cols-12", className)}>
       {/* Result panel */}
-      <div className="relative flex flex-col justify-between gap-10 bg-night p-7 text-white sm:p-10 lg:col-span-5">
-        <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 opacity-60" />
+      <div className="flex flex-col justify-between gap-10 border-line p-7 max-lg:border-b sm:p-10 lg:col-span-5 lg:border-r">
         <div className="relative">
-          <p className="label flex items-center gap-2 text-white/70">
-            <span className={cn("h-2 w-2 rounded-[2px]", pillar.dot === "bg-ink" ? "bg-white" : pillar.dot)} />
+          <p className="label flex items-center gap-2 text-ink-muted">
+            <span className={cn("h-2 w-2 rounded-[2px]", pillar.dot)} />
             {study.service}
           </p>
-          <p className="mt-4 font-display text-[2rem] font-medium leading-tight tracking-[-0.025em] text-white">
+          <p className="mt-4 font-display text-[2rem] font-medium leading-tight tracking-[-0.025em] text-ink">
             {study.client}
           </p>
         </div>
         {study.metrics.map((metric) => (
           <div key={metric.label} className="relative">
-            <p className="font-display text-[clamp(3.5rem,8vw,5.5rem)] font-semibold leading-none tracking-[-0.04em]">
+            <p className="font-display text-[clamp(3.5rem,8vw,5.5rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
               {metric.value}
             </p>
-            <p className="mt-3 text-lg text-white/85">{metric.label}</p>
-            <p className="mt-4 inline-flex items-center gap-2 rounded border border-white/20 px-3 py-1 text-xs text-white/75">
-              <Info size={13} aria-hidden />
+            <p className="mt-3 text-lg text-ink-soft">{metric.label}</p>
+            <p className="mt-4 flex items-start gap-2 text-sm text-ink-muted">
+              <Info size={14} aria-hidden className="mt-0.5 flex-none" />
               {evidenceLabels[metric.evidence]} · {metric.note}
             </p>
           </div>
@@ -64,7 +63,7 @@ export function CaseStudyFeature({
           ))}
         </ul>
 
-        <div className="mt-8 rounded-lg border border-warning/20 bg-warning-soft/60 p-4">
+        <div className="mt-8 border-t border-line pt-5">
           <p className="label text-warning">How to read this result</p>
           {study.caveats.map((c) => (
             <p key={c} className="mt-2 text-sm leading-relaxed text-ink-soft">

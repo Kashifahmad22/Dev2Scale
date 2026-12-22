@@ -1,43 +1,34 @@
 ---
 name: motion-system
-description: Motion and interaction rules for the Dev2Scale site — the site-wide Three.js world and its fallbacks, scroll-driven scenes, the process arc, visitor-driven switches, reduced-motion rules and hydration safety. Use when adding or changing any animation, 3D scene, scroll effect, hover effect or interactive visual.
+description: Motion and interaction rules for the Dev2Scale site — the WebGL hero and its fallbacks, the scroll-driven process arc, visitor-driven switches, CSS-first animation, reduced-motion rules and hydration safety. Use when adding or changing any animation, scroll effect, hover effect or interactive visual.
 ---
 
 # Motion system
 
-## The idea
-The whole site is one Three.js world (founder decision, December 2026). The five pieces of the logo
-and a field of shards travel with the visitor: they break apart where we talk about problems,
-assemble where we talk about the system, and fly to new places on page change. The scene carries
-the show; text, evidence and forms stay plain HTML and never wait for it.
+## Why motion exists here
+The site is **calm by default**. Motion is feedback for something the visitor did, or a short
+demonstration they started. If an animation needs explaining, or the page works without it, leave
+it out.
 
-## The world (`src/components/world`)
-| Scene | Looks like | Used for |
+## What moves on the homepage
+| Piece | Driver | Fallback |
 | --- | --- | --- |
-| `mark` | assembled logo | home hero, system core, about, contact, closing CTA |
-| `scatter` | pieces adrift, ember falling | problems, 404 |
-| `hub` / `steps` | five pieces on rings / on a staircase | services / process |
-| `page` / `loop` / `voice` / `chart` | shards build a web page, an endless loop, a speaking sphere, columns | one per service |
-| `gallery` | real screenshots on a turning drum | work, home, eCommerce |
-| `orbit` | pieces circle an element | case-study heroes |
-| `streams` / `wave` / `helix` / `frame` | margins only | ambient, behind text |
+| Glass mark (`home/HeroStage` → `visuals/MarkScene`) | slow float, pointer tilt, pieces ease up to 10% apart; fades out over the first 60% of the hero’s scroll | `MarkPoster` SVG: under 768px, reduced motion, data saver, software GPUs, lost context, any error |
+| Bridges and wires (`BeforeAfter`, `SystemFlow`) | ambient CSS loop; hover brightens one line | static lines under reduced motion |
+| Process arc (`home/ArcDial`, `.dial` in globals.css) | scroll position, forwards and back | numbered list: phones, low windows, reduced motion, no JS |
 
-Around it: `data-tilt` cards lean to the pointer, `.world-rise` cards swing up on scroll (movement
-only, never opacity), and the process arc (`home/ArcDial`) turns with the scroll.
+- Content never waits for motion: no scroll entrances, no autoplaying steps, no play/pause controls.
+- The arc uses native scrolling with a sticky stage. Never intercept the wheel.
 
 ### WebGL rules
-1. `WorldLoader` loads the chunk after `window.load` on desktop, on the first scroll or tap on phones.
-2. Refused under reduced motion, data saver, software GPUs, lost context or any error: each
-   `WorldSlot` then keeps its poster. The page must read complete without 3D.
-3. One canvas for the whole site, in the layout. Never add a second one.
-4. Everything is procedural except the gallery, which shows real screenshots through the image
-   optimiser. No model or HDR downloads, no post-processing. `dpr` capped at 1.5 (1.25 on phones) and
-   dropped to 1 by `PerformanceMonitor`.
-5. No allocations inside `useFrame`; poses write into reused objects. Dispose what you create.
-6. Loose shards and pieces stay outside `view.column`, so nothing sits behind running text.
-7. The `chart` scene is a picture, not data: never label it with numbers.
-8. Test with software rendering refused (the default in CI) *and* with it forced on.
-9. Native scrolling only. Never intercept the wheel.
+0. **The hero holds the only canvas on the site.** A site-wide WebGL world was built and removed in
+   December 2026: it made scrolling lag and felt detached from the page. Never scatter, orbit or break
+   up the mark; the five pieces always read as the logo. Everything below the hero is CSS or HTML.
+1. Load after `window.load` through `next/dynamic` with `ssr: false`. The headline is HTML at full
+   opacity and the poster is in the server response.
+2. Procedural geometry from `lib/mark.ts` only. No model or HDR downloads, no post-processing.
+3. `dpr` capped at 1.5, render loop and scroll listener off once the mark has faded or the hero is off screen, delta clamped, everything disposed.
+4. Test with software rendering refused (the default in CI) *and* with it forced on.
 
 ## Verbs for the other pages
 | Verb | Means | Where |
@@ -46,7 +37,7 @@ only, never opacity), and the process arc (`home/ArcDial`) turns with the scroll
 | **Play** | a short sequence that shows progress, can be paused and stops at the end | demos, solutions hero illustration |
 | **Respond** | hover/focus feedback, 150–300ms | buttons, links, cards |
 
-Apart from the world behind it, page content is still. `ui/Reveal` wrappers are static markup.
+Everything else is still. `ui/Reveal` wrappers are static markup.
 
 ## Implementation
 1. **CSS first.** Tailwind transitions and the keyframes in `tailwind.config.ts`. `framer-motion` is
@@ -59,7 +50,8 @@ Apart from the world behind it, page content is still. `ui/Reveal` wrappers are 
    Use `motion-safe:` / `motion-reduce:` for CSS effects.
 6. **No invented numbers in motion.** Illustrations use statuses (Booked, Scale, Stop) and carry a
    "fictional" label.
-7. No scroll-jacking, no cursor followers, no autoplaying sound or video.
+7. No `backdrop-filter` on the header or anything fixed: it forces a GPU readback on every frame.
+8. No scroll-jacking, no cursor followers, no autoplaying sound or video.
 
 ## QA
 - Check with `prefers-reduced-motion: reduce` emulated: no hydration warnings, final states shown.

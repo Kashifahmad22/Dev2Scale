@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { StatusTag } from "@/components/ui/DeviceFrame";
+import { CardMedia, StatusTag } from "@/components/ui/DeviceFrame";
 import { workFilters, type WorkCard, type WorkFilter } from "@/data/work";
 import { cn } from "@/lib/utils";
 
@@ -43,7 +42,7 @@ export function WorkGrid({ cards }: { cards: WorkCard[] }) {
         {shown.length} {shown.length === 1 ? "project" : "projects"} shown
       </p>
 
-      <ul className="world-rise mt-6 grid gap-5 lg:grid-cols-2 lg:gap-6">
+      <ul className="mt-6 grid gap-5 lg:grid-cols-2 lg:gap-6">
         {shown.map((c) => (
           <Card key={c.project.slug} card={c} wide={shown.length % 2 === 1 && c === shown[0] && shown.length > 1} />
         ))}
@@ -53,25 +52,18 @@ export function WorkGrid({ cards }: { cards: WorkCard[] }) {
 }
 
 function Card({ card, wide }: { card: WorkCard; wide: boolean }) {
-  const { project: p, shot, portrait, figure, note, external } = card;
+  const { project: p, shots, figure, note, external } = card;
   const prototype = p.status === "prototype";
   return (
     <li
-      data-tilt
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-2xl border bg-card transition-colors duration-200 hover:border-ink/40",
-        prototype ? "border-dashed border-ink/35" : "border-line shadow-soft",
-        wide && shot && "lg:col-span-2 lg:flex-row",
+        "group relative flex flex-col overflow-hidden rounded border bg-card transition-colors duration-200 hover:border-ink/40",
+        prototype ? "border-dashed border-ink/35" : "border-line",
+        wide && shots && "lg:col-span-2 lg:flex-row",
       )}
     >
-      {shot ? (
-        <div className={cn("relative h-48 flex-none overflow-hidden sm:h-72", portrait ? "bg-night" : "bg-paper", wide && "lg:h-auto lg:min-h-[21rem] lg:w-[58%]")}>
-          {portrait ? (
-            <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="280px" className="mx-auto mt-6 h-auto w-[50%] max-w-[17rem] rounded-t-xl ring-1 ring-white/15" />
-          ) : (
-            <Image src={shot.src} alt={shot.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-top" />
-          )}
-        </div>
+      {shots ? (
+        <CardMedia shots={shots} className={wide ? "lg:aspect-auto lg:w-[58%] lg:border-b-0 lg:border-r" : undefined} />
       ) : null}
       <div className="flex flex-1 flex-col p-5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -91,7 +83,7 @@ function Card({ card, wide }: { card: WorkCard; wide: boolean }) {
           </div>
         ) : null}
         <p className="mt-3 text-sm leading-relaxed text-ink-muted">{note}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-1 pt-4 text-support font-medium">
+        <div className="mt-auto flex min-h-[3.75rem] flex-wrap items-center gap-x-6 gap-y-1 pt-4 text-support font-medium">
           <span aria-hidden className="inline-flex items-center gap-1.5 text-accent">
             {card.link} <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-0.5" />
           </span>

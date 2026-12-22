@@ -20,7 +20,7 @@ export function VideoWalkthroughFrame({ video, className }: { video: Walkthrough
 
   return (
     <figure className={className}>
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-night-soft">
+      <div className="relative aspect-video w-full overflow-hidden rounded border border-white/10 bg-night-soft">
         {start !== null ? (
           <iframe
             key={start}

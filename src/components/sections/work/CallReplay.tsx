@@ -3,6 +3,7 @@
 import { ArrowRight, Check, CircleDashed, PhoneIncoming, RotateCcw } from "lucide-react";
 import { useId, useState } from "react";
 import type { CallMoment } from "@/data/work";
+import { TranscriptLine } from "@/components/ui/TranscriptLine";
 import { cn } from "@/lib/utils";
 
 /**
@@ -40,7 +41,7 @@ export function CallReplay({
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d1532] text-white shadow-soft">
+    <div className="theme-dark overflow-hidden rounded border border-white/10 bg-card">
       {/* Call header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-6">
         <div className="flex items-center gap-3">
@@ -53,7 +54,7 @@ export function CallReplay({
             <p className="text-xs text-white/70">AI receptionist answering — recorded test call</p>
           </div>
         </div>
-        <span className="rounded-full border border-dashed border-white/25 px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.14em] text-white/70">
+        <span className="rounded border border-dashed border-white/25 px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.14em] text-white/70">
           Prototype · not a client deployment
         </span>
       </div>
@@ -91,25 +92,17 @@ export function CallReplay({
       <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${active}`} className="grid lg:grid-cols-12">
         {/* Conversation */}
         <div className={cn("border-white/10 px-5 py-6 sm:px-6 lg:col-span-7 lg:border-r", compact ? "min-h-[20rem]" : "min-h-[26rem]")}>
-          <ol key={moment.id} className="space-y-3">
+          <ol key={moment.id}>
               {moment.lines.map((line, i) => (
-                <li
+                <TranscriptLine
                   key={i}
+                  who={line.speaker === "caller" ? "Caller" : "AI agent"}
+                  lead={line.speaker !== "caller"}
                   style={{ animationDelay: `${i * 0.45}s` }}
-                  className={cn("flex animate-fade-up flex-col motion-reduce:animate-none", line.speaker === "caller" ? "items-end" : "items-start")}
+                  className="animate-fade-up motion-reduce:animate-none"
                 >
-                  <span className="mb-1 font-mono text-xs font-medium uppercase tracking-[0.14em] text-white/70">
-                    {line.speaker === "caller" ? "Caller" : "AI receptionist"}
-                  </span>
-                  <span
-                    className={cn(
-                      "max-w-[34rem] rounded-2xl px-4 py-2.5 text-[0.9375rem] leading-relaxed",
-                      line.speaker === "caller" ? "rounded-br-md bg-signal text-white" : "rounded-bl-md bg-white/[0.07] text-white/90",
-                    )}
-                  >
-                    {line.text}
-                  </span>
-                </li>
+                  {line.text}
+                </TranscriptLine>
               ))}
           </ol>
           <p className="mt-6 border-t border-white/10 pt-4 text-sm leading-relaxed text-white/65">
@@ -128,7 +121,7 @@ export function CallReplay({
                 <dd className={cn("flex items-center gap-1.5 text-right text-sm", f.fresh ? "text-white" : "text-white/75")}>
                   {f.value}
                   {f.confirmed ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-signal-bright/15 px-2 py-0.5 text-xs text-signal-bright">
+                    <span className="inline-flex items-center gap-1 text-xs text-signal-bright">
                       <Check size={11} aria-hidden /> read back
                     </span>
                   ) : null}
@@ -165,7 +158,7 @@ export function CallReplay({
               <button
                 type="button"
                 onClick={() => setActive(0)}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-white/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-bright"
+                className="inline-flex items-center min-h-11 gap-2 rounded border border-white/25 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-white/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-bright"
               >
                 <RotateCcw size={14} aria-hidden /> Replay the call
               </button>
@@ -173,7 +166,7 @@ export function CallReplay({
               <button
                 type="button"
                 onClick={() => setActive((a) => Math.min(a + 1, moments.length - 1))}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-bright"
+                className="inline-flex items-center min-h-11 gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-obsidian transition-colors hover:bg-white/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-bright"
               >
                 Next moment <ArrowRight size={14} aria-hidden />
               </button>

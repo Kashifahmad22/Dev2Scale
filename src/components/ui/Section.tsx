@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import type { SceneName } from "@/components/world/scenes";
 import { cn } from "@/lib/utils";
 
 export type SectionTone = "canvas" | "paper" | "night" | "void" | "card";
@@ -11,8 +10,6 @@ interface SectionProps {
   spacing?: "default" | "tight" | "compact" | "none";
   /** Hairline at the top edge — used between same-tone sections. */
   divider?: boolean;
-  /** 3D scene behind the section (components/world). */
-  scene?: SceneName;
   className?: string;
   containerClassName?: string;
   /** Skip the inner Container for full-bleed layouts. */
@@ -35,7 +32,6 @@ export function Section({
   tone = "canvas",
   spacing = "default",
   divider = false,
-  scene,
   className,
   containerClassName,
   bleed = false,
@@ -44,7 +40,6 @@ export function Section({
   return (
     <section
       id={id}
-      data-gl={scene}
       aria-labelledby={rest["aria-labelledby"]}
       className={cn(
         "relative w-full",

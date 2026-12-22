@@ -19,7 +19,7 @@ export function BeforeAfterCompare({ comparison, className }: { comparison: Comp
     <figure className={className}>
       <figcaption className="title-item text-ink">{title}</figcaption>
       {comparison.kind === "screens" ? (
-        <div className="relative mt-4 overflow-hidden rounded-xl border border-ink/10 focus-within:ring-2 focus-within:ring-accent">
+        <div className="relative mt-4 overflow-hidden rounded border border-ink/10 focus-within:ring-2 focus-within:ring-accent">
           <Image
             src={comparison.after.src}
             alt={`After: ${comparison.after.alt}`}
@@ -49,7 +49,7 @@ export function BeforeAfterCompare({ comparison, className }: { comparison: Comp
           />
         </div>
       ) : (
-        <div className="mt-4 grid gap-px overflow-hidden rounded-xl border border-ink/10 bg-ink/10 sm:grid-cols-2">
+        <div className="mt-4 grid gap-px overflow-hidden rounded border border-ink/10 bg-ink/10 sm:grid-cols-2">
           <Steps label="Before" steps={comparison.before} muted />
           <Steps label="After" steps={comparison.after} />
         </div>

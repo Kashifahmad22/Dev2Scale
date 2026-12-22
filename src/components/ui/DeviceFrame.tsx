@@ -2,98 +2,120 @@ import Image from "next/image";
 import type { Shot } from "@/data/work";
 import { cn } from "@/lib/utils";
 
-/**
- * Frames for REAL screenshots of client work (never mock UI — that lives in
- * components/visuals). The image keeps its true aspect ratio; nothing is
- * stretched or retouched.
+/*
+ * Frames for REAL screenshots of client work (mock UI lives in
+ * components/visuals). One hairline frame, media flush to its edge: no mats,
+ * no bezels, no frame inside a frame. Colours follow the surrounding theme.
  */
-export function BrowserFrame({
-  shot,
-  url,
-  className,
-  priority = false,
-  sizes = "(min-width: 1024px) 60vw, 100vw",
-  tone = "light",
-}: {
-  shot: Shot;
-  url?: string;
-  className?: string;
-  priority?: boolean;
-  sizes?: string;
-  tone?: "light" | "dark";
-}) {
+export const FRAME = "overflow-hidden rounded border border-line bg-card";
+
+/** Address bar: one hairline under it, no inner pill. */
+export function FrameBar({ url, className }: { url?: string; className?: string }) {
   return (
-    <div
-      className={cn(
-        "overflow-hidden rounded-xl border shadow-soft",
-        tone === "dark" ? "border-white/10 bg-[#141b33]" : "border-ink/10 bg-card",
-        className,
-      )}
-    >
-      <div
-        className={cn(
-          "flex h-8 items-center gap-3 border-b px-3 sm:h-9",
-          tone === "dark" ? "border-white/10" : "border-ink/10 bg-paper/70",
-        )}
-        aria-hidden
-      >
-        <span className="flex flex-none gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
-        </span>
-        {url ? (
-          <span
-            className={cn(
-              "mx-auto min-w-0 truncate rounded-md px-3 py-0.5 font-mono text-xs",
-              tone === "dark" ? "bg-white/5 text-white/70" : "bg-card text-ink-muted",
-            )}
-          >
-            {url}
-          </span>
-        ) : null}
-        {url ? <span className="w-[2.6rem] flex-none max-[359px]:hidden" /> : null}
-      </div>
-      <Image
-        src={shot.src}
-        alt={shot.alt}
-        width={shot.width}
-        height={shot.height}
-        sizes={sizes}
-        priority={priority}
-        className="block h-auto w-full"
-      />
+    <div aria-hidden className={cn("flex h-9 items-center gap-3 border-b border-line px-3.5", className)}>
+      <span className="flex flex-none gap-1.5">
+        <span className="h-2 w-2 rounded-full bg-ink/20" />
+        <span className="h-2 w-2 rounded-full bg-ink/20" />
+        <span className="h-2 w-2 rounded-full bg-ink/20" />
+      </span>
+      {url ? <span className="min-w-0 truncate font-mono text-xs text-ink-muted">{url}</span> : null}
     </div>
   );
 }
 
-export function PhoneFrame({
-  shot,
+function Screen({ shot, sizes, priority, className }: { shot: Shot; sizes: string; priority?: boolean; className?: string }) {
+  return (
+    <Image
+      src={shot.src}
+      alt={shot.alt}
+      width={shot.width}
+      height={shot.height}
+      sizes={sizes}
+      priority={priority}
+      className={cn("block h-auto w-full", className)}
+    />
+  );
+}
+
+/**
+ * The same site on desktop and phone, side by side in one browser frame. The
+ * column ratio matches the captures (16:10 and 780×1688), so both fill the
+ * frame edge to edge.
+ */
+export function ScreenPair({
+  desktop,
+  mobile,
+  url,
+  sizes,
+  priority,
   className,
-  sizes = "(min-width: 1024px) 18vw, 45vw",
-  priority = false,
-  crop = false,
 }: {
-  shot: Shot;
-  className?: string;
-  sizes?: string;
+  desktop: Shot;
+  mobile: Shot;
+  url: string;
+  /** Rendered width of the whole frame. */
+  sizes: string;
   priority?: boolean;
-  /** Show the top of a tall screenshot in a fixed 9:19.5 screen. */
-  crop?: boolean;
+  className?: string;
 }) {
   return (
-    <div className={cn("h-fit self-start rounded-[2rem] bg-[#0e1430] p-[0.4rem] shadow-soft ring-1 ring-black/10", className)}>
-      <div className={cn("relative overflow-hidden rounded-[1.65rem] bg-card", crop && "aspect-[9/19.5]")}>
-        <Image
-          src={shot.src}
-          alt={shot.alt}
-          width={shot.width}
-          height={shot.height}
-          sizes={sizes}
-          priority={priority}
-          className={cn("block w-full", crop ? "h-full object-cover object-top" : "h-auto")}
-        />
+    <div className={cn(FRAME, className)}>
+      <FrameBar url={url} />
+      <div className="grid grid-cols-[1.6fr_0.462fr]">
+        <Screen shot={desktop} sizes={sizes} priority={priority} className="h-full object-cover object-left-top" />
+        <div className="relative border-l border-line">
+          <Image src={mobile.src} alt={mobile.alt} fill sizes="(min-width: 1024px) 180px, 24vw" className="object-cover object-top" />
+        </div>
       </div>
+    </div>
+  );
+}
+
+/** Tall captures in one frame, split by hairlines, each with its caption underneath. */
+export function ShotRow({
+  shots,
+  sizes,
+  priority,
+  captions = true,
+  className,
+}: {
+  shots: Shot[];
+  sizes: string;
+  priority?: boolean;
+  captions?: boolean;
+  /** Grid columns, e.g. `grid-cols-3`. */
+  className: string;
+}) {
+  return (
+    <div className={cn("grid divide-x divide-line", className)}>
+      {shots.map((shot) => (
+        <figure key={shot.src} className="min-w-0">
+          <Screen shot={shot} sizes={sizes} priority={priority} />
+          {captions && shot.caption ? (
+            <figcaption className="border-t border-line px-3 py-2.5 text-xs text-ink-muted sm:px-4 sm:text-sm">{shot.caption}</figcaption>
+          ) : null}
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+/** Top of a showcase card: one screenshot, or two tall creatives side by side, edge to edge. */
+export function CardMedia({ shots, className }: { shots: Shot[]; className?: string }) {
+  const pair = shots.length > 1;
+  return (
+    <div className={cn("grid aspect-[4/3] flex-none overflow-hidden border-b border-line sm:aspect-[16/9]", pair && "grid-cols-2 divide-x divide-line", className)}>
+      {shots.map((shot) => (
+        <div key={shot.src} className="relative overflow-hidden">
+          <Image
+            src={shot.src}
+            alt={shot.alt}
+            fill
+            sizes={pair ? "(min-width: 1024px) 320px, 50vw" : "(min-width: 1024px) 50vw, 100vw"}
+            className="object-cover object-top transition-transform duration-500 ease-clean group-hover:scale-[1.02]"
+          />
+        </div>
+      ))}
     </div>
   );
 }
@@ -101,11 +123,9 @@ export function PhoneFrame({
 /** A real screenshot used as evidence: framed plainly, always captioned. */
 export function EvidenceShot({ shot, className, sizes = "100vw" }: { shot: Shot; className?: string; sizes?: string }) {
   return (
-    <figure className={className}>
-      <div className="overflow-hidden rounded-xl border border-ink/10 bg-card">
-        <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes={sizes} className="block h-auto w-full" />
-      </div>
-      {shot.caption ? <figcaption className="mt-3 text-sm text-ink-muted">{shot.caption}</figcaption> : null}
+    <figure className={cn(FRAME, className)}>
+      <Screen shot={shot} sizes={sizes} />
+      {shot.caption ? <figcaption className="border-t border-line px-4 py-3 text-sm text-ink-muted">{shot.caption}</figcaption> : null}
     </figure>
   );
 }

@@ -14,7 +14,7 @@ import { BeforeAfterCompare } from "@/components/story/BeforeAfterCompare";
 import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
 import { VerifiedQuoteSlot } from "@/components/story/VerifiedQuoteSlot";
 import { Button, TextLink } from "@/components/ui/Button";
-import { BrowserFrame, PhoneFrame } from "@/components/ui/DeviceFrame";
+import { ScreenPair } from "@/components/ui/DeviceFrame";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { comparisons } from "@/data/media";
 import { gharBeyondSystem } from "@/data/systems";
@@ -54,10 +54,7 @@ export default function GharBeyondPage() {
         title="Ghar Beyond"
         accent="Browsing, turned into a planned enquiry."
         visual={
-          <div className="relative">
-            <BrowserFrame shot={gb.hero.desktop} url="gharbeyond.com" priority sizes="(min-width: 1024px) 600px, 100vw" className="lg:mr-[10%]" />
-            <PhoneFrame shot={gb.hero.mobile} crop sizes="160px" className="absolute -bottom-6 right-0 hidden w-[22%] sm:block" />
-          </div>
+          <ScreenPair desktop={gb.hero.desktop} mobile={gb.hero.mobile} url="gharbeyond.com" priority sizes="(min-width: 1024px) 480px, 80vw" />
         }
       >
         <Button href={gb.liveUrl} variant="secondary" arrow="external" className="mt-6">

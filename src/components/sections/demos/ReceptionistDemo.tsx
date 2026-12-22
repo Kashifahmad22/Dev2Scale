@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, SkipForward } from "lucide-react";
 import { receptionistScript } from "@/data/demos";
-import { DemoButton, DemoFrame } from "@/components/sections/demos/DemoFrame";
+import { DemoButton, DemoFrame, DemoPane } from "@/components/sections/demos/DemoFrame";
+import { TranscriptLine } from "@/components/ui/TranscriptLine";
 import { cn } from "@/lib/utils";
 
 const FIELDS = ["Reason", "Name", "Slot", "Status"];
@@ -14,7 +15,13 @@ export function ReceptionistDemo() {
   const { lines, business, time } = receptionistScript;
   const [shown, setShown] = useState(OPENING);
   const [playing, setPlaying] = useState(false);
+  const list = useRef<HTMLOListElement>(null);
   const done = shown >= lines.length;
+
+  // Keep the newest line in view, inside the transcript only.
+  useEffect(() => {
+    list.current?.scrollTo({ top: shown > OPENING ? list.current.scrollHeight : 0, behavior: "smooth" });
+  }, [shown]);
 
   useEffect(() => {
     if (!playing) return;
@@ -59,43 +66,37 @@ export function ReceptionistDemo() {
         </div>
       }
     >
-      <div className="grid gap-4 sm:grid-cols-5">
-        <ol className="max-h-[22rem] min-h-[12rem] sm:min-h-[16rem] space-y-2.5 overflow-y-auto pr-1 sm:col-span-3" aria-live="polite">
-          {lines.slice(0, shown).map((line, i) =>
-            line.speaker === "system" ? (
-              <li key={i} className="rounded-lg border border-success/25 bg-success-soft px-3 py-2 text-xs font-medium text-success">
-                {line.text}
-              </li>
-            ) : (
-              <li key={i} className={cn("flex", line.speaker === "agent" ? "justify-start" : "justify-end")}>
-                <div
-                  className={cn(
-                    "max-w-[88%] rounded-2xl px-3.5 py-2 text-sm leading-relaxed",
-                    line.speaker === "agent" ? "rounded-bl-sm bg-accent-soft text-ink" : "rounded-br-sm bg-paper text-ink",
-                  )}
-                >
-                  <span className="label mb-0.5 block text-xs text-ink-muted">
-                    {line.speaker === "agent" ? "AI receptionist" : "Caller"}
-                  </span>
+      <div className="grid sm:grid-cols-5">
+        <DemoPane className="!py-1.5 sm:col-span-3">
+          <ol ref={list} className="max-h-[22rem] min-h-[12rem] overflow-y-auto sm:min-h-[17rem]" aria-live="polite">
+            {lines.slice(0, shown).map((line, i) =>
+              line.speaker === "system" ? (
+                <TranscriptLine key={i} who="Done" lead>
                   {line.text}
-                </div>
-              </li>
-            ),
-          )}
-        </ol>
-        <div className="rounded-lg border bg-canvas p-3 sm:col-span-2 sm:p-4">
-          <p className="label text-ink-muted">Captured by the agent</p>
-          <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 sm:mt-3 sm:block sm:space-y-3">
+                </TranscriptLine>
+              ) : (
+                <TranscriptLine key={i} who={line.speaker === "agent" ? "AI agent" : "Caller"} lead={line.speaker === "agent"}>
+                  {line.text}
+                </TranscriptLine>
+              ),
+            )}
+          </ol>
+        </DemoPane>
+        <DemoPane side className="sm:col-span-2">
+          <p className="flex items-center gap-2 text-sm font-medium text-ink">
+            <span aria-hidden className={cn("h-2 w-2 rounded-full", done ? "bg-signal" : "bg-ember-bright")} />
+            {done ? "Call complete" : playing ? "Call in progress" : shown <= OPENING ? "Call ready to play" : "Call paused"}
+          </p>
+          <p className="label mt-4 text-ink-muted sm:mt-6">Captured by the agent</p>
+          <dl className="mt-1.5 divide-y divide-line">
             {FIELDS.map((f) => (
-              <div key={f} className="max-sm:flex max-sm:gap-2 max-sm:items-baseline">
-                <dt className="text-xs text-ink-muted">{f}</dt>
-                <dd className={cn("text-sm font-medium", captured.has(f) ? "text-ink" : "text-ink-muted/50")}>
-                  {captured.get(f) ?? "—"}
-                </dd>
+              <div key={f} className="flex items-baseline justify-between gap-4 py-2 sm:py-2.5">
+                <dt className="text-sm text-ink-muted">{f}</dt>
+                <dd className={cn("text-right text-sm font-medium", captured.has(f) ? "text-ink" : "text-ink-muted/60")}>{captured.get(f) ?? "—"}</dd>
               </div>
             ))}
           </dl>
-        </div>
+        </DemoPane>
       </div>
     </DemoFrame>
   );

@@ -1,3 +1,5 @@
+import { FRAME } from "@/components/ui/DeviceFrame";
+import { ClothArt } from "@/components/visuals/StoreMock";
 import { cn } from "@/lib/utils";
 
 /**
@@ -14,81 +16,62 @@ const FUNNEL = [
 ];
 
 const DECISIONS = [
-  { ad: "Reel · Linen throw, morning light", tag: "Scale", tone: "bg-[#E6F4EA] text-[#1B6B34]" },
-  { ad: "Carousel · Festive gifting set", tag: "Keep", tone: "bg-[#E7EFFD] text-[#0B5FE8]" },
-  { ad: "Static · Discount banner", tag: "Stop", tone: "bg-[#FBE9E7] text-[#A3341F]" },
+  { ad: "Reel · Linen throw, morning light", tag: "Scale", tone: "text-signal" },
+  { ad: "Carousel · Festive gifting set", tag: "Keep", tone: "text-ink" },
+  { ad: "Static · Discount banner", tag: "Stop", tone: "text-ember" },
 ];
 
 /** `bare` drops the built-in label when the caller adds its own caption. */
 export function CampaignBoard({ className, bare = false }: { className?: string; bare?: boolean }) {
   return (
-    <div aria-hidden className={cn("relative", className)}>
-      <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-soft">
-        <div className="flex items-center justify-between border-b border-line px-4 py-3">
-          <p className="text-xs font-medium text-ink">Studio Arc · Festive campaign</p>
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">Weekly review</p>
+    <div aria-hidden className={cn("theme-dark", FRAME, className)}>
+      <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
+        <p className="text-sm font-medium text-ink">Studio Arc · Festive campaign</p>
+        <p className="text-xs text-ink-muted">Weekly review</p>
+      </div>
+
+      <div className="grid sm:grid-cols-[0.85fr_1.15fr]">
+        {/* The ad, flush to the frame */}
+        <div className="flex flex-col border-line max-sm:border-b sm:border-r">
+          <p className="border-b border-line px-5 py-2.5 text-xs text-ink-muted">
+            <span className="font-medium text-ink">studioarc</span> · Sponsored
+          </p>
+          <ClothArt className="min-h-[11rem] flex-1" />
+          <p className="flex items-center justify-between gap-2 border-t border-line px-5 py-3 text-xs text-ink">
+            Linen throw <span className="font-medium text-signal">Shop now</span>
+          </p>
         </div>
 
-        <div className="grid gap-0 sm:grid-cols-[0.9fr_1.1fr]">
-          {/* Creative */}
-          <div className="border-b border-line p-4 sm:border-b-0 sm:border-r">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">Creative in rotation</p>
-            <div className="mt-3 overflow-hidden rounded-xl border border-line">
-              <div className="flex items-center gap-2 px-3 py-2">
-                <span className="h-5 w-5 rounded-full bg-[#C9A27A]" />
-                <span className="text-xs font-medium text-ink">studioarc</span>
-                <span className="text-xs text-ink-muted">Sponsored</span>
-              </div>
-              <div className="relative aspect-[16/9] bg-[#EFE6DA] sm:aspect-[4/3]">
-                <div className="absolute inset-x-6 bottom-0 top-8 rounded-t-[2rem] bg-[#D9C3A5]" />
-                <div className="absolute inset-x-10 bottom-0 h-1/3 rounded-t-xl bg-[#B98E63]" />
-                <div className="absolute left-3 top-3 rounded bg-white/90 px-2 py-0.5 text-xs font-medium text-ink">
-                  Handwoven in Jaipur
-                </div>
-              </div>
-              <div className="flex items-center justify-between px-3 py-2">
-                <span className="text-xs text-ink">Linen throw · ₹2,450</span>
-                <span className="rounded-md bg-ink px-2 py-1 text-xs font-medium text-white">Shop now</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Funnel + decisions */}
-          <div className="p-4">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">The path we track</p>
-            <ol className="mt-3 grid gap-1.5">
+        <div>
+          <div className="px-5 py-4">
+            <p className="text-xs text-ink-muted">The path we track</p>
+            <ol className="mt-3 grid gap-2">
               {FUNNEL.map((f, i) => (
                 <li key={f.label} className="flex items-center gap-3">
                   <span
-                    className="h-6 flex-none rounded-md bg-accent"
-                    style={{ width: `${100 - i * 18}%`, maxWidth: `${9 - i * 1.6}rem`, opacity: 1 - i * 0.18 }}
+                    className="h-6 flex-none bg-accent-bright"
+                    style={{ width: `${8 - i * 1.6}rem`, opacity: 1 - i * 0.18 }}
                   />
-                  <span className="min-w-0">
-                    <span className="block text-xs font-medium text-ink">{f.label}</span>
-                    <span className="block text-xs text-ink-muted">{f.note}</span>
+                  <span className="min-w-0 text-xs">
+                    <span className="block font-medium text-ink">{f.label}</span>
+                    <span className="block text-ink-muted">{f.note}</span>
                   </span>
                 </li>
               ))}
             </ol>
-
-            <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">This week’s calls</p>
-            <ul className="mt-2 divide-y divide-line">
-              {DECISIONS.map((d) => (
-                <li key={d.ad} className="flex items-center justify-between gap-3 py-2">
-                  <span className="truncate text-xs text-ink">{d.ad}</span>
-                  <span className={cn("flex-none rounded px-2 py-0.5 text-xs font-semibold", d.tone)}>{d.tag}</span>
-                </li>
-              ))}
-            </ul>
           </div>
+          <ul className="divide-y divide-line border-t border-line px-5">
+            {DECISIONS.map((d) => (
+              <li key={d.ad} className="flex items-center justify-between gap-3 py-2.5 text-xs">
+                <span className="truncate text-ink-soft">{d.ad}</span>
+                <span className={cn("flex-none font-semibold", d.tone)}>{d.tag}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        {!bare ? (
-          <p className="border-t border-line px-4 py-2.5 font-mono text-xs text-ink-muted">
-            Illustration · Studio Arc is a fictional store
-          </p>
-        ) : null}
       </div>
+
+      {!bare ? <p className="border-t border-line px-5 py-2.5 text-xs text-ink-muted">Illustration · Studio Arc is a fictional store</p> : null}
     </div>
   );
 }

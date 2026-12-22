@@ -70,7 +70,7 @@ function Marker({ n, className }: { n: number; className: string }) {
 
 function PageWireframe() {
   return (
-    <div aria-hidden className="relative rounded-xl border bg-card p-5 shadow-soft">
+    <div aria-hidden className="relative rounded border border-line bg-card p-5">
       <Marker n={1} className="-left-3 top-14" />
       <Marker n={2} className="-right-3 top-6" />
       <Marker n={3} className="-right-3 top-[8.5rem]" />
@@ -96,7 +96,7 @@ function PageWireframe() {
       </div>
       <div className="grid grid-cols-3 gap-2 border-t py-5">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="space-y-1.5 rounded-md bg-paper p-2.5">
+          <div key={i} className="space-y-1.5 border-l border-line pl-2.5">
             <div className="h-1.5 w-3/4 rounded-sm bg-ink/50" />
             <div className="h-1 w-full rounded-sm bg-ink/10" />
           </div>
@@ -107,9 +107,9 @@ function PageWireframe() {
           <div key={i} className="flex-1 rounded-sm bg-accent/25" style={{ height: `${h * 0.4}px` }} />
         ))}
       </div>
-      <div className="flex items-center justify-between rounded-lg bg-night px-3 py-2.5">
-        <div className="h-1.5 w-24 rounded-sm bg-white/40" />
-        <div className="h-5 w-14 rounded-full bg-white" />
+      <div className="flex items-center justify-between border-t border-line pt-4">
+        <div className="h-1.5 w-24 rounded-sm bg-ink/40" />
+        <div className="h-5 w-14 rounded-full bg-ember-bright" />
       </div>
     </div>
   );
@@ -117,7 +117,7 @@ function PageWireframe() {
 
 function StoreWireframe() {
   return (
-    <div aria-hidden className="relative rounded-xl border bg-card p-5 shadow-soft">
+    <div aria-hidden className="relative rounded border border-line bg-card p-5">
       <Marker n={1} className="-left-3 top-4" />
       <Marker n={2} className="-right-3 bottom-16" />
       <Marker n={3} className="-left-3 top-24" />
@@ -140,23 +140,23 @@ function StoreWireframe() {
           </div>
         ))}
       </div>
-      <div className="space-y-2 rounded-lg border bg-canvas p-3">
+      <div className="space-y-2.5 border-t border-line pt-4">
         <div className="flex justify-between">
           <div className="h-1.5 w-20 rounded-sm bg-ink/40" />
           <div className="h-1.5 w-10 rounded-sm bg-ink/40" />
         </div>
-        <div className="flex gap-1.5">
+        <div className="flex gap-4">
           {["UPI", "Card", "COD"].map((m) => (
-            <span key={m} className="rounded border bg-card px-1.5 py-0.5 font-mono text-xs text-ink-muted">
+            <span key={m} className="font-mono text-xs text-ink-muted">
               {m}
             </span>
           ))}
         </div>
         <div className="flex h-7 items-center justify-center rounded-full bg-accent text-xs font-medium text-white">Checkout</div>
       </div>
-      <div className="mt-3 flex items-center gap-2 rounded-lg bg-night px-3 py-2.5">
+      <div className="mt-4 flex items-center gap-2 border-t border-line pt-4">
         <span className="h-1.5 w-1.5 rounded-full bg-success" />
-        <div className="h-1.5 w-28 rounded-sm bg-white/40" />
+        <div className="h-1.5 w-28 rounded-sm bg-ink/40" />
       </div>
     </div>
   );
@@ -190,7 +190,7 @@ function Pipeline({ items }: { items: Item[] }) {
                 <span aria-hidden className="hidden h-2 w-2 flex-none rounded-full bg-signal/40 lg:block" />
               )}
             </div>
-            <div className="flex-1 rounded-xl border bg-card p-5 sm:mt-3">
+            <div className="flex-1 rounded border border-line bg-card p-5 sm:mt-3">
               <h3 className="title-item text-ink">{d.title}</h3>
               <p className="mt-2 text-support text-ink-soft">{d.body}</p>
             </div>
@@ -230,20 +230,20 @@ function Phases({ items }: { items: Item[] }) {
     <div className="grid gap-6 lg:grid-cols-2">
       {phases.map((phase, p) => (
         <Reveal key={phase.name}>
-          <section className={cn("h-full rounded-xl p-6 sm:p-7", p === 0 ? "border bg-card" : "bg-night text-white")}>
+          <section className={"h-full rounded border border-line bg-card p-6 sm:p-7"}>
             <div className="flex items-baseline justify-between gap-4">
-              <h3 className={cn("font-display text-2xl font-semibold tracking-tight", p === 0 ? "text-ink" : "text-white")}>{phase.name}</h3>
-              <p className={cn("label", p === 0 ? "text-ink-muted" : "text-white/70")}>{phase.note}</p>
+              <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">{phase.name}</h3>
+              <p className="label text-ink-muted">{phase.note}</p>
             </div>
             <ol className="mt-5 space-y-4">
               {phase.items.map((d, i) => (
-                <li key={d.title} className={cn("grid grid-cols-[2.5rem_1fr] gap-3 border-t pt-4", p === 1 && "border-line-dark")}>
-                  <span className={cn("font-mono text-xs", p === 0 ? "text-accent" : "text-accent-bright")}>
+                <li key={d.title} className={"grid grid-cols-[2.5rem_1fr] gap-3 border-t border-line pt-4"}>
+                  <span className="font-mono text-xs text-accent">
                     {String(p * 3 + i + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <p className={cn("title-item", p === 0 ? "text-ink" : "text-white")}>{d.title}</p>
-                    <p className={cn("mt-1 text-support", p === 0 ? "text-ink-soft" : "text-white/70")}>{d.body}</p>
+                    <p className="title-item text-ink">{d.title}</p>
+                    <p className="mt-1 text-support text-ink-soft">{d.body}</p>
                   </div>
                 </li>
               ))}

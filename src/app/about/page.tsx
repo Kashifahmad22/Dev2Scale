@@ -47,7 +47,6 @@ export default function AboutPage() {
             {primaryCta.label}
           </Button>
         }
-        scene="mark"
         aside={
           <figure aria-label="Illustration: a website, a WhatsApp inbox and an ad account joined into one customer record">
             <ConnectedParts />

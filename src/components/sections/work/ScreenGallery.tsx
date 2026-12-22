@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { FRAME, FrameBar } from "@/components/ui/DeviceFrame";
 import type { Shot } from "@/data/work";
 import { onTabListKeyDown } from "@/lib/tabs";
 import { cn } from "@/lib/utils";
@@ -56,10 +57,8 @@ export function ScreenGallery({ steps, url, source, id }: { steps: WalkthroughSt
         })}
       </div>
 
-      <div className="mt-5 overflow-hidden rounded-xl border border-ink/10 bg-card shadow-soft">
-        <div aria-hidden className="flex h-9 items-center border-b border-ink/10 bg-paper/70 px-3">
-          <span className="mx-auto truncate rounded-md bg-card px-3 py-0.5 font-mono text-xs text-ink-muted">{url}</span>
-        </div>
+      <div className={cn(FRAME, "mt-5")}>
+        <FrameBar url={url} />
         <div className="relative" style={{ aspectRatio: `${width} / ${height}` }}>
           {/* Only the chosen screen is in the page, so nothing hidden is ever downloaded. */}
           <Image

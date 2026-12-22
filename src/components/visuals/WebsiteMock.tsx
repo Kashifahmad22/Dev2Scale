@@ -1,107 +1,66 @@
-import { CalendarCheck, Check, Clock, MessageCircle, Phone, ShoppingBag } from "lucide-react";
+import { CalendarCheck, Check, MessageCircle, Phone } from "lucide-react";
+import { FRAME, FrameBar } from "@/components/ui/DeviceFrame";
 import { cn } from "@/lib/utils";
 
 /**
- * A believable business website for a fictional clinic: desktop browser,
- * the same site on a phone, and an "enquiry received" notification. Real
- * copy instead of skeleton bars. Illustration only.
+ * A believable business website for a fictional clinic, on desktop and phone
+ * in one flat dark frame, ending in the enquiry it produced. Illustration only.
  */
-export function WebsiteMock({ withStore = false, className }: { withStore?: boolean; className?: string }) {
+export function WebsiteMock({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cn("relative pb-12 pr-10 sm:pb-16 sm:pr-16", className)}>
-      {/* Desktop browser */}
-      <div className="overflow-hidden rounded-xl border border-ink/10 bg-card shadow-[0_30px_60px_-30px_rgba(11,21,51,0.35)]">
-        <div className="flex items-center gap-1.5 border-b bg-paper px-3 py-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
-          <span className="mx-auto rounded-md bg-card px-10 py-0.5 font-mono text-[0.625rem] text-ink-muted">lakesidedental.in</span>
-        </div>
-        <div className="flex items-center justify-between border-b px-5 py-3">
-          <span className="flex items-center gap-1.5 text-[0.75rem] font-semibold text-ink">
-            <span className="h-3.5 w-3.5 rounded-full bg-signal" /> Lakeside Dental
-          </span>
-          <span className="hidden gap-4 text-[0.625rem] text-ink-soft sm:flex">
-            <span>Treatments</span>
-            <span>Our team</span>
-            <span>Visit us</span>
-          </span>
-          <span className="rounded bg-ink px-2.5 py-1 text-[0.5625rem] font-medium text-white">Book a visit</span>
-        </div>
-        <div className="grid gap-4 p-5 sm:grid-cols-5">
-          <div className="sm:col-span-3">
-            <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-signal">Family dentistry</p>
-            <p className="mt-1.5 font-display text-[1.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
+    <div aria-hidden className={cn("theme-dark", FRAME, className)}>
+      <FrameBar url="lakesidedental.in" />
+      <div className="grid sm:grid-cols-[minmax(0,1fr)_11.5rem]">
+        <div className="flex flex-col">
+          <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
+            <span className="flex items-center gap-2 text-sm font-semibold text-ink">
+              <span className="h-3 w-3 rounded-full bg-accent-bright" /> Lakeside Dental
+            </span>
+            <span className="text-xs text-ink-muted">Open till 9 pm</span>
+          </div>
+          <div className="flex-1 px-5 py-6 sm:py-8">
+            <p className="text-xs font-medium text-signal">Family dentistry</p>
+            <p className="mt-2 text-[1.625rem] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
               Gentle dental care, open till 9&nbsp;pm.
             </p>
-            <p className="mt-2 text-[0.6875rem] leading-relaxed text-ink-soft">
-              Check-ups, cleaning and same-week emergency appointments — book online or message us.
-            </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              <span className="inline-flex h-6 items-center gap-1 rounded bg-accent px-2.5 text-[0.5625rem] font-medium text-white">
-                <CalendarCheck size={10} /> Book a visit
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">Check-ups, cleaning and same-week emergency appointments.</p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-ink">
+              <span className="inline-flex h-8 items-center gap-1.5 rounded bg-accent px-3 text-white">
+                <CalendarCheck size={13} /> Book a visit
               </span>
-              <span className="inline-flex h-6 items-center gap-1 rounded border border-ink/15 px-2.5 text-[0.5625rem] font-medium text-ink">
-                <MessageCircle size={10} /> WhatsApp
+              <span className="inline-flex items-center gap-1.5">
+                <MessageCircle size={13} /> WhatsApp
               </span>
-              <span className="inline-flex h-6 items-center gap-1 rounded border border-ink/15 px-2.5 text-[0.5625rem] font-medium text-ink">
-                <Phone size={10} /> Call
+              <span className="inline-flex items-center gap-1.5">
+                <Phone size={13} /> Call
               </span>
             </div>
           </div>
-          <div className="space-y-2 sm:col-span-2">
-            <div className="rounded-lg border bg-canvas p-2.5">
-              <p className="flex items-center gap-1 text-[0.5625rem] text-ink-muted">
-                <Clock size={9} /> Next available
-              </p>
-              <p className="mt-0.5 text-[0.75rem] font-semibold text-ink">Tomorrow, 10:30 am</p>
+          <dl className="grid grid-cols-2 divide-x divide-line border-t border-line">
+            <div className="px-5 py-3">
+              <dt className="text-xs text-ink-muted">Next available</dt>
+              <dd className="mt-0.5 text-sm font-semibold text-ink">Tomorrow, 10:30 am</dd>
             </div>
-            <div className="rounded-lg border bg-canvas p-2.5">
-              <p className="text-[0.5625rem] text-ink-muted">Open today</p>
-              <p className="mt-0.5 text-[0.75rem] font-semibold text-ink">9:00 am – 9:00 pm</p>
+            <div className="px-5 py-3">
+              <dt className="text-xs text-ink-muted">Open today</dt>
+              <dd className="mt-0.5 text-sm font-semibold text-ink">9:00 am – 9:00 pm</dd>
             </div>
-          </div>
+          </dl>
         </div>
-        <div className="grid grid-cols-4 border-t bg-paper/60 text-center text-[0.5625rem] font-medium text-ink-soft">
-          {["Check-ups", "Cleaning", "Braces", "Emergencies"].map((t, i) => (
-            <span key={t} className={cn("py-2.5", i > 0 && "border-l")}>
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Phone */}
-      <div className="absolute bottom-0 right-0 w-[37%] max-w-[11rem] overflow-hidden rounded-[1.4rem] border-[4px] border-ink bg-canvas shadow-[0_30px_60px_-25px_rgba(11,21,51,0.5)]">
-        <div className="mx-auto mt-1.5 h-1 w-8 rounded-full bg-ink/20" />
-        <div className="p-3">
-          <p className="text-[0.5rem] font-semibold text-ink">Lakeside Dental</p>
-          <p className="mt-1.5 font-display text-[0.8125rem] font-semibold leading-[1.05] tracking-tight text-ink">Gentle dental care, open till 9&nbsp;pm.</p>
-          <div className="mt-2 h-5 rounded-full bg-accent text-center text-[0.5rem] font-medium leading-5 text-white">Book a visit</div>
-          <div className="mt-1 h-5 rounded-full border border-ink/15 text-center text-[0.5rem] font-medium leading-5 text-ink">WhatsApp us</div>
-          <div className="mt-2 flex items-center gap-1 rounded-md bg-success-soft px-1.5 py-1 text-[0.5rem] font-medium text-success">
-            <Check size={9} strokeWidth={3} /> Enquiry received
+        {/* The same site at phone width */}
+        <div className="flex flex-col border-l border-line max-sm:hidden">
+          <p className="border-b border-line px-4 py-3.5 text-xs font-semibold leading-5 text-ink">Lakeside Dental</p>
+          <div className="flex flex-1 flex-col px-4 py-6">
+            <p className="text-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink">Gentle dental care, open till 9&nbsp;pm.</p>
+            <span className="mt-5 rounded bg-accent py-2 text-center text-xs font-medium text-white">Book a visit</span>
+            <span className="mt-2 py-1.5 text-center text-xs font-medium text-ink">WhatsApp us</span>
           </div>
         </div>
       </div>
-
-      {withStore ? (
-        <div className="absolute -bottom-2 left-10 hidden w-[42%] max-w-[13rem] rounded-xl border bg-card p-2.5 shadow-[0_30px_60px_-25px_rgba(11,21,51,0.45)] sm:block">
-          <div className="flex gap-2.5">
-            <div className="h-14 w-14 flex-none rounded-lg bg-[#e7dccb]">
-              <div className="mx-auto mt-3 h-8 w-8 rounded-t-full bg-[#b9926a]" />
-            </div>
-            <div className="min-w-0">
-              <p className="truncate text-[0.5625rem] text-ink-muted">Studio Arc · Store</p>
-              <p className="truncate text-[0.6875rem] font-semibold text-ink">Handwoven linen throw</p>
-              <p className="text-[0.6875rem] font-semibold text-ink">₹2,450</p>
-            </div>
-          </div>
-          <div className="mt-2 flex h-6 items-center justify-center gap-1 rounded-full bg-ink text-[0.5625rem] font-medium text-white">
-            <ShoppingBag size={10} /> Add to cart
-          </div>
-        </div>
-      ) : null}
+      <p className="flex items-center gap-2 border-t border-line px-5 py-3.5 text-sm text-ink">
+        <Check size={15} strokeWidth={3} className="text-ember-bright" /> New enquiry received
+        <span className="ml-auto text-xs text-ink-muted">Just now</span>
+      </p>
     </div>
   );
 }

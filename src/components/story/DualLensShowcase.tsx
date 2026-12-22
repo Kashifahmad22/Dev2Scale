@@ -30,7 +30,7 @@ function LensToggle({
       role="tablist"
       aria-label="Choose a view"
       onKeyDown={(e) => onTabListKeyDown(e, active, (i) => onChange(LENSES[i].id))}
-      className={cn("flex flex-col rounded-md border border-white/20 bg-night p-1 sm:inline-flex sm:flex-row sm:rounded", className)}
+      className={cn("flex flex-col divide-y divide-white/20 overflow-hidden rounded border border-white/20 sm:inline-flex sm:flex-row sm:divide-x sm:divide-y-0", className)}
     >
       {LENSES.map((l) => (
         <button
@@ -43,8 +43,8 @@ function LensToggle({
           tabIndex={l.id === lens ? 0 : -1}
           onClick={() => onChange(l.id)}
           className={cn(
-            "min-h-11 rounded px-4 text-sm font-medium transition-colors duration-200",
-            l.id === lens ? "bg-white text-ink" : "text-white/75 hover:text-white",
+            "min-h-11 px-4 text-sm font-medium transition-colors duration-200",
+            l.id === lens ? "bg-white text-obsidian" : "text-white/75 hover:text-white",
           )}
         >
           {l.label}

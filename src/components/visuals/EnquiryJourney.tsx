@@ -3,7 +3,8 @@
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 import { useEffect, useRef, useState } from "react";
 
-import { Check, MessageCircle, Phone } from "lucide-react";
+import { Check } from "lucide-react";
+import { TranscriptLine } from "@/components/ui/TranscriptLine";
 import { cn } from "@/lib/utils";
 
 /**
@@ -67,7 +68,7 @@ export function EnquiryJourney() {
 
   return (
     <div
-      className="relative overflow-hidden rounded-2xl border border-white/10 bg-night-soft text-white shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]"
+      className="theme-dark relative overflow-hidden rounded border border-line bg-card"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -83,7 +84,7 @@ export function EnquiryJourney() {
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-white/55">
           One enquiry, end to end
         </p>
-        <p className="rounded border border-white/15 px-2 py-0.5 text-xs text-white/60">
+        <p className="text-xs text-white/60">
           Illustration
         </p>
       </div>
@@ -162,14 +163,10 @@ export function EnquiryJourney() {
         aria-labelledby={`journey-tab-${STAGES[active].id}`}
         className="grid gap-0 sm:grid-cols-[1.25fr_1fr]"
       >
-        <div className="relative flex min-h-[22rem] items-center justify-center bg-white/[0.02] p-5 sm:p-6">
-          <div
-            aria-hidden
-            className="grid-paper-dark pointer-events-none absolute inset-0 opacity-50"
-          />
+        <div className="min-h-[22rem] p-5 sm:p-6">
           <div
             key={active}
-            className="relative w-full animate-fade-up [animation-duration:0.5s]"
+            className="animate-fade-up [animation-duration:0.5s]"
           >
             {active === 0 ? <PresenceStage /> : null}
             {active === 1 ? <AutomationStage /> : null}
@@ -237,163 +234,80 @@ export function EnquiryJourney() {
 
 /* --------------------------------- Stages --------------------------------- */
 
-function PresenceStage() {
+/** Every stage is the same flat pane: a title row, then hairline rows. */
+function Stage({ title, note, children }: { title: string; note: string; children: React.ReactNode }) {
   return (
-    <div className="mx-auto w-[15.5rem] overflow-hidden rounded-[1.75rem] border-[5px] border-[#1d2645] bg-canvas text-ink shadow-2xl">
-      <div className="flex items-center justify-between px-4 pb-2 pt-3">
-        <span className="text-xs font-semibold tracking-tight">
-          Lakeside Dental
-        </span>
-        <span className="flex gap-1">
-          <span className="h-1 w-3 rounded-full bg-ink/30" />
-          <span className="h-1 w-3 rounded-full bg-ink/30" />
-        </span>
-      </div>
-      <div className="px-4 pb-3">
-        <p className="font-display text-[1.0625rem] font-semibold leading-[1.1] tracking-tight">
-          Gentle dental care, open till 9 pm.
-        </p>
-        <div className="mt-2.5 flex gap-1.5">
-          <span className="inline-flex h-6 items-center gap-1 rounded bg-accent px-2.5 text-xs font-medium text-white">
-            <Phone size={9} aria-hidden /> Call
-          </span>
-          <span className="inline-flex h-6 items-center gap-1 rounded border border-ink/15 px-2.5 text-xs font-medium">
-            <MessageCircle size={9} aria-hidden /> WhatsApp
-          </span>
-        </div>
-      </div>
-      <div className="mx-3 mb-3 space-y-1.5 rounded-xl border bg-card p-3">
-        <p className="text-xs font-semibold">Book a visit</p>
-        <Field label="Name" value="Riya Mehta" />
-        <Field label="What do you need?" value="Toothache since yesterday" />
-        <div className="flex h-7 items-center justify-center gap-1 rounded-lg bg-success text-xs font-medium text-white">
-          <Check size={10} strokeWidth={3} aria-hidden /> Enquiry sent
-        </div>
-      </div>
+    <div>
+      <p className="flex items-baseline justify-between gap-3 border-b border-line pb-3 text-sm font-semibold text-ink">
+        {title} <span className="text-xs font-normal text-ink-muted">{note}</span>
+      </p>
+      {children}
     </div>
   );
 }
 
-function Field({ label, value }: { label: string; value: string }) {
+function PresenceStage() {
+  const fields = [
+    ["Name", "Riya Mehta"],
+    ["What do you need?", "Toothache since yesterday"],
+  ];
   return (
-    <div className="rounded-md border bg-canvas px-2 py-1">
-      <p className="text-xs text-ink-muted">{label}</p>
-      <p className="text-xs font-medium">{value}</p>
-    </div>
+    <Stage title="Lakeside Dental" note="Website, on a phone">
+      <p className="pt-4 text-2xl font-semibold leading-[1.1] tracking-[-0.03em] text-ink">Gentle dental care, open till 9 pm.</p>
+      <dl className="mt-4 divide-y divide-line border-y border-line">
+        {fields.map(([label, value]) => (
+          <div key={label} className="py-2.5">
+            <dt className="text-xs text-ink-muted">{label}</dt>
+            <dd className="text-sm font-medium text-ink">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-4 inline-flex h-9 items-center gap-2 rounded bg-accent px-4 text-sm font-medium text-white">
+        <Check size={14} strokeWidth={3} aria-hidden /> Enquiry sent
+      </p>
+    </Stage>
   );
 }
 
 function AutomationStage() {
   return (
-    <div className="mx-auto w-full max-w-[19rem] overflow-hidden rounded-xl bg-[#efeae2] text-ink shadow-2xl">
-      <div className="flex items-center gap-2 bg-signal px-3 py-2.5 text-white">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20 text-xs font-semibold">
-          LD
-        </span>
-        <span>
-          <span className="block text-xs font-semibold leading-tight">
-            Lakeside Dental Care
-          </span>
-          <span className="block text-xs text-white/75">
-            Business account
-          </span>
-        </span>
-      </div>
-      <div className="space-y-2 p-3">
-        <Bubble side="out" time="8:40 pm">
-          Hi Riya, thanks for getting in touch with Lakeside Dental. Sorry to
-          hear about the toothache — we have <b>10:30 am</b> or <b>4:15 pm</b>{" "}
-          tomorrow. Which suits you?
-        </Bubble>
-        <Bubble side="in" time="8:52 pm">
-          10:30 please 🙏
-        </Bubble>
-        <Bubble side="out" time="8:52 pm">
-          Booked ✓ See you tomorrow at 10:30 am. We’ll send directions in the
-          morning.
-        </Bubble>
-      </div>
-    </div>
-  );
-}
-
-function Bubble({
-  side,
-  time,
-  children,
-}: {
-  side: "in" | "out";
-  time: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div
-      className={cn("flex", side === "out" ? "justify-start" : "justify-end")}
-    >
-      <div
-        className={cn(
-          "max-w-[85%] rounded-lg px-2.5 py-1.5 text-xs leading-snug shadow-sm",
-          side === "out"
-            ? "rounded-tl-none bg-white"
-            : "rounded-tr-none bg-[#d9fdd3]",
-        )}
-      >
-        {children}
-        <span className="ml-2 inline-block align-bottom text-xs text-ink-muted">
-          {time}
-        </span>
-      </div>
-    </div>
+    <Stage title="WhatsApp" note="Answered automatically">
+      <ol>
+        <TranscriptLine who="Clinic" lead>
+          Hi Riya, sorry to hear about the toothache. We have <b>10:30 am</b> or <b>4:15 pm</b> tomorrow. Which suits you?
+        </TranscriptLine>
+        <TranscriptLine who="Riya">10:30 please 🙏</TranscriptLine>
+        <TranscriptLine who="Clinic" lead>
+          Booked ✓ See you tomorrow at 10:30 am. We’ll send directions in the morning.
+        </TranscriptLine>
+      </ol>
+    </Stage>
   );
 }
 
 function ConversionStage() {
   const columns = [
-    { name: "New", cards: ["Arjun S. · Braces enquiry"] },
-    { name: "Contacted", cards: ["Meera K. · Cleaning"] },
-    { name: "Booked", cards: [] as string[] },
+    { name: "New", card: "Arjun S.", detail: "Braces enquiry" },
+    { name: "Contacted", card: "Meera K.", detail: "Cleaning" },
+    { name: "Booked", card: "Riya Mehta", detail: "Tomorrow, 10:30 am" },
   ];
   return (
-    <div className="mx-auto w-full max-w-[21rem] rounded-xl bg-card p-3 text-ink shadow-2xl">
-      <div className="flex items-center justify-between px-1">
-        <p className="text-xs font-semibold">Patient enquiries</p>
-        <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">
-          CRM · pipeline
-        </p>
-      </div>
-      <div className="mt-2.5 grid grid-cols-3 gap-2">
-        {columns.map((col, i) => (
-          <div key={col.name} className="rounded-lg bg-paper p-1.5">
-            <p className="px-1 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-              {col.name}
-            </p>
-            <div className="mt-1.5 space-y-1.5">
-              {col.cards.map((c) => (
-                <div
-                  key={c}
-                  className="rounded-md border bg-card px-1.5 py-1.5 text-xs leading-tight text-ink-soft"
-                >
-                  {c}
-                </div>
-              ))}
-              {i === 2 ? (
-                <div className="animate-fade-up rounded-md border-2 border-signal bg-signal-soft px-1.5 py-1.5 [animation-delay:250ms]">
-                  <p className="text-xs font-semibold leading-tight">
-                    Riya Mehta
-                  </p>
-                  <p className="mt-0.5 text-xs leading-tight text-ink-soft">
-                    Toothache · Tomorrow 10:30
-                  </p>
-                  <p className="mt-1 inline-flex rounded bg-signal px-1 text-xs font-medium text-white">
-                    Website
-                  </p>
-                </div>
-              ) : null}
-            </div>
-          </div>
+    <Stage title="Patient enquiries" note="Customer list">
+      <ul className="divide-y divide-line">
+        {columns.map((c, i) => (
+          <li key={c.name} className="relative grid grid-cols-[5.5rem_1fr] items-baseline gap-3 py-4">
+            <span className={cn("text-xs font-medium", i === 2 ? "text-ember" : "text-ink-muted")}>{c.name}</span>
+            <span>
+              <span className={cn("block text-sm font-semibold", i === 2 ? "text-ink" : "text-ink-soft")}>{c.card}</span>
+              <span className="block text-xs text-ink-muted">
+                {c.detail}
+                {i === 2 ? " · came from the website" : ""}
+              </span>
+            </span>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </Stage>
   );
 }
 
@@ -405,50 +319,30 @@ function GrowthStage() {
     { name: "Phone calls", width: "36%" },
   ];
   return (
-    <div className="mx-auto w-full max-w-[21rem] rounded-xl bg-card p-4 text-ink shadow-2xl">
-      <div className="flex items-baseline justify-between">
-        <p className="text-xs font-semibold">Bookings by source</p>
-        <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">
-          This month
-        </p>
-      </div>
-      <ul className="mt-3 space-y-2">
+    <Stage title="Bookings by source" note="This month">
+      <ul className="mt-4 space-y-3">
         {sources.map((s) => (
           <li key={s.name}>
             <div className="flex justify-between text-xs text-ink-soft">
               <span>{s.name}</span>
-              {s.highlight ? (
-                <span className="font-medium text-accent">
-                  + Riya’s booking
-                </span>
-              ) : null}
+              {s.highlight ? <span className="font-medium text-signal">+ Riya’s booking</span> : null}
             </div>
-            <div className="mt-1 h-2 rounded-full bg-paper">
-              <div
-                className={cn(
-                  "h-2 rounded-full",
-                  s.highlight ? "bg-accent" : "bg-ink/25",
-                )}
-                style={{ width: s.width }}
-              />
+            <div className="mt-1.5 h-1.5 bg-ink/10">
+              <div className={cn("h-full", s.highlight ? "bg-accent-bright" : "bg-ink/30")} style={{ width: s.width }} />
             </div>
           </li>
         ))}
       </ul>
-      <div className="mt-4 grid grid-cols-2 gap-2 border-t pt-3">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-success">
-            Keep
-          </p>
-          <p className="text-xs leading-tight">Website enquiry form</p>
+      <dl className="mt-5 grid grid-cols-2 divide-x divide-line border-t border-line text-xs">
+        <div className="pt-3">
+          <dt className="font-semibold text-signal">Keep</dt>
+          <dd className="text-ink-soft">Website enquiry form</dd>
         </div>
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-warning">
-            Test next
-          </p>
-          <p className="text-xs leading-tight">New Meta ad creative</p>
+        <div className="pl-4 pt-3">
+          <dt className="font-semibold text-ember">Test next</dt>
+          <dd className="text-ink-soft">New Meta ad creative</dd>
         </div>
-      </div>
-    </div>
+      </dl>
+    </Stage>
   );
 }
