@@ -120,7 +120,7 @@ whom and what to do next without clicking, waiting or decoding anything.
   `ContactFinale`. One process visual (the arc). No other timelines.
 - Stay short: about 5,800px tall at 1440×900 and 550 words including the form. Tags, long
   disclaimers, engagement models and the trust points live on `/work/*`, `/process` and `/about`.
-- Nothing auto-advances and content never waits for motion (entrances start visible). Ambient light on the wires and bridges is
+- Nothing auto-advances and content never waits for motion (entrances start visible). Ambient light on the wires is
   decoration; scroll drives the arc.
 - No sideways-scrolling strips at any width; chips wrap.
 - The hero's three pillars stay inside the first screen on phones and low laptop windows (`short:`

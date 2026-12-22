@@ -257,6 +257,13 @@
       animation-timeline: view();
       animation-range: cover 0% cover 20%;
     }
+    /* Before/after: the stroke draws from the leak to its fix, and back when scrolling up. */
+    .strike {
+      transform-origin: left;
+      animation: strike linear both;
+      animation-timeline: view();
+      animation-range: cover 12% cover 38%;
+    }
   }
 }
 @keyframes rise {
@@ -267,5 +274,10 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+@keyframes strike {
+  from {
+    transform: scaleX(0);
   }
 }

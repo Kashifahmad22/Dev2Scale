@@ -79,7 +79,7 @@ Defined in `src/app/globals.css`:
 | Pattern | Where it is used | Component |
 | --- | --- | --- |
 | Poster type over the glass mark | Home hero | `home/Hero`, `home/HeroStage` |
-| Before/after matrix with bridges | Home | `home/BeforeAfter` |
+| Open list: struck-out problem, one line, large fix (no boxes) | Home | `home/BeforeAfter` |
 | Inputs → core → outcomes | Home | `home/SystemFlow` |
 | Scroll-turned arc of numbered cards | Home process | `home/ArcDial` |
 | Split contact card | Home close | `home/ContactFinale` |
