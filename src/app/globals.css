@@ -224,6 +224,7 @@
     height: 330vh;
   }
   .dial .dial-stage {
+    z-index: 2;
     position: sticky;
     top: 0;
     height: 100svh;
@@ -275,5 +276,60 @@
   }
   .dial .dial-detail {
     display: block;
+  }
+}
+
+/*
+ * The 3D world (components/world). Painted above section backgrounds and below
+ * content: sections must not create a stacking context, and content sits in
+ * Container (z-index 2).
+ */
+.world {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.world[data-live="true"] {
+  opacity: 1;
+}
+.world-poster {
+  transition: opacity 0.6s ease;
+}
+html[data-world="live"] .world-poster {
+  opacity: 0;
+}
+/* A scene with nothing to show as a poster takes no room where 3D can't run. */
+@media (prefers-reduced-motion: reduce) {
+  .world-only {
+    display: none;
+  }
+}
+
+[data-tilt] {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+}
+
+/* Cards swing up into place as they scroll in. Movement only: text is never hidden. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .world-rise {
+      perspective: 1400px;
+    }
+    .world-rise > * {
+      animation: world-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+      transform-origin: 50% 100%;
+    }
+  }
+}
+@keyframes world-rise {
+  from {
+    rotate: x -16deg;
+    translate: 0 48px;
+    scale: 0.93;
   }
 }

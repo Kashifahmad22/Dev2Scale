@@ -5,7 +5,8 @@ import { Button, TextLink } from "@/components/ui/Button";
 import { StatusTag } from "@/components/ui/DeviceFrame";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { gharbeyond, patnaFashion, receptionist, type ProjectSummary, type Shot } from "@/data/work";
+import { WorldSlot } from "@/components/world/WorldSlot";
+import { galleryImages, gharbeyond, patnaFashion, receptionist, type ProjectSummary, type Shot } from "@/data/work";
 
 /**
  * Selected work: two real projects side by side, then the gap the campaign
@@ -16,8 +17,9 @@ import { gharbeyond, patnaFashion, receptionist, type ProjectSummary, type Shot 
 export function SelectedWork() {
   const [, creative] = patnaFashion.creatives;
   return (
-    <Section tone="canvas" id="work" spacing="compact">
+    <Section tone="night" id="work" spacing="compact" className="theme-dark">
       <SectionHeading
+        tone="dark"
         eyebrow="Selected work"
         title="We’ve closed these gaps"
         accent="for real businesses."
@@ -25,7 +27,9 @@ export function SelectedWork() {
         size="compact"
       />
 
-      <div className="grid gap-3 lg:grid-cols-2 lg:gap-6">
+      <WorldSlot scene="gallery" images={galleryImages} className="world-only h-56 sm:h-80 lg:-mt-6 lg:h-[27rem]" />
+
+      <div className="world-rise grid gap-3 lg:grid-cols-2 lg:gap-6">
         <WorkCard project={gharbeyond.summary} shot={gharbeyond.walkthrough[4].shot} cta="See the website">
           <ul className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4 max-sm:hidden">
             {gharbeyond.summary.capabilities.map((c) => (
@@ -74,7 +78,7 @@ function WorkCard({
   children?: React.ReactNode;
 }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors duration-200 hover:border-ink/40">
+    <article data-tilt className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors duration-200 hover:border-ink/40">
       <div className={portrait ? "relative h-44 overflow-hidden bg-night sm:h-72 lg:h-[21rem]" : "relative h-44 overflow-hidden bg-paper sm:h-72 lg:h-[21rem]"}>
         {portrait ? (
           <Image

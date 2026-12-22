@@ -707,3 +707,14 @@ export const workCards: WorkCard[] = [
     link: "Step through the call",
   },
 ];
+
+/** Real screenshots shown on the turning 3D drum (components/world/Gallery). */
+export const storeImages = ["home-desktop", "festive-desktop", "collection-desktop", "product-desktop", "price-desktop", "cart-desktop"].map(psh);
+export const galleryImages = [
+  gb("home-desktop"),
+  psh("home-desktop"),
+  gb("destinations-desktop"),
+  psh("festive-desktop"),
+  gb("packages-desktop"),
+  psh("product-desktop"),
+];

@@ -26,7 +26,7 @@ function Ticks() {
  */
 export function ArcDial() {
   return (
-    <section id="how-we-work" aria-labelledby="how-title" className="dial relative bg-canvas text-ink">
+    <section data-gl="helix" id="how-we-work" aria-labelledby="how-title" className="dial relative bg-canvas text-ink">
       <DialDriver />
       <div className="dial-stage py-8 lg:py-[3.25rem]">
         <Container className="relative z-10 dial:text-center">

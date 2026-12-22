@@ -125,3 +125,17 @@ and a scroll-driven process. Decisions:
   overlapping strokes when outlined.
 - Process steps 2 and 4 are now "Map & Design" and "Launch & Handover" on every page.
 - The Resend, founder-photo and testimonial slots are unchanged and still need real content.
+
+## Site-wide 3D world (22 December 2026)
+
+Founder feedback on the previous release: the 3D logo in the hero was not what was asked for; the
+whole website should be a Three.js experience. Decisions:
+
+- One persistent React Three Fiber scene in the root layout replaces the hero-only canvas. The page
+  describes its scenes in markup (`data-gl`), the world reads the page and blends between them.
+- Canvas between section backgrounds and content, so text stays selectable, indexable HTML.
+- Service-page illustrations moved below the hero to give each service its own 3D scene.
+- Homepage "Selected work" is now dark, so the screenshot drum reads as lit.
+- Phones get the 3D too, loaded on the first scroll or tap to protect the first paint.
+- Rejected: scroll-jacked "fly-through" navigation and text rendered inside WebGL (accessibility,
+  SEO, phones).

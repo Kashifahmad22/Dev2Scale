@@ -43,7 +43,7 @@ export function WorkGrid({ cards }: { cards: WorkCard[] }) {
         {shown.length} {shown.length === 1 ? "project" : "projects"} shown
       </p>
 
-      <ul className="mt-6 grid gap-5 lg:grid-cols-2 lg:gap-6">
+      <ul className="world-rise mt-6 grid gap-5 lg:grid-cols-2 lg:gap-6">
         {shown.map((c) => (
           <Card key={c.project.slug} card={c} wide={shown.length % 2 === 1 && c === shown[0] && shown.length > 1} />
         ))}
@@ -57,6 +57,7 @@ function Card({ card, wide }: { card: WorkCard; wide: boolean }) {
   const prototype = p.status === "prototype";
   return (
     <li
+      data-tilt
       className={cn(
         "group relative flex flex-col overflow-hidden rounded-2xl border bg-card transition-colors duration-200 hover:border-ink/40",
         prototype ? "border-dashed border-ink/35" : "border-line shadow-soft",

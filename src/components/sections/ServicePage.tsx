@@ -19,10 +19,11 @@ import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
 import { engagementModels, engagementTerms, workItems, type EngagementModel } from "@/data/agency";
 import { getService, services, type ServiceContent, type ServiceSlug } from "@/data/services";
 import { BrowserFrame, PhoneFrame, StatusTag } from "@/components/ui/DeviceFrame";
-import { gharbeyond, pshFrameUrl, pshLinkText, pshStore, type ProjectSummary, type Shot } from "@/data/work";
+import { gharbeyond, pshFrameUrl, pshLinkText, pshStore, storeImages, type ProjectSummary, type Shot } from "@/data/work";
 import { primaryCta } from "@/config/site";
 import { pillarStyles } from "@/lib/pillars";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import type { SceneName } from "@/components/world/scenes";
 import { cn } from "@/lib/utils";
 
 /** Which engagement model each service runs on (data/agency.ts). */
@@ -50,6 +51,15 @@ const SCOPE_ACCENT: Record<ServiceSlug, string> = {
   automation: "— step by step.",
   "ai-systems": "— and what each one does.",
   "performance-marketing": "— before and after launch.",
+};
+
+/** The 3D scene that stands for each service in its hero. */
+const SCENE: Record<ServiceContent["slug"], SceneName> = {
+  websites: "page",
+  ecommerce: "gallery",
+  automation: "loop",
+  "ai-systems": "voice",
+  "performance-marketing": "chart",
 };
 
 /** Full service page assembled from data/services.ts. */
@@ -130,7 +140,8 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         ]}
       />
       <PageHero
-        wideAside
+        scene={SCENE[s.slug]}
+        sceneImages={s.slug === "ecommerce" ? storeImages : undefined}
         breadcrumbs={crumbs}
         eyebrow={s.hero.eyebrow}
         title={s.hero.title}

@@ -48,6 +48,7 @@ export default function ProcessPage() {
             {primaryCta.label}
           </Button>
         }
+        scene="steps"
         aside={
           <figure aria-label="Illustration: a project view showing completed steps and a design waiting for the client’s approval">
             <ProjectTracker />

@@ -21,7 +21,7 @@ export function ContactFinale() {
   ].filter(Boolean) as { label: string; href: string; icon: typeof Mail }[];
 
   return (
-    <Section tone="void" id="contact" spacing="compact" aria-labelledby="models-title" className="theme-dark">
+    <Section tone="void" scene="streams" id="contact" spacing="compact" aria-labelledby="models-title" className="theme-dark">
       <Eyebrow tone="dark">Working together</Eyebrow>
       <h2 id="models-title" className="mt-3 text-[clamp(1.75rem,1.35rem+1.6vw,2.625rem)] leading-[1.08] tracking-[-0.035em]">
         Three ways to start. <span className="text-white/65">One team throughout.</span>

@@ -39,7 +39,7 @@ export default function SolutionsPage() {
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero
         tone="night"
-        wideAside
+        scene="loop"
         aside={<EnquiryJourney />}
         breadcrumbs={crumbs}
         eyebrow="Solutions"

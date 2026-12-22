@@ -10,7 +10,7 @@ import { demoMeta } from "@/data/demos";
 export function DemoTeaser() {
   const others = demoMeta.filter((d) => d.id !== "receptionist");
   return (
-    <Section tone="night" id="demos" spacing="compact" className="theme-dark">
+    <Section tone="night" scene="wave" id="demos" spacing="compact" className="theme-dark">
       <SectionHeading
         tone="dark"
         eyebrow="See it working"

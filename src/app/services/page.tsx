@@ -44,6 +44,7 @@ export default function ServicesPage() {
             </Button>
           </>
         }
+        scene="hub"
         aside={<EcosystemDiagram />}
       />
       <Section tone="canvas" spacing="compact">

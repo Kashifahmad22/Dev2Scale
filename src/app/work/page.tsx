@@ -7,7 +7,7 @@ import { TextLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { workCards } from "@/data/work";
+import { galleryImages, workCards } from "@/data/work";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -35,6 +35,8 @@ export default function WorkPage() {
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero
         compact
+        scene="gallery"
+        sceneImages={galleryImages}
         breadcrumbs={crumbs}
         eyebrow="Work"
         title="Real businesses, real work."
