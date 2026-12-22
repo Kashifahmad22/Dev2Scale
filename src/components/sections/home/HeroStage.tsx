@@ -104,16 +104,19 @@ export function HeroStage({ children, className }: { children: React.ReactNode; 
 
   return (
     <div ref={root} aria-hidden data-stage={mode} data-active={active} className={cn("pointer-events-none", className)}>
-      <div className={cn("absolute inset-0 grid place-items-center transition-opacity duration-700", mode === "live" && "opacity-0")}>
-        {children}
+      {/* Behind the headline (sm up) the mark is held at 60%; on phones it stands alone at full strength. */}
+      <div className="absolute inset-0 sm:opacity-60">
+        <div className={cn("absolute inset-0 grid place-items-center transition-opacity duration-700", mode === "live" && "opacity-0")}>
+          {children}
+        </div>
+        {mode !== "poster" ? (
+          <SceneBoundary onError={() => setMode("poster")}>
+            <div className={cn("absolute inset-0 transition-opacity duration-700", mode === "live" ? "opacity-100" : "opacity-0")}>
+              <MarkScene active={active} onReady={() => setMode("live")} onLost={() => setMode("poster")} />
+            </div>
+          </SceneBoundary>
+        ) : null}
       </div>
-      {mode !== "poster" ? (
-        <SceneBoundary onError={() => setMode("poster")}>
-          <div className={cn("absolute inset-0 transition-opacity duration-700", mode === "live" ? "opacity-100" : "opacity-0")}>
-            <MarkScene active={active} onReady={() => setMode("live")} onLost={() => setMode("poster")} />
-          </div>
-        </SceneBoundary>
-      ) : null}
     </div>
   );
 }
