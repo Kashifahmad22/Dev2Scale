@@ -18,7 +18,7 @@ const FIELDS = [
 
 export function CallConsole({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cn("theme-dark overflow-hidden rounded border border-line bg-card", className)}>
+    <div aria-hidden className={cn("overflow-hidden rounded border border-line bg-card", className)}>
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
         <p className="flex items-center gap-2.5 text-xs font-medium">
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-signal text-white">

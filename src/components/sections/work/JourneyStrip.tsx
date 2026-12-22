@@ -9,14 +9,11 @@ import { cn } from "@/lib/utils";
  */
 export function JourneyStrip({
   lit,
-  tone = "light",
   className,
 }: {
   lit: readonly string[];
-  tone?: "light" | "dark";
   className?: string;
 }) {
-  const dark = tone === "dark";
   const last = touchpoints.length - 1;
   return (
     <div className={className}>
@@ -31,26 +28,20 @@ export function JourneyStrip({
                 <span
                   className={cn(
                     "absolute left-1/2 top-[4.5px] h-px w-full",
-                    joined ? (dark ? "bg-signal-bright" : "bg-accent") : dark ? "bg-white/15" : "bg-ink/15",
+                    joined ? "bg-signal-bright" : "bg-ink/15",
                   )}
                 />
               ) : null}
               <span
                 className={cn(
                   "relative h-2.5 w-2.5 rounded-full border",
-                  on
-                    ? dark
-                      ? "border-signal-bright bg-signal-bright"
-                      : "border-accent bg-accent"
-                    : dark
-                      ? "border-white/30 bg-night"
-                      : "border-ink/25 bg-canvas",
+                  on ? "border-signal-bright bg-signal-bright" : "border-ink/30 bg-void",
                 )}
               />
               <span
                 className={cn(
-                  "mt-2 px-0.5 text-center font-mono text-xs font-medium uppercase leading-tight tracking-[0.04em] max-[359px]:px-0 max-[359px]:text-xs max-[359px]:tracking-normal",
-                  on ? (dark ? "text-white" : "text-ink") : dark ? "text-white/70" : "text-ink-muted",
+                  "mt-2 px-0.5 text-center text-xs font-medium leading-tight tracking-tight max-sm:px-0 sm:font-mono sm:uppercase sm:tracking-[0.04em]",
+                  on ? "text-ink" : "text-ink-muted",
                   !on && "max-sm:invisible",
                 )}
               >

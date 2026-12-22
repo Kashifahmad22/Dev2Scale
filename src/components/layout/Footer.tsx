@@ -28,11 +28,11 @@ export function Footer() {
     contact.calendly && { label: "Book a call", href: contact.calendly },
   ].filter(Boolean) as { label: string; href: string }[];
 
-  const linkClass = "inline-block py-1.5 text-[0.9375rem] text-white/70 transition-colors hover:text-white";
+  const linkClass = "inline-flex min-h-11 items-center text-[0.9375rem] lg:min-h-0 lg:py-1.5 text-white/70 transition-colors hover:text-white";
 
   return (
     <footer className="border-t border-line-dark bg-void text-white/70">
-      <Container className="py-7 lg:py-12">
+      <Container className="py-7 lg:py-9">
         <div className="grid grid-cols-2 gap-x-8 gap-y-5 lg:grid-cols-12">
           <div className="col-span-2 lg:col-span-4">
             <Logo tone="inverse" />
@@ -97,7 +97,7 @@ export function Footer() {
           <ul className="flex gap-6">
             {footerContent.legal.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="inline-block py-1.5 transition-colors hover:text-white">
+                <Link href={link.href} className="inline-flex min-h-11 items-center transition-colors lg:min-h-0 lg:py-1.5 hover:text-white">
                   {link.label}
                 </Link>
               </li>

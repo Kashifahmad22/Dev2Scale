@@ -133,25 +133,17 @@ export function EvidenceShot({ shot, className, sizes = "100vw" }: { shot: Shot;
 /** Client work vs. prototype — the distinction is always visible. */
 export function StatusTag({
   status,
-  tone = "light",
   className,
 }: {
   status: "client-project" | "prototype";
-  tone?: "light" | "dark";
   className?: string;
 }) {
   const proto = status === "prototype";
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded border px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.12em]",
-        tone === "dark"
-          ? proto
-            ? "border-white/25 text-white/70"
-            : "border-signal-bright/40 text-signal-bright"
-          : proto
-            ? "border-dashed border-ink/30 text-ink-soft"
-            : "border-accent/30 bg-accent-soft text-accent",
+        "inline-flex items-center gap-2 rounded border px-2 py-1 font-mono text-xs font-medium uppercase tracking-[0.04em] sm:px-3 sm:tracking-[0.12em]",
+        proto ? "border-dashed border-ink/30 text-ink-soft" : "border-signal-bright/40 text-signal-bright",
         className,
       )}
     >

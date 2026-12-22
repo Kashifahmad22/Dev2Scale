@@ -68,7 +68,7 @@ export function EnquiryJourney() {
 
   return (
     <div
-      className="theme-dark relative overflow-hidden rounded border border-line bg-card"
+      className="relative overflow-hidden rounded border border-line bg-card"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}

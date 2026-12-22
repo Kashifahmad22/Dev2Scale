@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Github, Linkedin, Twitter } from "lucide-react";
 import { founder, founderMonogram } from "@/data/founder";
+import { TextLink } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 /**
@@ -8,11 +9,7 @@ import { cn } from "@/lib/utils";
  * Before a photo is set it draws a monogram inside a blueprint frame (corner
  * marks, 4:5 construction lines), so the slot reads as designed, not missing.
  */
-export function FounderPortraitCard({ compact = false, className }: {
-  /** Portrait beside the text instead of above it. */
-  compact?: boolean;
-  className?: string;
-}) {
+export function FounderPortraitCard({ className }: { className?: string }) {
   const { name, role, portrait, statement, links } = founder;
   const socials = [
     { href: links.linkedin, icon: Linkedin, label: "LinkedIn" },
@@ -21,8 +18,8 @@ export function FounderPortraitCard({ compact = false, className }: {
   ].filter((s) => s.href);
 
   return (
-    <figure className={cn("overflow-hidden rounded-2xl border border-ink/10 bg-card shadow-soft", compact && "flex", className)}>
-      <div className={cn("relative overflow-hidden bg-night", compact ? "aspect-square w-[32%] flex-none lg:aspect-[4/5] lg:w-[42%]" : "aspect-[4/5] max-h-[26rem] w-full")}>
+    <figure className={cn("overflow-hidden rounded-2xl border border-ink/10 bg-card shadow-soft", className)}>
+      <div className="relative aspect-[4/5] max-h-[26rem] w-full overflow-hidden bg-night">
         {portrait ? (
           <Image
             src={portrait}
@@ -35,7 +32,7 @@ export function FounderPortraitCard({ compact = false, className }: {
           <Blueprint />
         )}
       </div>
-      <figcaption className={cn("p-5 sm:p-6", compact && "self-center p-4")}>
+      <figcaption className="p-5 sm:p-6">
         <p className="font-display text-xl font-semibold tracking-[-0.015em] text-ink">{name || role}</p>
         {name ? <p className="mt-0.5 text-sm text-ink-muted">{role}</p> : null}
         <p className="mt-2 text-support text-ink-soft">{statement}</p>
@@ -57,6 +54,36 @@ export function FounderPortraitCard({ compact = false, className }: {
         ) : null}
       </figcaption>
     </figure>
+  );
+}
+
+/** One line on the homepage: portrait (or monogram), role, promise, and where to read more. */
+export function FounderSnapshot() {
+  const { name, role, portrait, statement } = founder;
+  return (
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <div className="relative grid h-16 w-16 flex-none place-items-center overflow-hidden rounded-full border border-strong bg-card">
+        {portrait ? (
+          <Image src={portrait} alt={name ? `${name}, ${role}` : role} fill sizes="64px" className="object-cover" />
+        ) : (
+          <span aria-hidden className="font-display font-semibold tracking-[-0.03em] text-ink">
+            {founderMonogram}
+          </span>
+        )}
+      </div>
+      <div className="min-w-0 flex-1 basis-60">
+        <p className="font-semibold text-ink">{name ? `${name} · ${role}` : role}</p>
+        <p className="text-support text-ink-soft">{statement}</p>
+      </div>
+      <p className="flex flex-wrap items-center gap-x-6 text-support">
+        <TextLink href="/process#engagement" className="min-h-11">
+          Three ways to work with us
+        </TextLink>
+        <TextLink href="/about" className="min-h-11">
+          About us
+        </TextLink>
+      </p>
+    </div>
   );
 }
 

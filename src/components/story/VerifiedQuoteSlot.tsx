@@ -8,12 +8,12 @@ import { cn } from "@/lib/utils";
  * nothing until one exists: no empty gap, no placeholder. Pass `href` to show
  * only the quotes for one case study.
  */
-export function VerifiedQuoteSlot({ href, tone = "canvas" }: { href?: string; tone?: "paper" | "canvas" }) {
+export function VerifiedQuoteSlot({ href }: { href?: string }) {
   const quotes = href ? publishedTestimonials.filter((t) => t.href === href) : publishedTestimonials;
   if (quotes.length === 0) return null;
 
   return (
-    <section aria-label="Client feedback" className={cn("py-section-tight", tone === "paper" ? "bg-paper" : "bg-canvas")}>
+    <section aria-label="Client feedback" className="py-section-tight">
       <Container>
         <div className={cn("grid gap-x-12 gap-y-10", quotes.length > 1 && "lg:grid-cols-2")}>
           {quotes.map((t) => (

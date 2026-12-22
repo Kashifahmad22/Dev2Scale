@@ -66,7 +66,7 @@ export function Logo({
     <Link
       href="/"
       aria-label={`${siteConfig.name} — home`}
-      className={cn("inline-flex items-center rounded-md", className)}
+      className={cn("tap inline-flex items-center rounded-md", className)}
     >
       {content}
     </Link>

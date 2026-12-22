@@ -13,11 +13,14 @@ it out.
 ## What moves on the homepage
 | Piece | Driver | Fallback |
 | --- | --- | --- |
-| Glass mark (`home/HeroStage` → `visuals/MarkScene`) | slow float, pointer tilt, pieces ease up to 10% apart; fades out over the first 60% of the hero’s scroll | `MarkPoster` SVG: under 768px, reduced motion, data saver, software GPUs, lost context, any error |
+| Glass mark (`home/HeroStage` → `visuals/MarkScene`) | breathing float, damped pointer tilt, about 8% depth drift with scroll, 56 motes; dims as the hero leaves | `MarkPoster` SVG: reduced motion, no WebGL, lost context, any error |
 | Bridges and wires (`BeforeAfter`, `SystemFlow`) | ambient CSS loop; hover brightens one line | static lines under reduced motion |
 | Process arc (`home/ArcDial`, `.dial` in globals.css) | scroll position, forwards and back | numbered list: phones, low windows, reduced motion, no JS |
 
-- Content never waits for motion: no scroll entrances, no autoplaying steps, no play/pause controls.
+| Entrances (`.rise` in globals.css, on `ui/Reveal` and cards) | CSS `animation-timeline: view()`, 32px and from 80% opacity, so text never drops below AA | static where unsupported, or with reduced motion |
+
+- Content never waits for motion: entrances start visible, run without JavaScript, and nothing autoplays.
+- `.rise` owns `transform` and `opacity`. Hover lift on the same element uses the `translate` property.
 - The arc uses native scrolling with a sticky stage. Never intercept the wheel.
 
 ### WebGL rules
@@ -27,8 +30,8 @@ it out.
 1. Load after `window.load` through `next/dynamic` with `ssr: false`. The headline is HTML at full
    opacity and the poster is in the server response.
 2. Procedural geometry from `lib/mark.ts` only. No model or HDR downloads, no post-processing.
-3. `dpr` capped at 1.5, render loop and scroll listener off once the mark has faded or the hero is off screen, delta clamped, everything disposed.
-4. Test with software rendering refused (the default in CI) *and* with it forced on.
+3. `dpr` capped at 1.5, render loop and scroll listener off once the hero is off screen; `SteadyFrames` lowers the resolution when frames run slow, delta clamped, everything disposed.
+4. Test with a software GPU (the CI default) and with WebGL unavailable.
 
 ## Verbs for the other pages
 | Verb | Means | Where |
@@ -37,7 +40,7 @@ it out.
 | **Play** | a short sequence that shows progress, can be paused and stops at the end | demos, solutions hero illustration |
 | **Respond** | hover/focus feedback, 150–300ms | buttons, links, cards |
 
-Everything else is still. `ui/Reveal` wrappers are static markup.
+Everything else is still.
 
 ## Implementation
 1. **CSS first.** Tailwind transitions and the keyframes in `tailwind.config.ts`. `framer-motion` is

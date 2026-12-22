@@ -1,7 +1,6 @@
-/**
- * Layout wrappers for lists and blocks. They render static markup: section
- * content never fades or rises in (see the motion-system skill).
- */
+import { cn } from "@/lib/utils";
+
+/** A block that drifts up gently as it scrolls in (`.rise` in globals.css). No client JS. */
 export function Reveal({
   children,
   className,
@@ -11,9 +10,10 @@ export function Reveal({
   className?: string;
   as?: "div" | "li" | "article";
 }) {
-  return <Tag className={className}>{children}</Tag>;
+  return <Tag className={cn("rise", className)}>{children}</Tag>;
 }
 
+/** Plain wrapper for a list of RevealItems. */
 export function RevealGroup({
   children,
   className,

@@ -28,18 +28,18 @@ export function CaseHero({
   visual: React.ReactNode;
 }) {
   return (
-    <section className="theme-dark relative overflow-hidden bg-void pb-12 pt-[calc(var(--header-height)+2rem)] lg:pb-16">
+    <section className="relative overflow-hidden bg-void pb-12 pt-[calc(var(--header-height)+2rem)] lg:pb-16">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(38%_60%_at_0%_100%,rgba(250,90,30,0.16),transparent_70%),radial-gradient(45%_60%_at_100%_0%,rgba(7,87,242,0.24),transparent_70%)]"
       />
       <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
       <Container className="relative">
-        <Breadcrumbs items={crumbs} tone="dark" />
+        <Breadcrumbs items={crumbs} />
         <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-6">
             <div className="flex flex-wrap items-center gap-3">
-              <StatusTag status={summary.status} tone="dark" />
+              <StatusTag status={summary.status} />
               {badge ? (
                 <span className="rounded border border-ember/40 px-3 py-1 text-xs font-medium text-ember">{badge}</span>
               ) : null}

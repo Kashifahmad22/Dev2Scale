@@ -24,7 +24,7 @@ const DECISIONS = [
 /** `bare` drops the built-in label when the caller adds its own caption. */
 export function CampaignBoard({ className, bare = false }: { className?: string; bare?: boolean }) {
   return (
-    <div aria-hidden className={cn("theme-dark", FRAME, className)}>
+    <div aria-hidden className={cn(FRAME, className)}>
       <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
         <p className="text-sm font-medium text-ink">Studio Arc · Festive campaign</p>
         <p className="text-xs text-ink-muted">Weekly review</p>

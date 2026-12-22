@@ -41,7 +41,7 @@ export function CallReplay({
   };
 
   return (
-    <div className="theme-dark overflow-hidden rounded border border-white/10 bg-card">
+    <div className="overflow-hidden rounded border border-white/10 bg-card">
       {/* Call header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-6">
         <div className="flex items-center gap-3">

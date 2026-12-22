@@ -47,7 +47,7 @@ export function ScreenGallery({ steps, url, source, id }: { steps: WalkthroughSt
               onClick={() => setActive(i)}
               className={cn(
                 "inline-flex min-h-11 flex-none items-center gap-2 rounded border px-4 text-sm font-medium capitalize transition-colors duration-200",
-                on ? "border-ink bg-ink text-white" : "border-strong text-ink-soft hover:border-ink hover:text-ink",
+                on ? "border-ink bg-ink text-obsidian" : "border-strong text-ink-soft hover:border-ink hover:text-ink",
               )}
             >
               <span className={cn("font-mono text-xs", on ? "text-white/70" : "text-ink-muted")}>{i + 1}</span>

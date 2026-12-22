@@ -1,7 +1,7 @@
 import { ArrowRight, Check } from "lucide-react";
 import { TextLink } from "@/components/ui/Button";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { Section, type SectionTone } from "@/components/ui/Section";
+import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pillars } from "@/data/agency";
 import { pillarStyles } from "@/lib/pillars";
@@ -15,7 +15,7 @@ const BAR = { build: "bg-accent", automate: "bg-signal", grow: "bg-ember-bright"
  * links sit at the foot of each column; the full service list follows in
  * its own section.
  */
-export function PillarsTriptych({ className, surface = "canvas" }: { className?: string; surface?: "canvas" | "paper" }) {
+export function PillarsTriptych({ className }: { className?: string }) {
   return (
     <RevealGroup as="ol" className={cn("grid border-y border-ink/15 lg:grid-cols-3", className)}>
       {pillars.map((pillar, i) => {
@@ -36,7 +36,7 @@ export function PillarsTriptych({ className, surface = "canvas" }: { className?:
             {i < pillars.length - 1 ? (
               <span
                 aria-hidden
-                className={cn("absolute -right-[1.0625rem] top-9 z-10 hidden h-[2.125rem] w-[2.125rem] items-center justify-center rounded-full border border-ink/15 text-ink lg:flex", surface === "paper" ? "bg-paper" : "bg-canvas")}
+                className="absolute -right-[1.0625rem] top-9 z-10 hidden h-[2.125rem] w-[2.125rem] items-center justify-center rounded-full border border-ink/15 bg-card text-ink lg:flex"
               >
                 <ArrowRight size={15} />
               </span>
@@ -72,9 +72,9 @@ export function PillarsTriptych({ className, surface = "canvas" }: { className?:
   );
 }
 
-export function Pillars({ tone = "canvas" }: { tone?: SectionTone }) {
+export function Pillars() {
   return (
-    <Section tone={tone} spacing="compact" id="approach">
+    <Section spacing="compact" id="approach">
       <SectionHeading
         index="02"
         eyebrow="Build → Automate → Grow"
@@ -83,7 +83,7 @@ export function Pillars({ tone = "canvas" }: { tone?: SectionTone }) {
         size="compact"
         description="Each layer is useful on its own. Connected, they make sure the attention you pay for becomes enquiries, the enquiries get answered, and you can see what’s working."
       />
-      <PillarsTriptych surface={tone === "paper" ? "paper" : "canvas"} />
+      <PillarsTriptych />
     </Section>
   );
 }

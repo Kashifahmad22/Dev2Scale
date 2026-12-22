@@ -56,3 +56,9 @@ Cross-browser
 
 ## Reporting
 Record widths tested, pages, issues found and fixed in `DEV2SCALE_FINAL_QA_REPORT.md`.
+
+## Touch rules
+- Every link or control needs a 44px hit area on touch screens. Buttons use `min-h-11`; small inline
+  links use the `.tap` class (globals.css), which adds the area without moving the layout.
+- Form fields stay at 16px or larger below `sm`, or iPhones zoom the page on focus.
+- Also check landscape phones (844×390) and small phones (320×568).

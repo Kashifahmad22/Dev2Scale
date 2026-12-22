@@ -54,7 +54,7 @@ export default function ContactPage() {
         accent="your project."
         intro="Tell us what you want to build, automate or grow. A short message is enough — we’ll come back with questions or a time to talk. The first consultation is free and there’s no obligation."
       />
-      <Section tone="paper" spacing="compact">
+      <Section spacing="compact">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7 lg:order-2">
             <ContactForm channels={directChannels()} />
@@ -118,7 +118,7 @@ export default function ContactPage() {
           </aside>
         </div>
       </Section>
-      <FAQSection items={contactFaqs} title="Before you write to us." tone="canvas" withSchema={false} />
+      <FAQSection items={contactFaqs} title="Before you write to us." withSchema={false} />
     </main>
   );
 }

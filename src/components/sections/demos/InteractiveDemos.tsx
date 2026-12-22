@@ -12,7 +12,7 @@ import { FollowUpDemo } from "@/components/sections/demos/FollowUpDemo";
 import { CrmDemo } from "@/components/sections/demos/CrmDemo";
 import { cn } from "@/lib/utils";
 
-const WIDGETS: Record<DemoId, () => JSX.Element> = {
+const WIDGETS: Record<DemoId, React.ComponentType> = {
   receptionist: ReceptionistDemo,
   whatsapp: WhatsAppDemo,
   "follow-up": FollowUpDemo,
@@ -26,11 +26,9 @@ const WIDGETS: Record<DemoId, () => JSX.Element> = {
  */
 export function InteractiveDemos({
   ids,
-  tone = "dark",
   lens = false,
 }: {
   ids?: DemoId[];
-  tone?: "dark" | "light";
   lens?: boolean;
 }) {
   const list = ids ? demoMeta.filter((d) => ids.includes(d.id)) : demoMeta;
@@ -38,7 +36,6 @@ export function InteractiveDemos({
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const meta = list.find((d) => d.id === active) ?? list[0];
   const Widget = WIDGETS[meta.id];
-  const dark = tone === "dark";
 
   useEffect(() => {
     const wanted = demoMeta.find((d) => d.id === new URLSearchParams(window.location.search).get("demo"));
@@ -80,14 +77,8 @@ export function InteractiveDemos({
                 onClick={() => setActive(d.id)}
                 onKeyDown={(e) => onKeyDown(e, i)}
                 className={cn(
-                  "flex flex-none items-center gap-2 rounded border px-4 py-2.5 text-sm font-medium transition-colors",
-                  dark
-                    ? selected
-                      ? "border-white bg-white text-ink"
-                      : "border-white/20 text-white/70 hover:border-white/50 hover:text-white"
-                    : selected
-                      ? "border-ink bg-ink text-white"
-                      : "border-strong text-ink-soft hover:border-ink hover:text-ink",
+                  "flex flex-none items-center gap-2 rounded border min-h-11 px-4 py-2.5 text-sm font-medium transition-colors",
+                  selected ? "border-ink bg-ink text-obsidian" : "border-strong text-ink-soft hover:border-ink hover:text-ink",
                 )}
               >
                 <span className="font-mono text-xs opacity-80">{String(i + 1).padStart(2, "0")}</span>
@@ -105,10 +96,10 @@ export function InteractiveDemos({
         className={cn("grid gap-8 lg:grid-cols-12 lg:gap-12", list.length > 1 && "mt-8")}
       >
         <div className="min-w-0 lg:col-span-4">
-          <h3 className={cn("text-display-sm", dark ? "text-white" : "text-ink")}>{meta.title}</h3>
-          <p className={cn("mt-4 text-support", dark ? "text-white/70" : "text-ink-soft")}>{meta.summary}</p>
+          <h3 className="text-display-sm text-ink">{meta.title}</h3>
+          <p className="mt-4 text-support text-ink-soft">{meta.summary}</p>
           <div className="mt-6">
-            <TextLink href={meta.serviceHref} tone={dark ? "light" : "accent"}>
+            <TextLink href={meta.serviceHref}>
               How we build this · {meta.serviceLabel}
             </TextLink>
           </div>

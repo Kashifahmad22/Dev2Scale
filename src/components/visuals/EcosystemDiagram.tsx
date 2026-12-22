@@ -29,7 +29,7 @@ export function EcosystemDiagram() {
               <p className="text-sm text-white/75">{s.job}</p>
               <p className="flex flex-wrap gap-x-5">
                 {s.services.map((l) => (
-                  <Link key={l.href} href={l.href} className="inline-flex min-h-8 items-center gap-1 font-display text-lg font-semibold tracking-[-0.015em] hover:text-signal-bright">
+                  <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center lg:min-h-8 gap-1 font-display text-lg font-semibold tracking-[-0.015em] hover:text-signal-bright">
                     {l.label} <ArrowUpRight size={14} aria-hidden className="text-white/60" />
                   </Link>
                 ))}

@@ -35,7 +35,7 @@ export function FinalCTA({
       />
       <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_80%_at_20%_20%,black,transparent_80%)]" />
       <Container className="relative">
-        <Eyebrow tone="dark">{finalCtaContent.eyebrow}</Eyebrow>
+        <Eyebrow>{finalCtaContent.eyebrow}</Eyebrow>
         <h2 id="final-cta-title" className="mt-6 max-w-[22ch] text-display-lg font-bold text-white">
           {title} <span className="text-white/65">{accent}</span>
         </h2>

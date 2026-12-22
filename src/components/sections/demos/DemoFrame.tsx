@@ -21,7 +21,7 @@ export function DemoFrame({
   className?: string;
 }) {
   return (
-    <div className={cn("theme-dark overflow-hidden rounded border border-line bg-card text-ink", className)}>
+    <div className={cn("overflow-hidden rounded border border-line bg-card text-ink", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3 sm:px-5">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-ink">{title}</p>

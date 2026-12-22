@@ -12,7 +12,7 @@ const STATUS = ["done", "done", "current", "next", "next"] as const;
 
 export function ProjectTracker({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cn("theme-dark overflow-hidden rounded border border-line bg-card", className)}>
+    <div aria-hidden className={cn("overflow-hidden rounded border border-line bg-card", className)}>
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <p className="text-[0.8125rem] font-medium text-ink">Lakeside Dental · New website</p>
         <p className="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">Project view</p>

@@ -22,7 +22,7 @@ or choosing between layout options.
    bordered card only when the content is a discrete, comparable object (a package, a demo).
 
 ## Art direction (read first)
-**Obsidian and cool white, lit by the logo.** Ember is what leaks or needs attention; electric blue
+**One obsidian theme, lit by the logo; no light sections.** Ember is what leaks or needs attention; electric blue
 is what we engineer and what it returns. Tokens, geometry and the homepage's seven sections are in
 `CLAUDE.md` → Design system. Avoid the default eyebrow + heading + paragraph + three cards + CTA unit.
 

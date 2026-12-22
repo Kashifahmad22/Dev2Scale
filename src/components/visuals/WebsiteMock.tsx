@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  */
 export function WebsiteMock({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cn("theme-dark", FRAME, className)}>
+    <div aria-hidden className={cn(FRAME, className)}>
       <FrameBar url="lakesidedental.in" />
       <div className="grid sm:grid-cols-[minmax(0,1fr)_11.5rem]">
         <div className="flex flex-col">

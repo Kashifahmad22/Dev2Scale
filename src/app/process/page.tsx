@@ -55,11 +55,11 @@ export default function ProcessPage() {
           </figure>
         }
       />
-      <Section tone="canvas" spacing="compact">
+      <Section spacing="compact">
         <SectionHeading size="compact" index="01" eyebrow="The process" title="Discover → Design → Build →" accent="Launch → Optimize." />
         <ProcessSteps />
       </Section>
-      <Section tone="paper" spacing="compact">
+      <Section spacing="compact">
         <SectionHeading size="compact" index="02" eyebrow="What you can count on" title="Commitments that" accent="protect you." />
         <ol className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
           {commitments.map((c, i) => (
@@ -71,7 +71,7 @@ export default function ProcessPage() {
           ))}
         </ol>
       </Section>
-      <Section tone="canvas" spacing="compact" id="ownership">
+      <Section spacing="compact" id="ownership">
         <SectionHeading
           size="compact"
           index="03"
@@ -82,11 +82,11 @@ export default function ProcessPage() {
         />
         <OwnershipTable />
       </Section>
-      <Section tone="paper" spacing="compact" id="engagement">
+      <Section spacing="compact" id="engagement">
         <SectionHeading size="compact" index="04" eyebrow="How we engage" title="Three ways to work with us." accent="Scope and investment in writing." />
         <EngagementModels />
       </Section>
-      <FAQSection items={processFaqs} index="05" title="Questions about working together." tone="canvas" />
+      <FAQSection items={processFaqs} index="05" title="Questions about working together." />
       <FinalCTA />
     </main>
   );

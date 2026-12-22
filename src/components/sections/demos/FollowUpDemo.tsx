@@ -19,7 +19,7 @@ export function FollowUpDemo() {
             <label
               key={opt.label}
               className={cn(
-                "relative flex min-h-12 cursor-pointer items-center justify-center px-2 text-center text-sm font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-inset has-[:focus-visible]:ring-accent",
+                "relative flex min-h-12 cursor-pointer items-center justify-center text-balance px-1.5 sm:px-2 text-center text-sm font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-inset has-[:focus-visible]:ring-accent",
                 choice === i ? "text-ink after:bg-ember-bright" : "text-ink-soft hover:text-ink",
               )}
             >

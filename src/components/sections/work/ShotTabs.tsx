@@ -44,7 +44,7 @@ export function ShotTabs({
             className={cn(
               "min-h-11 flex-none rounded border px-4 text-sm font-medium transition-colors duration-200",
               i === active
-                ? "border-ink bg-ink text-white"
+                ? "border-ink bg-ink text-obsidian"
                 : "border-strong text-ink-soft hover:border-ink hover:text-ink",
             )}
           >

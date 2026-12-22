@@ -54,7 +54,7 @@ export function CrmDemo() {
                 value={values[key]}
                 onChange={(e) => setValues({ ...values, [key]: e.target.value })}
                 disabled={phase === "running"}
-                className="field h-10 text-sm"
+                className="field h-11 sm:h-10 sm:text-sm"
               />
             </label>
           ))}
@@ -64,7 +64,7 @@ export function CrmDemo() {
               value={values.interest}
               onChange={(e) => setValues({ ...values, interest: e.target.value })}
               disabled={phase === "running"}
-              className="field h-10 text-sm"
+              className="field h-11 sm:h-10 sm:text-sm"
             >
               {crmDemo.interests.map((i) => (
                 <option key={i}>{i}</option>
@@ -78,7 +78,7 @@ export function CrmDemo() {
               onChange={(e) => setValues({ ...values, message: e.target.value })}
               disabled={phase === "running"}
               rows={2}
-              className="field py-2 text-sm"
+              className="field py-2 sm:text-sm"
             />
           </label>
           <div className="flex gap-2 pt-1">

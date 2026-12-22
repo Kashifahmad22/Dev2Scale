@@ -42,14 +42,14 @@ export default function WorkPage() {
         intro="A travel agency’s website, a saree store and the festive campaign we ran for its owner’s menswear showroom, the calls that campaign produced, and a prototype we’re open about being a prototype. Each one closes a different gap in the same customer journey."
       />
 
-      <Section tone="paper" spacing="compact" id="projects">
+      <Section spacing="compact" id="projects">
         <WorkGrid cards={workCards} />
       </Section>
 
       <ClientLogoStripSlot />
       <VerifiedQuoteSlot />
 
-      <Section tone="canvas" spacing="compact">
+      <Section spacing="compact">
         <SectionHeading
           size="compact"
           eyebrow="How we present work"

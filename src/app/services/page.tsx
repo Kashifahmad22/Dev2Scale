@@ -46,7 +46,7 @@ export default function ServicesPage() {
         }
         aside={<EcosystemDiagram />}
       />
-      <Section tone="canvas" spacing="compact">
+      <Section spacing="compact">
         <SectionHeading
           size="compact"
           index="01"
@@ -57,8 +57,8 @@ export default function ServicesPage() {
         />
         <ServicesIndex headingLevel="h3" />
       </Section>
-      <Pillars tone="paper" />
-      <Section tone="canvas" spacing="compact">
+      <Pillars />
+      <Section spacing="compact">
         <div className="flex flex-col gap-2 lg:flex-row lg:items-baseline lg:gap-10">
           <h2 className="title-item flex-none text-ink">Tools we build with</h2>
           <p className="text-support text-ink-soft">

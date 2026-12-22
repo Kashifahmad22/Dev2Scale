@@ -73,25 +73,24 @@ src/lib/            seo.ts, schema.ts, contact.ts, utils.ts
 
 ## Design system
 
-"Obsidian and cool white, lit by the logo" (founder decision, December 2026). About 90% neutral;
-colour comes only from the logo and carries meaning everywhere:
+"One obsidian theme, lit by the logo" (founder decision, December 2026). **The whole site is dark:
+there is no light theme and no light section.** About 90% neutral; colour comes only from the logo:
 
 - **Ember** (`#FFA81F → #FA5A1E`): the spark, leaks and problems, attention, the active step.
 - **Electric blue** (`#1C93FF → #0757F2`): engineered systems, automation, clarity, results.
 
-Surface and text tokens are CSS variables in `src/app/globals.css`, read by `tailwind.config.ts`.
-Wrap a block in `theme-dark` (or `theme-light` inside it) and `bg-card`, `text-ink`, `border-line`
-and the rest flip. Use token classes, never raw hex in components (mock UI excepted).
+Tokens are CSS variables in `src/app/globals.css`, read by `tailwind.config.ts`. Use token classes,
+never raw hex in components (mock UI excepted).
 
-| Token | Light / dark | Use |
+| Token | Value | Use |
 | --- | --- | --- |
-| `canvas` / `paper` / `card` | `#F6F8FC` `#EDF1F8` `#FFFFFF` / `#070B18` `#111A30` `#0D1426` | themed surfaces |
-| `ink` / `ink-soft` / `ink-muted` | `#070D1F` `#3B475C` `#475569` / `#F8FAFC` `#CBD5E1` `#94A3B8` | themed text |
-| `void` / `night` / `night-soft` | `#03050C` / `#070B18` / `#0D1426` | fixed dark bands: heroes, contact, footer / alternates / cards |
-| `obsidian` | `#070D1F` | text on white or ember, whatever the theme |
-| `accent` (`-bright`) | `#0757F2` (`#1C93FF` on dark) | actions, **Build** |
-| `signal` (`-bright`) | `#0A66C2` (`#6DB8FF` on dark) | **Automate**, a lighter step of the same blue |
-| `ember` (`-bright`) | `#B93C0A` text on light (`#FA5A1E` fills, dark) | **Grow**, problems, attention |
+| `void` / `night` | `#03050C` / `#070B18` | the two grounds; `main > section` alternates them in globals.css, so sections take no tone prop |
+| `card` (`night-soft`) | `#0D1426` | every card, demo and form surface, with a `border-line` hairline (white 10%) |
+| `ink` / `ink-soft` / `ink-muted` | `#F8FAFC` `#CBD5E1` `#94A3B8` | text |
+| `obsidian` | `#070D1F` | text on white or ember |
+| `bg-accent` / `text-accent` | `#0757F2` / `#6DB8FF` | actions, **Build** (text utilities use the readable step) |
+| `bg-signal` / `text-signal` | `#0A66C2` / `#6DB8FF` | **Automate** |
+| `bg-ember-bright` / `text-ember` | `#FA5A1E` / `#FF8A5C` | **Grow**, problems, attention |
 | `brand-amber/orange/sky/blue` | logo stops | gradients, markers, glass |
 
 White text on ember fails contrast: buttons on ember use `text-obsidian`. No cyan, beige or purple.
@@ -101,15 +100,13 @@ Logo: `ui/Logo` — vector mark + `font-brand` Montserrat wordmark. Never redraw
 
 Type: Inter Tight for everything you read (400–800; headings tracked −0.025 to −0.045em), JetBrains
 Mono for `.label` eyebrows, indices and micro-labels (12px minimum, uppercase, 0.08–0.12em).
-Headings are two-tone: second clause `text-ink-muted` (dark: `text-white/65`). Reading scale:
+Headings are two-tone: second clause `text-ink-muted`. Reading scale:
 `text-lead`, `text-body`, `text-support`, `title-item`.
 
 Geometry: 2–6px radii (the `rounded-*` scale is remapped), 1px hairlines, faint architectural grid.
 `rounded-full` is for primary buttons and dots only; chips, tags and secondary buttons are square-cut.
 
-Layout: `Container` (max 77.5rem), `Section` (`tone="canvas|paper|night|void"`), `SectionHeading`,
-`PageHero` (night by default). Every page opens on a dark hero; the header is always dark. A new
-page with a light top must be added to `overLight` in `Navbar`.
+Layout: `Container` (max 77.5rem), `Section`, `SectionHeading`, `PageHero`.
 
 ### The homepage
 
@@ -121,7 +118,9 @@ whom and what to do next without clicking, waiting or decoding anything.
   technical teams)".
 - Seven sections: `Hero`, `BeforeAfter`, `OneSystem`, `SelectedWork`, `DemoTeaser`, `ArcDial`,
   `ContactFinale`. One process visual (the arc). No other timelines.
-- Nothing auto-advances and content never waits for motion. Ambient light on the wires and bridges is
+- Stay short: about 5,800px tall at 1440×900 and 550 words including the form. Tags, long
+  disclaimers, engagement models and the trust points live on `/work/*`, `/process` and `/about`.
+- Nothing auto-advances and content never waits for motion (entrances start visible). Ambient light on the wires and bridges is
   decoration; scroll drives the arc.
 - No sideways-scrolling strips at any width; chips wrap.
 - The hero's three pillars stay inside the first screen on phones and low laptop windows (`short:`

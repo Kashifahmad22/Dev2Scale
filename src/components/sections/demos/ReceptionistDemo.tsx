@@ -11,7 +11,7 @@ const FIELDS = ["Reason", "Name", "Slot", "Status"];
 /** The call opens already in progress so the stage is never empty. */
 const OPENING = 2;
 
-export function ReceptionistDemo() {
+export function ReceptionistDemo({ compact = false }: { /** Shorter transcript (homepage). */ compact?: boolean }) {
   const { lines, business, time } = receptionistScript;
   const [shown, setShown] = useState(OPENING);
   const [playing, setPlaying] = useState(false);
@@ -68,7 +68,7 @@ export function ReceptionistDemo() {
     >
       <div className="grid sm:grid-cols-5">
         <DemoPane className="!py-1.5 sm:col-span-3">
-          <ol ref={list} className="max-h-[22rem] min-h-[12rem] overflow-y-auto sm:min-h-[17rem]" aria-live="polite">
+          <ol ref={list} className={cn("overflow-y-auto", compact ? "h-[13rem] sm:h-[14rem]" : "max-h-[22rem] min-h-[12rem] sm:min-h-[17rem]")} aria-live="polite">
             {lines.slice(0, shown).map((line, i) =>
               line.speaker === "system" ? (
                 <TranscriptLine key={i} who="Done" lead>
@@ -87,7 +87,7 @@ export function ReceptionistDemo() {
             <span aria-hidden className={cn("h-2 w-2 rounded-full", done ? "bg-signal" : "bg-ember-bright")} />
             {done ? "Call complete" : playing ? "Call in progress" : shown <= OPENING ? "Call ready to play" : "Call paused"}
           </p>
-          <p className="label mt-4 text-ink-muted sm:mt-6">Captured by the agent</p>
+          <p className="label mt-4 text-ink-muted">Captured by the agent</p>
           <dl className="mt-1.5 divide-y divide-line">
             {FIELDS.map((f) => (
               <div key={f} className="flex items-baseline justify-between gap-4 py-2 sm:py-2.5">
