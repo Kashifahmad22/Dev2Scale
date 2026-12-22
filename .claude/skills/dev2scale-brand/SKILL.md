@@ -25,8 +25,9 @@ right people in, measured end-to-end. We do not sell "a website" or "ads" in iso
 | Automate | AI workflows, AI receptionist/voice, WhatsApp automation, lead capture & qualification, follow-ups, CRM integration, booking, n8n | Every enquiry answered and recorded; less repetitive work |
 | Grow | Performance marketing, Meta Ads, lead gen, CRO, marketing automation, campaign strategy | Spend tied to enquiries and sales, not clicks |
 
-Audience: SMBs, local businesses, retailers/wholesalers, eCommerce brands, service businesses,
-startups. Primary market India (prices in ₹), international clients welcome.
+Audience: emerging D2C brands, growing SMEs, ambitious scaling businesses. Local businesses are
+welcome but never the headline. Primary market India, international clients welcome.
+No service prices in public copy.
 
 ## Voice
 - Confident, plain, specific. Short sentences. Active voice.
@@ -39,7 +40,7 @@ startups. Primary market India (prices in ₹), international clients welcome.
 - Headlines may use the serif-italic accent on **one** word or phrase.
 
 ## Claims policy (hard rules)
-May say: services we offer; our process; our stated prices (from `src/data/agency.ts`);
+May say: services we offer; our process; how we engage (written scope, no public prices);
 technologies we work with; that demos are demonstrations; client-reported results with
 their source and caveat.
 
@@ -57,7 +58,7 @@ in the QA report — never write a plausible placeholder.
 
 ## Visual identity (summary — tokens live in `tailwind.config.ts`)
 - Canvas warm white `#FAF8F4`; paper `#F3F0E9`; card white.
-- Ink navy `#0B1533` for type; secondary `#434C69`; muted `#5F6782`.
+- Ink navy `#0B1533` for type; secondary `#434C69`; muted `#4C546E`.
 - Colours come from the logo. Electric blue `#0B5FE8` = primary action + Build. Cyan
   `#08788C` = Automate (sparingly). Ember orange = Grow (`#B8480A` for text on light,
   `#FF8A2A` on dark / markers). Night `#070B1F` = dark bands/footer.

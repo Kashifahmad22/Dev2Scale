@@ -25,7 +25,7 @@ export function ScreenGallery({ steps, url, source, id }: { steps: WalkthroughSt
   const { width, height } = steps[0].shot;
 
   return (
-    <div>
+    <div className="max-w-[44rem]">
       <div
         role="tablist"
         aria-label="Screens"

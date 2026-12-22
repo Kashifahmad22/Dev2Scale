@@ -4,8 +4,14 @@ Instructions for Claude Code (and humans) working in this repository.
 
 ## The business
 
-Dev2Scale is a digital growth and automation partner for small and medium-sized
-businesses, primarily in India (prices in ₹), also serving international clients.
+Dev2Scale is a team building connected growth, web and automation systems for
+emerging D2C brands, growing SMEs and ambitious scaling businesses, primarily in
+India, also serving international clients. Local small businesses are welcome, but
+never headline-dominant.
+
+**No public service pricing.** There is no `/pricing` page and no package or tier
+prices anywhere. Say "Scope & investment agreed in writing before anything starts".
+Case-study figures (ad spend, sales, cost per call) are evidence and stay.
 
 **Positioning:** We build digital experiences, automate business operations, and
 help businesses grow. **Philosophy:** BUILD → AUTOMATE → GROW.
@@ -28,9 +34,7 @@ business-reported sales during the campaign period, alongside approximately ₹2
 in Meta advertising spend"**. It is client-reported and not attributed, so never
 call it ROAS. Portfolio facts live in `src/data/work.ts`. If content needs a fact we do
 not have, leave the config field empty (the UI renders nothing) and list it in the
-QA report. Demos must be labelled as demonstrations. Prices come only from
-`src/data/agency.ts`; new prices must be labelled "proposed" and approved by
-the user. See `.claude/skills/case-study-integrity/SKILL.md`.
+QA report. Demos must be labelled as demonstrations. Never publish service prices. See `.claude/skills/case-study-integrity/SKILL.md`.
 
 ## Stack
 
@@ -44,17 +48,21 @@ src/app/            routes (server components), api/contact, sitemap, robots,
 src/components/
   layout/           Navbar, Footer, PageHero, LegalShell
   ui/               Button, Container, Section, SectionHeading, Reveal, Accordion,
-                    Breadcrumbs, JsonLd, Logo, PricingCard, DeviceFrame (Browser/Phone
+                    Breadcrumbs, JsonLd, Logo, DeviceFrame (Browser/Phone
                     frames, EvidenceShot, StatusTag) …
-  sections/         home/*, demos/*, work/* (ScreenWalkthrough, CallReplay,
-                    JourneyStrip), ContactForm, FAQSection, FinalCTA, ClientFeedback,
-                    ServicePage …
-  motion/           motion kit: ScrollProgress, StoryRail, TextReveal, Marquee,
-                    Spotlight, Parallax, CountUp (see motion-system skill)
+  sections/         home/*, demos/*, work/* (CaseStudy, CaseNav, ScreenGallery, ShotTabs,
+                    WorkGrid, CallReplay, JourneyStrip), ContactForm, FAQSection,
+                    FinalCTA, EngagementModels, OwnershipTable, ServicePage …
+  story/            SystemDiagramSlot, DualLensShowcase, VideoWalkthroughFrame,
+                    VerifiedQuoteSlot, ClientLogoStripSlot, BeforeAfterCompare,
+                    FounderPortraitCard — empty data renders nothing
+  motion/           ScrollProgress (see motion-system skill)
   visuals/          JourneyLine (homepage motif) + product illustrations with fictional
                     businesses: EnquiryJourney, WebsiteMock, StoreMock, WorkflowCanvas,
                     CallConsole, CampaignBoard
-src/data/        agency.ts (packages, work, process, terms), home.ts,
+src/data/           agency.ts (engagement models, work, process, terms), home.ts,
+                    founder.ts (portrait + bio), systems.ts (diagrams), media.ts
+                    (Loom links, client logos, before/after), ownership.ts,
                     services.ts, demos.ts, work.ts (portfolio + case studies),
                     testimonials.ts (permission-gated) — typed data, no JSX
 src/config/site.ts  identity, contact channels, nav, footer
@@ -73,7 +81,7 @@ inside illustrations excepted).
 | `paper` | `#F3F0E9` | alternate section background |
 | `card` | `#FFFFFF` | cards, mock UI |
 | `night` | `#070B1F` | dark bands, footer |
-| `ink` / `ink-soft` / `ink-muted` | `#0B1533` / `#434C69` / `#5F6782` | text |
+| `ink` / `ink-soft` / `ink-muted` | `#0B1533` / `#434C69` / `#4C546E` | text |
 | `accent` | `#0B5FE8` (logo blue) | primary actions, **Build** |
 | `signal` | `#08788C` | restrained cyan, **Automate** |
 | `ember` / `ember-bright` | `#B8480A` / `#FF8A2A` | logo orange, **Grow**; `ember` is the only text-safe shade on light |
@@ -96,7 +104,7 @@ Direction (see `DEV2SCALE_DESIGN_DIRECTION.md`): the site is a **conversion mach
 "one enquiry, followed end to end". The homepage is **one story** —
 Understand → Recognise → Envision → Trust → Act (`DEV2SCALE_STORYBOARD.md`) — carried by
 one motif, the customer journey line (`visuals/JourneyLine`): leaking in the hero, inspected
-in `home/Gaps` (follows hover/swipe), closed as a short narrated player in `home/ConversionMachine`, chosen in the final CTA's
+in `home/Gaps` (follows hover/swipe), closed in `home/ConnectedSystems` (Business View / System Architecture), chosen in the final CTA's
 `home/GapPicker`. Dark-led home (night hero, night connected journey, night demos, night closing CTA);
 poster-scale type; realistic, labelled product visuals instead of icons or skeleton
 bars; motion only where it narrates a sequence, always with a reduced-motion final
@@ -126,7 +134,7 @@ Project skills live in `.claude/skills/`. Load the relevant one before work:
 | --- | --- |
 | Any copy, naming, colour, claims | `dev2scale-brand`, `agency-copywriting` |
 | Layout / visual work | `premium-agency-design` |
-| CTAs, forms, page flow, pricing | `conversion-optimization` |
+| CTAs, forms, page flow | `conversion-optimization` |
 | Code in `src/` | `frontend-engineering` |
 | Routes, metadata, schema | `seo-specialist` |
 | After UI changes | `responsive-qa` |
@@ -154,8 +162,8 @@ npm run lint
 npm run build && npm run start
 ```
 
-Environment variables: see `.env.example`. The contact form hands enquiries off to
-WhatsApp (click-to-chat with the enquiry pre-typed; the visitor taps Send) using
-`siteConfig.contact.whatsapp`. `RESEND_API_KEY` + `CONTACT_TO_EMAIL` or
-`CONTACT_WEBHOOK_URL` are optional and receive a background copy. With no WhatsApp
-number and no channel, the form is disabled with an honest notice.
+Environment variables: see `.env.example`. The contact form posts to `/api/contact`.
+With `RESEND_API_KEY` + `CONTACT_TO_EMAIL` (or `CONTACT_WEBHOOK_URL`) set, it is
+delivered and the visitor sees a success panel. Without them the API returns a
+handoff flag and the form offers the pre-filled brief on WhatsApp or by email.
+Never render a "form disabled" or "not switched on" notice.

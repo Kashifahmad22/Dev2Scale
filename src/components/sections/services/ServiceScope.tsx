@@ -166,7 +166,7 @@ function StoreWireframe() {
 
 function Pipeline({ items }: { items: Item[] }) {
   return (
-    <RevealGroup as="ol" className="grid gap-x-6 gap-y-4 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3">
+    <RevealGroup as="ol" className="grid gap-x-6 gap-y-4 sm:grid-cols-2 sm:gap-y-7 lg:grid-cols-3">
       {items.map((d, i) => {
         const num = String(i + 1).padStart(2, "0");
         return (
@@ -190,7 +190,7 @@ function Pipeline({ items }: { items: Item[] }) {
                 <span aria-hidden className="hidden h-2 w-2 flex-none rounded-full bg-signal/40 lg:block" />
               )}
             </div>
-            <div className="flex-1 rounded-xl border bg-card p-5 sm:mt-5">
+            <div className="flex-1 rounded-xl border bg-card p-5 sm:mt-3">
               <h3 className="title-item text-ink">{d.title}</h3>
               <p className="mt-2 text-support text-ink-soft">{d.body}</p>
             </div>
@@ -205,14 +205,14 @@ function Pipeline({ items }: { items: Item[] }) {
 
 function IndexList({ items, accent }: { items: Item[]; accent: string }) {
   return (
-    <RevealGroup as="ol" className="border-b border-ink/15">
+    <RevealGroup as="ol" className="grid gap-x-12 border-b border-ink/15 lg:grid-cols-2">
       {items.map((d, i) => (
-        <RevealItem as="li" key={d.title} className="grid gap-3 border-t border-ink/15 py-4 sm:grid-cols-12 sm:gap-8 lg:py-9">
-          <span className={cn("font-mono text-xs sm:col-span-1 sm:pt-3", accent)}>{String(i + 1).padStart(2, "0")}</span>
-          <h3 className="font-display text-[clamp(1.625rem,1.2rem+1.4vw,2.5rem)] font-medium leading-[1.05] tracking-[-0.03em] text-ink sm:col-span-6">
+        <RevealItem as="li" key={d.title} className="grid grid-cols-[2rem_1fr] gap-x-3 gap-y-1.5 border-t border-ink/15 py-4 lg:py-5">
+          <span className={cn("pt-2 font-mono text-xs", accent)}>{String(i + 1).padStart(2, "0")}</span>
+          <h3 className="font-display text-[clamp(1.5rem,1.2rem+0.9vw,2rem)] font-medium leading-[1.05] tracking-[-0.03em] text-ink">
             {d.title}
           </h3>
-          <p className="text-body text-ink-soft sm:col-span-5 sm:pt-2">{d.body}</p>
+          <p className="col-start-2 text-support text-ink-soft">{d.body}</p>
         </RevealItem>
       ))}
     </RevealGroup>
@@ -230,20 +230,20 @@ function Phases({ items }: { items: Item[] }) {
     <div className="grid gap-6 lg:grid-cols-2">
       {phases.map((phase, p) => (
         <Reveal key={phase.name} delay={p * 0.08}>
-          <section className={cn("h-full rounded-xl p-6 sm:p-9", p === 0 ? "border bg-card" : "bg-night text-white")}>
+          <section className={cn("h-full rounded-xl p-6 sm:p-7", p === 0 ? "border bg-card" : "bg-night text-white")}>
             <div className="flex items-baseline justify-between gap-4">
               <h3 className={cn("font-display text-2xl font-semibold tracking-tight", p === 0 ? "text-ink" : "text-white")}>{phase.name}</h3>
               <p className={cn("label", p === 0 ? "text-ink-muted" : "text-white/70")}>{phase.note}</p>
             </div>
-            <ol className="mt-8 space-y-6">
+            <ol className="mt-5 space-y-4">
               {phase.items.map((d, i) => (
-                <li key={d.title} className={cn("grid grid-cols-[2.5rem_1fr] gap-3 border-t pt-5", p === 1 && "border-line-dark")}>
+                <li key={d.title} className={cn("grid grid-cols-[2.5rem_1fr] gap-3 border-t pt-4", p === 1 && "border-line-dark")}>
                   <span className={cn("font-mono text-xs", p === 0 ? "text-accent" : "text-accent-bright")}>
                     {String(p * 3 + i + 1).padStart(2, "0")}
                   </span>
                   <div>
                     <p className={cn("title-item", p === 0 ? "text-ink" : "text-white")}>{d.title}</p>
-                    <p className={cn("mt-2 text-support", p === 0 ? "text-ink-soft" : "text-white/70")}>{d.body}</p>
+                    <p className={cn("mt-1 text-support", p === 0 ? "text-ink-soft" : "text-white/70")}>{d.body}</p>
                   </div>
                 </li>
               ))}

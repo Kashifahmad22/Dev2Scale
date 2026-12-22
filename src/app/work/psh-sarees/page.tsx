@@ -8,8 +8,9 @@ import {
   DecisionCallouts,
   FigureRow,
   PhoneRow,
-  Statements,
+  ResultsBlock,
 } from "@/components/sections/work/CaseStudy";
+import { ShotTabs } from "@/components/sections/work/ShotTabs";
 import { JourneyStrip } from "@/components/sections/work/JourneyStrip";
 import { ScreenGallery } from "@/components/sections/work/ScreenGallery";
 import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
@@ -100,30 +101,23 @@ export default function PshSareesPage() {
           intro={ps.admin.intro}
         >
           <SystemDiagramSlot diagram={pshSystem} />
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
-            {ps.admin.desktop.map((shot) => (
-              <figure key={shot.src}>
-                <BrowserFrame shot={shot} url={`${ps.displayDomain} · admin`} sizes="(min-width: 1024px) 420px, 100vw" />
-                <figcaption className="mt-2.5 text-sm text-ink-muted">{shot.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <div className="mt-6 grid max-w-md grid-cols-2 gap-6">
-            {ps.admin.mobile.map((shot) => (
-              <figure key={shot.src}>
-                <PhoneFrame shot={shot} crop sizes="200px" />
-                <figcaption className="mt-2.5 text-center text-sm text-ink-muted">{shot.caption}</figcaption>
-              </figure>
-            ))}
+          <div className="mt-8">
+            <ShotTabs
+              id="admin"
+              label="Admin and campaign screens"
+              tabs={[
+                { tab: "Dashboard", shot: ps.admin.desktop[0] },
+                { tab: "Stock", shot: ps.admin.desktop[1] },
+                { tab: "Admin menu", shot: ps.admin.mobile[0] },
+                { tab: "Products", shot: ps.admin.mobile[1] },
+                { tab: "Festive page", shot: ps.festive },
+              ]}
+            />
           </div>
         </Chapter>
 
         <Chapter id="decisions" index={4} label="Key decisions" title="Small choices" accent="that decide whether people buy.">
           <DecisionCallouts decisions={ps.decisions} />
-          <figure className="mt-8 max-w-2xl">
-            <BrowserFrame shot={ps.festive} url={pshFrameUrl} sizes="(min-width: 1024px) 670px, 100vw" />
-            <figcaption className="mt-2.5 text-sm text-ink-muted">{ps.festive.caption}</figcaption>
-          </figure>
         </Chapter>
 
         <Chapter
@@ -191,11 +185,9 @@ export default function PshSareesPage() {
         </Chapter>
 
         <Chapter id="results" index={6} label="What this shows" title="A store is where" accent="the campaign should land.">
-          <Statements items={ps.demonstrates} />
-          <p className="mt-5 rounded-xl border border-ink/15 bg-card p-5 text-support text-ink-soft">
-            <strong className="font-semibold text-ink">About results. </strong>
+          <ResultsBlock items={ps.demonstrates} noteTitle="About results">
             {ps.honesty}
-          </p>
+          </ResultsBlock>
           <JourneyStrip lit={s.touchpoints} className="mt-8 max-w-xl" />
           <TextLink href="/services/ecommerce" className="mt-6">
             How we build stores

@@ -6,7 +6,7 @@ import {
   ContextBlock,
   DecisionCallouts,
   PhoneRow,
-  Statements,
+  ResultsBlock,
 } from "@/components/sections/work/CaseStudy";
 import { JourneyStrip } from "@/components/sections/work/JourneyStrip";
 import { ScreenGallery } from "@/components/sections/work/ScreenGallery";
@@ -96,11 +96,9 @@ export default function GharBeyondPage() {
         </Chapter>
 
         <Chapter id="results" index={5} label="What this shows" title="A website is one stage" accent="of a longer journey.">
-          <Statements items={gb.demonstrates} />
-          <p className="mt-5 rounded-xl border border-ink/15 bg-card p-5 text-support text-ink-soft">
-            <strong className="font-semibold text-ink">About results. </strong>
+          <ResultsBlock items={gb.demonstrates} noteTitle="About results">
             {gb.honesty}
-          </p>
+          </ResultsBlock>
           <JourneyStrip lit={s.touchpoints} className="mt-8 max-w-xl" />
           <TextLink href="/services/websites" className="mt-6">
             How we build websites

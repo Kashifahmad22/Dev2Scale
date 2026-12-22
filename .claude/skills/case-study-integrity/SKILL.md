@@ -70,7 +70,7 @@ Source of truth: `src/data/work.ts`, traced in `DEV2SCALE_EVIDENCE_INVENTORY.md`
   deployment happened.
 
 **Testimonials:** none exist. `src/data/testimonials.ts` is empty, and
-`ClientFeedback` renders nothing. To request feedback, use
+`VerifiedQuoteSlot` renders nothing. To request feedback, use
 `docs/client-feedback-request.md`.
 
 ## Status and evidence handling
@@ -98,7 +98,7 @@ Source of truth: `src/data/work.ts`, traced in `DEV2SCALE_EVIDENCE_INVENTORY.md`
 ## Adding a real case study
 1. Get from the user: client name + permission, service, period, what was done, numbers +
    their source, media with permission.
-2. Add it to `src/data/work.ts` with a `ProjectSummary` (`status`, `touchpoints`, `cta`), `Figure`s with evidence levels and captioned `Shot`s; add a route under `src/app/work/<slug>` (metadata + sitemap) and an entry in `portfolio`.
+2. Add it to `src/data/work.ts` with a `ProjectSummary` (`status`, `touchpoints`, `ctaHref`), `Figure`s with evidence levels and captioned `Shot`s; add a route under `src/app/work/<slug>` (metadata + sitemap) and an entry in `portfolio`.
 3. Service pages still read the short `workItems` entry in `agency.ts` via `CaseStudyFeature` — keep its wording identical to work.ts.
 4. Record every asset in `DEV2SCALE_EVIDENCE_INVENTORY.md`; note decisions in the QA report.
 

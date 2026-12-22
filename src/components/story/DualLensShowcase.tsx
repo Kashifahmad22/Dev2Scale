@@ -43,7 +43,7 @@ export function LensToggle({
           tabIndex={l.id === lens ? 0 : -1}
           onClick={() => onChange(l.id)}
           className={cn(
-            "min-h-10 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors duration-200",
+            "min-h-10 whitespace-nowrap rounded-full px-4 text-sm max-[359px]:px-2.5 font-medium transition-colors duration-200",
             l.id === lens ? "bg-white text-ink" : "text-white/75 hover:text-white",
           )}
         >

@@ -7,7 +7,7 @@ import {
   ContextBlock,
   DecisionCallouts,
   FigureRow,
-  Statements,
+  ResultsBlock,
 } from "@/components/sections/work/CaseStudy";
 import { JourneyStrip } from "@/components/sections/work/JourneyStrip";
 import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
@@ -180,12 +180,10 @@ export default function PatnaFashionPage() {
         </Chapter>
 
         <Chapter id="results" index={6} label="What this shows" title="Marketing that starts" accent="from the business.">
-          <Statements items={pf.demonstrates} />
-          <p className="mt-5 rounded-xl border border-ink/15 bg-card p-5 text-support text-ink-soft">
-            <strong className="font-semibold text-ink">Same owner, online. </strong>
+          <ResultsBlock items={pf.demonstrates} noteTitle="Same owner, online">
             We also built the store for {pshStore.summary.client}, the showroom’s saree and ethnic-wear sister brand. It’s launching
             soon; the result above is the showroom’s, not the store’s. <TextLink href={pshStore.summary.href}>See the store</TextLink>
-          </p>
+          </ResultsBlock>
           <JourneyStrip lit={["Discover", "Enquire", "Reply"]} className="mt-8 max-w-xl" />
           <TextLink href="/services/performance-marketing" className="mt-6">
             How we run campaigns

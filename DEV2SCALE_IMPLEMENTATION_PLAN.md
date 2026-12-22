@@ -64,3 +64,32 @@ src/
   config/     site.ts
   lib/        seo.ts, schema.ts, contact.ts, animations.ts, utils.ts
 ```
+
+## Connected-systems refactor (December 2026)
+
+Founder decisions that override earlier plans and the external audit:
+
+- **No public service pricing.** `/pricing` is removed and redirects to
+  `/contact`. Engagement is described by three unpriced models. Case-study
+  figures stay because they are evidence.
+- **Audience:** emerging D2C brands, growing SMEs, ambitious scaling businesses.
+- **Logo and wordmark unchanged.**
+- **Enquiry form never looks switched off.** With no provider configured the API
+  returns `fallback: "handoff"` and the form hands the typed brief to WhatsApp or
+  email.
+
+Implementation notes:
+
+- `src/content` was renamed `src/data`. Optional proof (quotes, client logos,
+  founder photo, Loom links) is typed data; empty data renders nothing, except the
+  founder card, which has a designed neutral state.
+- Decision callouts on case studies show an "Alternative" column. These are the
+  obvious other route, written from the recorded decision. They are not a record
+  of a formal options review; the founder should confirm or edit them in
+  `src/data/work.ts`.
+- Diagrams are labelled "Typical architecture", "As built" or "Prototype". The
+  Patna Fashion call diagram is captioned as a general pattern because the real
+  agent's capabilities are still unconfirmed.
+- The reported "Application error" could not be reproduced. The hardening is
+  `global-error.tsx` plus guards for missing browser APIs.
+- Older `DEV2SCALE_*` reports describe the site before this refactor.

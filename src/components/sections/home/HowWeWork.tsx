@@ -26,7 +26,7 @@ export function HowWeWork() {
               className="text-ink decoration-accent decoration-2 underline-offset-[0.18em] transition-colors hover:text-accent hover:underline"
             >
               {point.phrase}
-              <sup className="ml-0.5 font-mono text-[0.35em] font-medium tracking-normal text-accent">{i + 1}</sup>
+              <sup className="ml-0.5 font-mono text-[max(0.35em,0.75rem)] font-medium tracking-normal text-accent">{i + 1}</sup>
             </Link>{" "}
           </span>
         ))}

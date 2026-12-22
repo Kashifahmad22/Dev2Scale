@@ -101,7 +101,7 @@ export function InteractiveDemos({
         aria-labelledby={list.length > 1 ? `demo-tab-${meta.id}` : undefined}
         className={cn("grid gap-8 lg:grid-cols-12 lg:gap-12", list.length > 1 && "mt-8")}
       >
-        <div className="lg:col-span-4">
+        <div className="min-w-0 lg:col-span-4">
           <h3 className={cn("text-display-sm", dark ? "text-white" : "text-ink")}>{meta.title}</h3>
           <p className={cn("mt-4 text-support", dark ? "text-white/70" : "text-ink-soft")}>{meta.summary}</p>
           <div className="mt-6">
@@ -110,7 +110,7 @@ export function InteractiveDemos({
             </TextLink>
           </div>
         </div>
-        <div className="lg:col-span-8">
+        <div className="min-w-0 lg:col-span-8">
           {lens ? (
             <DualLensShowcase
               key={meta.id}

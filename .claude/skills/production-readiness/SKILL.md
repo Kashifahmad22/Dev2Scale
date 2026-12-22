@@ -46,7 +46,7 @@ npm run start &
 # every route returns 200
 for p in / /services /services/websites /services/ecommerce /services/automation \
   /services/ai-systems /services/performance-marketing /solutions /work /about \
-  /pricing /process /contact /privacy /terms /sitemap.xml /robots.txt; do
+  /process /contact /privacy /terms /sitemap.xml /robots.txt; do
   curl -s -o /dev/null -w "%{http_code} $p\n" localhost:3000$p; done
 curl -s -o /dev/null -w "%{http_code} 404 check\n" localhost:3000/nope   # expect 404
 # API

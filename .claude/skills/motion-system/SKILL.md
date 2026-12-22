@@ -1,6 +1,6 @@
 ---
 name: motion-system
-description: Motion and interaction rules for the Dev2Scale site — the conversion-machine motion language, the in-house motion kit (scroll progress, text reveal, marquee, spotlight, parallax, count-up, pinned scroll scenes), performance and reduced-motion rules, and hydration safety. Use when adding or changing any animation, scroll effect, hover effect or interactive visual.
+description: Motion and interaction rules for the Dev2Scale site — the conversion-machine motion language, the in-house motion kit (scroll progress, narrated players, tabbed switches), performance and reduced-motion rules, and hydration safety. Use when adding or changing any animation, scroll effect, hover effect or interactive visual.
 ---
 
 # Motion system
@@ -20,14 +20,8 @@ Do not add animation packages (GSAP, Lottie, three.js) without a documented reas
 | Component | Pattern | Used on |
 | --- | --- | --- |
 | `ScrollProgress` | sprung reading bar, top of viewport | every page (layout) |
-| `TextReveal` | words brighten as the heading scrolls through | connected-journey heading |
-| `Marquee` | CSS infinite ticker, pauses on hover | available; removed from home (no story job) |
-| `Spotlight` | radial highlight follows the pointer inside a card | price sheet |
-| `Parallax` | ≤ 80px drift on decorative elements only | available |
-| `CountUp` | rolls a **real, sourced** figure up once in view | `ProjectShowcase` (₹2L+) |
-| `StoryRail` | chapter index (xl+): logo-gradient progress track, adapts to the light/dark section behind it, labels inline ≥1600px else on hover/focus | home |
-| `visuals/JourneyLine` | **the homepage motif** — `flow` (customers leak at gaps), `inspect` (one gap highlighted, a customer drops through), `connect` (gaps close; `closed={0}` = a still map) | hero (flow), `home/Gaps` (inspect, follows hover/swipe), `home/ConversionMachine` (connect) |
-| `home/ConversionMachine` | **narrated player** (verb *Play*): plays once while ≥45% in view, per-station progress bars + whole-journey rail, `layoutId` highlight slides between stations; pauses on mouse hover, on pick, on the pause button; ends on "All six gaps closed" + Replay | home |
+| `visuals/JourneyLine` | **the homepage motif** — `flow` (customers leak at gaps), `inspect` (one gap highlighted, a customer drops through), `connect` (gaps close; `closed={0}` = a still map) | hero (flow), `home/Gaps` (inspect, follows hover/swipe), `home/ConnectedSystems` (connect) |
+| `home/ConnectedSystems` | user-driven stages (verb *Switch*) with a Business View / System Architecture toggle; drives `JourneyLine connect` | home |
 | `home/Gaps` | compact quote cards: 2-col grid (md+), snap swipe row with position buttons (phones); hover/swipe drives `JourneyLine inspect` | home |
 | `ui/Reveal` (`Reveal`, `RevealGroup`/`RevealItem`) | **static by default**; `enter` opts in to one fade-rise (group: stagger) | home process track only |
 | `visuals/EnquiryJourney`, `visuals/WorkflowCanvas` | narrated loops with visible progress | solutions, expertise switcher, automation hero |
@@ -46,13 +40,13 @@ rounded-top overlap (`-mt-10 rounded-t-[3rem]`), not a new transition effect.
 | Verb | Means | Where |
 | --- | --- | --- |
 | **Flow** | a continuous loop that shows a process running | hero journey line, narrated illustrations |
-| **Play** | a short narrated sequence that runs once in view, with visible progress and pause/replay | `ConversionMachine` |
+| **Play** | a short narrated sequence that runs once in view, with visible progress and pause/replay | narrated demos |
 | **Scrub** | scroll position drives a sequence (pinned) | not on the homepage; inner pages only, and only if a Play or Switch can't tell it |
-| **Switch** | user-driven state change (tabs, stages, accordion) | Chapters, demos, FAQ, GapPicker |
+| **Switch** | user-driven state change (tabs, stages, accordion) | ConnectedSystems, demos, galleries, FAQ, GapPicker |
 | **Enter** | one opt-in entrance, where order is the content | home process track |
-| **Respond** | hover/focus feedback, 150–300ms | buttons, links, Spotlight cards |
+| **Respond** | hover/focus feedback, 150–300ms | buttons, links, cards |
 
-Everything else is **still**: section headings, paragraphs, cards, proof, pricing, credibility.
+Everything else is **still**: section headings, paragraphs, cards, proof, credibility.
 Never give two consecutive sections the same ambient verb (Flow, Play, Scrub, Enter: motion the
 visitor didn't trigger; Switch/Respond may repeat), never use `Enter` as a default, and never
 animate a heading just because it is a heading. A quiet section is a design decision, not a gap.

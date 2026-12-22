@@ -194,7 +194,7 @@ function BuildShowcase({
         <StatusTag status={project.status} />
       </div>
       <div className="grid gap-10 pt-6 lg:grid-cols-12 lg:gap-12">
-        <Reveal className="lg:col-span-4">
+        <Reveal className="min-w-0 lg:col-span-4">
           <h2 id="build-proof" className="font-display text-display-md font-semibold text-ink">
             {project.client}
           </h2>
@@ -211,7 +211,7 @@ function BuildShowcase({
             <TextLink href={live.href}>{live.label}</TextLink>
           </div>
         </Reveal>
-        <Reveal className="relative lg:col-span-8">
+        <Reveal className="relative min-w-0 lg:col-span-8">
           <BrowserFrame shot={desktop} url={frameUrl} sizes="(min-width: 1024px) 60vw, 100vw" className="lg:mr-[10%]" />
           <PhoneFrame shot={mobile} crop sizes="200px" className="absolute -bottom-8 right-0 hidden w-[22%] max-w-[13rem] sm:block" />
         </Reveal>

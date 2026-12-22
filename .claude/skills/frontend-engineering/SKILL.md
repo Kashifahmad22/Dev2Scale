@@ -14,7 +14,8 @@ src/app/            routes (server components by default), api/, sitemap, robots
 src/components/
   layout/           Navbar, Footer, PageHero, LegalShell — page chrome
   ui/               primitives: Button, Container, Section, SectionHeading, Reveal,
-                    Accordion, Breadcrumbs, JsonLd, Logo, PricingCard …
+                    Accordion, Breadcrumbs, JsonLd, Logo, DeviceFrame …
+  story/            slots that render nothing when their data is empty
   sections/         composed sections (home/, demos/, ContactForm, FinalCTA …)
 src/data/        typed copy & data (agency, home, services, demos) — no JSX
 src/config/site.ts  identity, contact channels, nav, footer

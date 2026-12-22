@@ -36,10 +36,9 @@ Structure: Client & context → Challenge → What we did → Result (with sourc
   isolated. Never "generated", "drove", "caused" unless attributed.
 - Only include fields that exist in `data/agency.ts`. Missing fields stay missing.
 
-## Pricing copy
-- State what the fee covers and what it does not (ad spend, domains, subscriptions).
-- Use "from", ranges exactly as stored. Never round, discount, or invent tiers.
-- Label anything new as "proposed" and get user approval before publishing.
+## Investment copy
+- Never publish service prices, ranges or tiers. Say scope and investment are agreed in writing.
+- State what sits outside the fee (ad spend, domains, subscriptions), billed to the client.
 
 ## FAQs
 Question in the visitor's words; answer starts with a direct yes/no/number, then one or

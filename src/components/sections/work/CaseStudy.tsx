@@ -95,7 +95,7 @@ export function CaseBody({
               </dl>
             </div>
           </aside>
-          <div className="min-w-0 space-y-14 lg:col-span-9 lg:space-y-[4.5rem]">{children}</div>
+          <div className="min-w-0 space-y-14 lg:col-span-9 lg:space-y-14">{children}</div>
         </div>
       </Container>
     </div>
@@ -157,12 +157,12 @@ export function NumberedList({ items }: { items: string[] }) {
 /** Three phone screens on night, with the one thing to notice. */
 export function PhoneRow({ title, body, shots }: { title: string; body: string; shots: Shot[] }) {
   return (
-    <div className="mt-8 grid gap-8 rounded-2xl bg-night p-6 text-white sm:p-8 lg:grid-cols-12 lg:items-center">
+    <div className="mt-8 grid gap-8 rounded-2xl bg-night p-5 text-white sm:p-6 lg:grid-cols-12 lg:items-center">
       <div className="lg:col-span-4">
         <h3 className="font-display text-xl font-semibold tracking-[-0.015em]">{title}</h3>
         <p className="mt-2 text-support text-white/75">{body}</p>
       </div>
-      <div className="grid grid-cols-3 gap-3 lg:col-span-8 lg:gap-5">
+      <div className="grid grid-cols-3 gap-3 lg:col-span-6 lg:col-start-7 lg:gap-5">
         {shots.map((shot) => (
           <figure key={shot.src}>
             <PhoneFrame shot={shot} crop sizes="(min-width: 1024px) 180px, 30vw" />
@@ -235,15 +235,21 @@ export function FigureRow({ source, figures }: { source: string; figures: Figure
   );
 }
 
-/** Bulleted statements with hairlines ("What this shows"). */
-export function Statements({ items }: { items: string[] }) {
+/** Closing chapter: what the work shows, beside the note on what we can't claim. */
+export function ResultsBlock({ items, noteTitle, children }: { items: string[]; noteTitle: string; children: React.ReactNode }) {
   return (
-    <ul className="divide-y divide-ink/15 border-y border-ink/15">
-      {items.map((d) => (
-        <li key={d} className="py-3.5 text-body text-ink">
-          {d}
-        </li>
-      ))}
-    </ul>
+    <div className="grid gap-6 lg:grid-cols-2 lg:gap-10">
+      <ul className="divide-y divide-ink/15 border-y border-ink/15">
+        {items.map((d) => (
+          <li key={d} className="py-3 text-support text-ink">
+            {d}
+          </li>
+        ))}
+      </ul>
+      <div className="self-start rounded-xl border border-ink/15 bg-card p-5 text-support text-ink-soft">
+        <p className="mb-1 font-semibold text-ink">{noteTitle}</p>
+        {children}
+      </div>
+    </div>
   );
 }
