@@ -1,8 +1,9 @@
 import { CaseNav, type ChapterLink } from "@/components/sections/work/CaseNav";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
-import { PhoneFrame, StatusTag } from "@/components/ui/DeviceFrame";
+import { FRAME, ShotRow, StatusTag } from "@/components/ui/DeviceFrame";
 import { Eyebrow } from "@/components/ui/SectionHeading";
+import { cn } from "@/lib/utils";
 import type { Decision, Figure, ProjectSummary, Shot } from "@/data/work";
 
 /** Shared parts of the client case studies (/work/gharbeyond, psh-sarees, patna-fashion). */
@@ -50,7 +51,7 @@ export function CaseHero({
             <p className="mt-5 max-w-xl text-body text-white/75">{summary.dek}</p>
             {children}
           </div>
-          <div data-gl="orbit" className="lg:col-span-6">{visual}</div>
+          <div className="lg:col-span-6">{visual}</div>
         </div>
       </Container>
     </section>
@@ -143,22 +144,15 @@ export function NumberedList({ items }: { items: string[] }) {
   );
 }
 
-/** Three phone screens on night, with the one thing to notice. */
+/** One card: the thing to notice, then three phone screens flush to its edge. */
 export function PhoneRow({ title, body, shots }: { title: string; body: string; shots: Shot[] }) {
   return (
-    <div className="mt-8 grid gap-8 rounded-2xl bg-night p-5 text-white sm:p-6 lg:grid-cols-12 lg:items-center">
-      <div className="lg:col-span-4">
-        <h3 className="font-display text-xl font-semibold tracking-[-0.015em]">{title}</h3>
-        <p className="mt-2 text-support text-white/75">{body}</p>
+    <div className={cn(FRAME, "mt-8 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]")}>
+      <div className="p-5 sm:p-6 lg:self-end">
+        <h3 className="font-display text-xl font-semibold tracking-[-0.015em] text-ink">{title}</h3>
+        <p className="mt-2 text-support text-ink-soft">{body}</p>
       </div>
-      <div className="grid grid-cols-3 gap-3 lg:col-span-6 lg:col-start-7 lg:gap-5">
-        {shots.map((shot) => (
-          <figure key={shot.src}>
-            <PhoneFrame shot={shot} crop sizes="(min-width: 1024px) 180px, 30vw" />
-            <figcaption className="mt-2.5 text-center text-xs text-white/75">{shot.caption}</figcaption>
-          </figure>
-        ))}
-      </div>
+      <ShotRow shots={shots} sizes="(min-width: 1024px) 190px, 32vw" className="grid-cols-3 border-t border-line lg:border-l lg:border-t-0" />
     </div>
   );
 }

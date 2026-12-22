@@ -33,7 +33,7 @@ export function SystemDiagramSlot({
 
   return (
     <figure
-      className={cn("relative overflow-hidden bg-night text-white", framed && "rounded-2xl border border-white/10", className)}
+      className={cn("relative overflow-hidden bg-night text-white", framed && "rounded border border-white/10", className)}
     >
       <div
         aria-hidden
@@ -55,7 +55,7 @@ export function SystemDiagramSlot({
               {!dense && i < LANES.length - 1 ? (
                 <ArrowRight size={14} aria-hidden className="absolute -right-[1.05rem] top-0 hidden text-white/50 lg:block" />
               ) : null}
-              <ul className="mt-2 flex flex-1 flex-col gap-2">
+              <ul className="mt-2.5 flex flex-1 flex-col">
                 {nodes
                   .filter((n) => n.lane === lane.id)
                   .map((n) => (
@@ -84,7 +84,7 @@ export function SystemDiagramSlot({
         </ol>
 
         <div className={cn("flex flex-col gap-2.5 border-t border-white/10", dense ? "mt-4 pt-3" : "mt-6 pt-5 lg:flex-row lg:items-start lg:gap-8")}>
-          <p className="inline-flex flex-none items-center gap-2 self-start rounded border border-signal-bright/40 px-3 py-1 text-xs font-medium text-signal-bright">
+          <p className="inline-flex flex-none items-center gap-2 self-start pt-0.5 text-xs font-medium text-signal-bright">
             <KeyRound size={13} aria-hidden /> {diagram.ownershipBadge}
           </p>
           <p className="text-sm leading-relaxed text-white/75">{diagram.tradeOffNote}</p>
@@ -98,9 +98,9 @@ function Node({ node, dense, children }: { node: SystemNode; dense: boolean; chi
   return (
     <li
       className={cn(
-        "flex-1 rounded-lg border bg-night-soft",
-        dense ? "p-2.5" : "p-3.5",
-        node.lane === "fallback" ? "border-dashed border-ember-bright/50" : "border-white/15",
+        "border-t",
+        dense ? "py-2.5" : "py-3.5",
+        node.lane === "fallback" ? "border-dashed border-ember-bright/50" : "border-white/20",
       )}
     >
       <p className="text-sm font-semibold text-white">{node.title}</p>

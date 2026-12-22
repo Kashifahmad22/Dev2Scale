@@ -139,3 +139,18 @@ whole website should be a Three.js experience. Decisions:
 - Phones get the 3D too, loaded on the first scroll or tap to protect the first paint.
 - Rejected: scroll-jacked "fly-through" navigation and text rendered inside WebGL (accessibility,
   SEO, phones).
+
+## Hero-only 3D and single-frame cards (22 December 2026)
+
+Founder feedback after live testing: the site-wide world lagged on scroll and felt detached, the logo
+broke apart oddly between sections, and showcase cards were boxes inside boxes. Decisions:
+
+- The site-wide world above is **removed**. One canvas remains, in the homepage hero, from 768px up.
+  It fades out over the first 60% of the hero's scroll and then stops rendering.
+- The five logo pieces move at most 10% apart, in depth, and always read as the mark.
+- The header has no backdrop blur. It is 98% opaque, not 95%: at 95% dark headings showed through
+  on the light pages.
+- Every demo, mock and screenshot uses one hairline frame with flush media. Phone bezels, chat bubbles,
+  floating overlapping cards and beige mock art are gone. Rules: `premium-agency-design` skill.
+- `Selected Work` and `/work` show both Patna Fashion creatives side by side, cropped by the card, not
+  one creative on a dark slab.

@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { CheckCheck, RotateCcw } from "lucide-react";
 import { whatsappScript } from "@/data/demos";
-import { DemoButton, DemoFrame } from "@/components/sections/demos/DemoFrame";
-import { cn } from "@/lib/utils";
+import { DemoButton, DemoFrame, DemoPane } from "@/components/sections/demos/DemoFrame";
+import { TranscriptLine } from "@/components/ui/TranscriptLine";
 
 interface Msg {
   from: "bot" | "user";
@@ -64,27 +64,24 @@ export function WhatsAppDemo() {
 
   return (
     <DemoFrame title={business} meta="WhatsApp · you are the customer">
-      <div className="grid gap-4 sm:grid-cols-5">
-        <div className="overflow-hidden rounded-lg border sm:col-span-3">
-          <div ref={scroller} className="theme-light h-[19rem] space-y-2 overflow-y-auto bg-[#EFEAE2] p-3" aria-live="polite">
-            {messages.map((m, i) => (
-              <div key={i} className={cn("flex", m.from === "user" ? "justify-end" : "justify-start")}>
-                <p
-                  className={cn(
-                    "max-w-[85%] rounded-lg px-3 py-1.5 text-sm leading-relaxed shadow-sm",
-                    m.from === "user" ? "rounded-tr-none bg-[#D9FDD3] text-ink" : "rounded-tl-none bg-white text-ink",
-                  )}
-                >
+      <div className="grid sm:grid-cols-5">
+        <div className="flex flex-col sm:col-span-3">
+          <div ref={scroller} className="h-[19rem] overflow-y-auto px-4 py-1.5 sm:px-5" aria-live="polite">
+            <ol>
+              {messages.map((m, i) => (
+                <TranscriptLine key={i} who={m.from === "user" ? "You" : "Studio"} lead={m.from === "bot"}>
                   {m.text}
-                  {m.from === "user" ? <CheckCheck size={13} aria-hidden className="ml-1 inline text-[#53BDEB]" /> : null}
-                </p>
-              </div>
-            ))}
-            {typing ? (
-              <p className="w-fit rounded-lg rounded-tl-none bg-white px-3 py-2 text-xs text-ink-muted shadow-sm">typing…</p>
-            ) : null}
+                  {m.from === "user" ? <CheckCheck size={14} aria-hidden className="ml-1.5 inline text-signal" /> : null}
+                </TranscriptLine>
+              ))}
+              {typing ? (
+                <TranscriptLine who="Studio" lead>
+                  typing…
+                </TranscriptLine>
+              ) : null}
+            </ol>
           </div>
-          <div className="border-t bg-card p-3">
+          <div className="mt-auto border-t border-line px-4 py-3 sm:px-5">
             {current && !typing && !outcome ? (
               <div role="group" aria-label={`Reply: ${current.ask}`} className="flex flex-wrap gap-2">
                 {current.options.map((o) => (
@@ -92,28 +89,28 @@ export function WhatsAppDemo() {
                     key={o.label}
                     type="button"
                     onClick={() => answer(o.label, o.score)}
-                    className="rounded border border-[#25D366]/50 bg-[#25D366]/10 px-3 py-1.5 text-sm font-medium text-[#6FE3A0] transition-colors hover:bg-[#25D366]/20"
+                    className="min-h-11 rounded border border-strong px-3 text-sm font-medium text-ink transition-colors hover:border-accent-bright hover:text-signal"
                   >
                     {o.label}
                   </button>
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-ink-muted">{outcome ? "Conversation complete." : "…"}</p>
+              <p className="flex min-h-11 items-center text-sm text-ink-muted">{outcome ? "Conversation complete." : "…"}</p>
             )}
           </div>
         </div>
-        <div className="rounded-lg border bg-canvas p-4 sm:col-span-2">
+        <DemoPane side className="sm:col-span-2">
           <p className="label text-ink-muted">Behind the scenes</p>
           <p className="mt-3 text-xs text-ink-muted">Lead score</p>
           <div className="mt-1 flex items-center gap-2">
-            <div className="h-2 flex-1 overflow-hidden rounded-full bg-ink/10">
-              <div className="h-full rounded-full bg-signal transition-all duration-500" style={{ width: `${(score / 9) * 100}%` }} />
+            <div className="h-1 flex-1 overflow-hidden bg-ink/10">
+              <div className="h-full origin-left bg-signal transition-transform duration-500" style={{ transform: `scaleX(${score / 9})` }} />
             </div>
             <span className="font-mono text-xs text-ink">{score}/9</span>
           </div>
           {outcome ? (
-            <div className="mt-5">
+            <div className="mt-5 border-t border-line pt-4">
               <p className="text-xs text-ink-muted">Routed as</p>
               <p className="mt-1 font-display text-xl font-semibold text-ink">{outcome.label}</p>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{outcome.action}</p>
@@ -124,12 +121,12 @@ export function WhatsAppDemo() {
               </div>
             </div>
           ) : (
-            <p className="mt-5 text-sm leading-relaxed text-ink-soft">
+            <p className="mt-5 border-t border-line pt-4 text-sm leading-relaxed text-ink-soft">
               Each answer adds to the score. At the end the lead is routed: hot leads alert the owner, warm leads get a nurture
               sequence, early-stage leads aren’t pushed.
             </p>
           )}
-        </div>
+        </DemoPane>
       </div>
     </DemoFrame>
   );

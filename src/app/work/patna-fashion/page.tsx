@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import {
   CaseBody,
@@ -13,13 +12,14 @@ import { JourneyStrip } from "@/components/sections/work/JourneyStrip";
 import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
 import { VerifiedQuoteSlot } from "@/components/story/VerifiedQuoteSlot";
 import { Button, TextLink } from "@/components/ui/Button";
-import { EvidenceShot, PhoneFrame } from "@/components/ui/DeviceFrame";
+import { EvidenceShot, FRAME, ShotRow } from "@/components/ui/DeviceFrame";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { evidenceLabels } from "@/data/agency";
 import { callsSystem } from "@/data/systems";
 import { callAgent, patnaFashion as pf, pshStore, receptionist } from "@/data/work";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
 export const metadata = buildMetadata({
   title: "Patna Fashion — Durga Puja Meta Ads Case Study",
@@ -62,9 +62,8 @@ export default function PatnaFashionPage() {
         title="Patna Fashion"
         accent="A festive campaign built to make the phone ring."
         visual={
-          <div className="relative mx-auto w-full max-w-[21rem]">
-            <PhoneFrame shot={pf.creatives[1]} sizes="180px" className="absolute left-0 top-8 w-[50%] -rotate-6 opacity-80" />
-            <PhoneFrame shot={pf.creatives[0]} priority sizes="(min-width: 1024px) 230px, 60vw" className="relative ml-auto w-[66%] rotate-2" />
+          <div className={cn(FRAME, "mx-auto w-full max-w-[30rem]")}>
+            <ShotRow shots={pf.creatives} captions={false} priority sizes="(min-width: 1024px) 240px, 45vw" className="grid-cols-2" />
           </div>
         }
       >
@@ -100,21 +99,10 @@ export default function PatnaFashionPage() {
           accent="Not mock-ups."
           intro="The original creatives and Meta’s preview of the live placements. Phone numbers are redacted; nothing else is edited."
         >
-          <div className="grid gap-6 rounded-2xl bg-night p-5 text-white sm:p-8 lg:grid-cols-12 lg:items-start">
-            <div className="grid grid-cols-2 gap-4 lg:col-span-6">
-              {pf.creatives.map((c) => (
-                <figure key={c.src}>
-                  <PhoneFrame shot={c} sizes="(min-width: 1024px) 200px, 45vw" />
-                  <figcaption className="mt-2.5 text-sm text-white/75">{c.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-            <figure className="lg:col-span-6">
-              <div className="overflow-hidden rounded-xl bg-white p-2">
-                <Image src={pf.placements.src} alt={pf.placements.alt} width={pf.placements.width} height={pf.placements.height} sizes="(min-width: 1024px) 420px, 100vw" className="block h-auto w-full" />
-              </div>
-              <figcaption className="mt-2.5 text-sm text-white/75">{pf.placements.caption}</figcaption>
-            </figure>
+          {/* Column ratio matches the three images, so they share one height. */}
+          <div className={cn(FRAME, "grid divide-line max-lg:divide-y lg:grid-cols-[2fr_2.02fr] lg:divide-x")}>
+            <ShotRow shots={pf.creatives} sizes="(min-width: 1024px) 220px, 48vw" className="grid-cols-2" />
+            <ShotRow shots={[pf.placements]} sizes="(min-width: 1024px) 440px, 100vw" className="grid-cols-1" />
           </div>
         </Chapter>
 

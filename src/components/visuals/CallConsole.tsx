@@ -1,4 +1,5 @@
 import { CalendarCheck, Check, PhoneIncoming } from "lucide-react";
+import { TranscriptLine } from "@/components/ui/TranscriptLine";
 import { cn } from "@/lib/utils";
 
 /**
@@ -17,7 +18,7 @@ const FIELDS = [
 
 export function CallConsole({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cn("overflow-hidden rounded-2xl border border-white/10 bg-night-soft text-white", className)}>
+    <div aria-hidden className={cn("theme-dark overflow-hidden rounded border border-line bg-card", className)}>
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
         <p className="flex items-center gap-2.5 text-xs font-medium">
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-signal text-white">
@@ -45,16 +46,16 @@ export function CallConsole({ className }: { className?: string }) {
       </div>
 
       <div className="grid sm:grid-cols-[1.35fr_1fr]">
-        <div className="space-y-2.5 p-4">
-          <Bubble who="AI receptionist" agent>
+        <ol className="px-4 py-1.5 sm:px-5">
+          <TranscriptLine who="AI agent" lead>
             Good evening, Lakeside Dental. How can I help?
-          </Bubble>
-          <Bubble who="Caller">I’ve had a toothache since yesterday. Can I come in tomorrow?</Bubble>
-          <Bubble who="AI receptionist" agent>
+          </TranscriptLine>
+          <TranscriptLine who="Caller">I’ve had a toothache since yesterday. Can I come in tomorrow?</TranscriptLine>
+          <TranscriptLine who="AI agent" lead>
             I have 10:30 am free with Dr. Shah. Shall I book it?
-          </Bubble>
-          <Bubble who="Caller">Yes, please.</Bubble>
-        </div>
+          </TranscriptLine>
+          <TranscriptLine who="Caller">Yes, please.</TranscriptLine>
+        </ol>
         <div className="border-t border-white/10 p-4 sm:border-l sm:border-t-0">
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-white/55">Captured by the agent</p>
           <dl className="mt-3 space-y-2.5">
@@ -65,7 +66,7 @@ export function CallConsole({ className }: { className?: string }) {
               </div>
             ))}
           </dl>
-          <p className="mt-4 flex items-center gap-1.5 rounded-md bg-signal/25 px-2 py-1.5 text-xs text-signal-bright">
+          <p className="mt-4 flex items-center gap-1.5 border-t border-line pt-3 text-xs text-signal-bright">
             <CalendarCheck size={12} />
             Booked
             <Check size={12} className="ml-auto" />
@@ -73,15 +74,6 @@ export function CallConsole({ className }: { className?: string }) {
           <p className="mt-2 text-xs leading-snug text-white/50">Summary emailed to the front desk</p>
         </div>
       </div>
-    </div>
-  );
-}
-
-function Bubble({ who, agent, children }: { who: string; agent?: boolean; children: React.ReactNode }) {
-  return (
-    <div className={cn("max-w-[90%] rounded-xl px-3 py-2", agent ? "bg-white/[0.08]" : "ml-auto bg-signal/30")}>
-      <p className="font-mono text-xs uppercase tracking-[0.12em] text-white/55">{who}</p>
-      <p className="mt-0.5 text-xs leading-snug text-white/90">{children}</p>
     </div>
   );
 }

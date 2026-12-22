@@ -101,7 +101,7 @@ export function Navbar() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ease-clean",
-        solid || overLight ? "border-b border-line-dark bg-void/95 backdrop-blur-md" : "border-b border-transparent bg-transparent",
+        solid || overLight ? "border-b border-line-dark bg-void/[0.98]" : "border-b border-transparent bg-transparent",
       )}
     >
       <a

@@ -13,7 +13,7 @@ const ROW = "flex min-h-[3.25rem] items-center gap-3 border-t border-line-dark p
  */
 export function BeforeAfter() {
   return (
-    <Section tone="night" scene="scatter" id="gaps" spacing="compact" aria-labelledby="gaps-title">
+    <Section tone="night" id="gaps" spacing="compact" aria-labelledby="gaps-title">
       <SectionHeading
         id="gaps-title"
         tone="dark"

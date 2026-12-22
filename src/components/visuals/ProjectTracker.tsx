@@ -12,7 +12,7 @@ const STATUS = ["done", "done", "current", "next", "next"] as const;
 
 export function ProjectTracker({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cn("overflow-hidden rounded-2xl border border-line bg-card shadow-soft", className)}>
+    <div aria-hidden className={cn("theme-dark overflow-hidden rounded border border-line bg-card", className)}>
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <p className="text-[0.8125rem] font-medium text-ink">Lakeside Dental · New website</p>
         <p className="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">Project view</p>
@@ -26,7 +26,7 @@ export function ProjectTracker({ className }: { className?: string }) {
                 className={cn(
                   "mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full font-mono text-xs",
                   status === "done" && "bg-accent text-white",
-                  status === "current" && "bg-accent-soft text-accent ring-2 ring-accent",
+                  status === "current" && "text-ember ring-2 ring-ember-bright",
                   status === "next" && "border border-line text-ink-muted",
                 )}
               >
@@ -37,9 +37,9 @@ export function ProjectTracker({ className }: { className?: string }) {
                   <span className={cn("text-[0.8125rem] font-semibold", status === "next" ? "text-ink-muted" : "text-ink")}>{step.title}</span>
                   <span
                     className={cn(
-                      "rounded px-2 py-0.5 text-xs font-semibold",
-                      status === "done" && "bg-paper text-ink-soft",
-                      status === "current" && "bg-accent text-white",
+                      "text-xs font-semibold",
+                      status === "done" && "text-ink-muted",
+                      status === "current" && "text-ember",
                       status === "next" && "text-ink-muted",
                     )}
                   >
@@ -47,12 +47,12 @@ export function ProjectTracker({ className }: { className?: string }) {
                   </span>
                 </span>
                 {status === "current" ? (
-                  <span className="mt-2 block rounded-lg border border-line bg-canvas p-2.5">
+                  <span className="mt-1 block">
                     <span className="block text-xs font-medium text-ink">Homepage and booking flow designs</span>
                     <span className="mt-0.5 block text-xs text-ink-muted">Approve to start development · next milestone payment 30%</span>
-                    <span className="mt-2 flex gap-1.5">
-                      <span className="rounded-md bg-ink px-2 py-1 text-xs font-medium text-white">Approve</span>
-                      <span className="rounded-md border border-line px-2 py-1 text-xs font-medium text-ink">Request changes</span>
+                    <span className="mt-2.5 flex items-center gap-4">
+                      <span className="rounded bg-accent px-2.5 py-1 text-xs font-medium text-white">Approve</span>
+                      <span className="text-xs font-medium text-ink">Request changes</span>
                     </span>
                   </span>
                 ) : (

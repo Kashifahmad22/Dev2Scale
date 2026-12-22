@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { LogoMark } from "@/components/ui/Logo";
-import { WorldSlot } from "@/components/world/WorldSlot";
 import { systemFlow } from "@/data/home";
 import { cn } from "@/lib/utils";
 
@@ -34,10 +33,8 @@ export function SystemFlow() {
 
       <Wires side="in" hot={hot} />
 
-      <div className="relative mx-auto grid w-full place-items-center gap-3 border border-line-dark bg-[radial-gradient(60%_80%_at_20%_100%,rgba(250,90,30,0.14),transparent),radial-gradient(60%_80%_at_80%_0%,rgba(7,87,242,0.22),transparent)] px-4 py-5 text-center md:w-auto md:py-8 lg:px-6">
-        <WorldSlot scene="mark" className="h-28 w-56 md:h-32 md:w-44 lg:h-52 lg:w-[22rem]">
-          <LogoMark className="h-14 lg:h-[4.75rem]" />
-        </WorldSlot>
+      <div className="relative mx-auto grid w-full place-items-center gap-3 border border-line-dark bg-[radial-gradient(60%_80%_at_20%_100%,rgba(250,90,30,0.28),transparent),radial-gradient(60%_80%_at_80%_0%,rgba(7,87,242,0.45),transparent)] px-8 py-5 text-center md:w-auto md:py-12 lg:px-12">
+        <LogoMark className="h-14 lg:h-[4.75rem]" />
         <p className="text-support font-semibold text-white">Build · Automate · Grow</p>
       </div>
 

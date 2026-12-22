@@ -18,12 +18,11 @@ import { Section, type SectionTone } from "@/components/ui/Section";
 import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
 import { engagementModels, engagementTerms, workItems, type EngagementModel } from "@/data/agency";
 import { getService, services, type ServiceContent, type ServiceSlug } from "@/data/services";
-import { BrowserFrame, PhoneFrame, StatusTag } from "@/components/ui/DeviceFrame";
-import { gharbeyond, pshFrameUrl, pshLinkText, pshStore, storeImages, type ProjectSummary, type Shot } from "@/data/work";
+import { ScreenPair, StatusTag } from "@/components/ui/DeviceFrame";
+import { gharbeyond, pshFrameUrl, pshLinkText, pshStore, type ProjectSummary, type Shot } from "@/data/work";
 import { primaryCta } from "@/config/site";
 import { pillarStyles } from "@/lib/pillars";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
-import type { SceneName } from "@/components/world/scenes";
 import { cn } from "@/lib/utils";
 
 /** Which engagement model each service runs on (data/agency.ts). */
@@ -51,15 +50,6 @@ const SCOPE_ACCENT: Record<ServiceSlug, string> = {
   automation: "— step by step.",
   "ai-systems": "— and what each one does.",
   "performance-marketing": "— before and after launch.",
-};
-
-/** The 3D scene that stands for each service in its hero. */
-const SCENE: Record<ServiceContent["slug"], SceneName> = {
-  websites: "page",
-  ecommerce: "gallery",
-  automation: "loop",
-  "ai-systems": "voice",
-  "performance-marketing": "chart",
 };
 
 /** Full service page assembled from data/services.ts. */
@@ -140,8 +130,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         ]}
       />
       <PageHero
-        scene={SCENE[s.slug]}
-        sceneImages={s.slug === "ecommerce" ? storeImages : undefined}
+        wideAside
         breadcrumbs={crumbs}
         eyebrow={s.hero.eyebrow}
         title={s.hero.title}
@@ -199,21 +188,14 @@ function BuildShowcase({
             {project.client}
           </h2>
           <p className="mt-4 text-xl font-medium leading-snug text-ink">{project.headline}</p>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {project.capabilities.map((c) => (
-              <li key={c} className="rounded border border-ink/15 px-3 py-1 text-sm text-ink-soft">
-                {c}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-6 border-t border-line pt-4 text-support text-ink-soft">{project.capabilities.join(" · ")}</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Button href={project.href}>See the case study</Button>
             <TextLink href={live.href}>{live.label}</TextLink>
           </div>
         </Reveal>
-        <Reveal className="relative min-w-0 lg:col-span-8">
-          <BrowserFrame shot={desktop} url={frameUrl} sizes="(min-width: 1024px) 60vw, 100vw" className="lg:mr-[10%]" />
-          <PhoneFrame shot={mobile} crop sizes="200px" className="absolute -bottom-8 right-0 hidden w-[22%] max-w-[13rem] sm:block" />
+        <Reveal className="min-w-0 lg:col-span-8">
+          <ScreenPair desktop={desktop} mobile={mobile} url={frameUrl} sizes="(min-width: 1024px) 50vw, 80vw" />
         </Reveal>
       </div>
     </article>
@@ -322,12 +304,12 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
 /** The wiring, for readers who want it. Closed by default. */
 function TechnicalDiagram({ diagram }: { diagram: SystemDiagram }) {
   return (
-    <details className="group mt-8 rounded-2xl border border-white/15">
+    <details className="group mt-8 overflow-hidden rounded border border-white/15">
       <summary className="flex min-h-[3.25rem] cursor-pointer list-none items-center justify-between gap-4 px-5 text-support font-medium text-white [&::-webkit-details-marker]:hidden">
         How it’s wired (for technical teams)
         <ChevronDown size={18} aria-hidden className="flex-none text-white/70 transition-transform duration-200 group-open:rotate-180" />
       </summary>
-      <SystemDiagramSlot diagram={diagram} framed={false} className="rounded-b-2xl border-t border-white/15" />
+      <SystemDiagramSlot diagram={diagram} framed={false} className="border-t border-white/15" />
     </details>
   );
 }
@@ -335,9 +317,9 @@ function TechnicalDiagram({ diagram }: { diagram: SystemDiagram }) {
 /** What an owner asks before letting a machine talk to customers. */
 function Assurances({ items }: { items: NonNullable<ServiceContent["assurances"]> }) {
   return (
-    <dl className="mt-8 grid gap-6 rounded-2xl bg-card p-5 text-ink sm:p-7 md:grid-cols-3 md:gap-8">
+    <dl className="theme-dark mt-8 grid divide-line rounded border border-line bg-card max-md:divide-y md:grid-cols-3 md:divide-x">
       {items.map((a) => (
-        <div key={a.title}>
+        <div key={a.title} className="p-5 sm:p-6">
           <dt className="font-display text-xl font-semibold tracking-[-0.015em]">{a.title}</dt>
           <dd className="mt-1.5 text-support text-ink-soft">{a.body}</dd>
         </div>
@@ -367,7 +349,7 @@ function EngagementTeaser({ service, index, tone }: { service: ServiceContent; i
             How every project runs
           </TextLink>
         </div>
-        <div className="self-start rounded-xl border bg-card p-6 sm:p-8 lg:col-span-5">
+        <div className="self-start rounded border border-line bg-card p-6 sm:p-8 lg:col-span-5">
           <p className="label text-ink-muted">How we engage</p>
           <h2 className="mt-3 text-display-sm text-ink">{model.name}</h2>
           <p className="mt-3 text-support text-ink-soft">{model.summary}</p>

@@ -10,7 +10,7 @@ import { demoMeta } from "@/data/demos";
 export function DemoTeaser() {
   const others = demoMeta.filter((d) => d.id !== "receptionist");
   return (
-    <Section tone="night" scene="wave" id="demos" spacing="compact" className="theme-dark">
+    <Section tone="night" id="demos" spacing="compact" className="theme-dark">
       <SectionHeading
         tone="dark"
         eyebrow="See it working"
@@ -24,23 +24,25 @@ export function DemoTeaser() {
           <ReceptionistDemo />
         </div>
         <div className="flex flex-col lg:col-span-4">
-          <h3 className="title-item text-ink">Three more to try</h3>
-          <ul className="mt-2 flex flex-1 flex-col max-sm:divide-y max-sm:divide-line max-sm:rounded-xl max-sm:border max-sm:border-line max-sm:bg-card sm:mt-3 sm:gap-3">
-            {others.map((d) => (
-              <li key={d.id} className="flex-1">
-                <Link
-                  href={`/solutions?demo=${d.id}#demos`}
-                  className="group flex h-full items-start justify-between gap-4 px-4 py-3 transition-colors duration-200 sm:rounded-xl sm:border sm:border-line sm:bg-card sm:p-5 sm:hover:border-accent"
-                >
-                  <span>
-                    <span className="block text-support font-semibold text-ink">{d.tab}</span>
-                    <span className="mt-0.5 block text-sm leading-snug text-ink-soft max-sm:hidden">{d.title}</span>
-                  </span>
-                  <ArrowUpRight size={18} aria-hidden className="mt-0.5 flex-none text-ink-muted transition-colors group-hover:text-accent" />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-1 flex-col overflow-hidden rounded border border-line bg-card">
+            <h3 className="border-b border-line px-4 py-3 text-sm font-semibold text-ink sm:px-5 sm:py-4 sm:text-lg">Three more to try</h3>
+            <ul className="flex flex-1 flex-col divide-y divide-line">
+              {others.map((d) => (
+                <li key={d.id} className="flex-1">
+                  <Link
+                    href={`/solutions?demo=${d.id}#demos`}
+                    className="group flex h-full items-start justify-between gap-4 px-4 py-3 transition-colors duration-200 hover:bg-white/[0.03] sm:p-5"
+                  >
+                    <span>
+                      <span className="block text-support font-semibold text-ink">{d.tab}</span>
+                      <span className="mt-0.5 block text-sm leading-snug text-ink-soft max-sm:hidden">{d.title}</span>
+                    </span>
+                    <ArrowUpRight size={18} aria-hidden className="mt-0.5 flex-none text-ink-muted transition-colors group-hover:text-ember-bright" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
           <TextLink href="/solutions#demos" className="mt-4 max-sm:hidden">
             Open the interactive lab
           </TextLink>

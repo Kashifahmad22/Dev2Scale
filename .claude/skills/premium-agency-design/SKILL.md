@@ -67,10 +67,18 @@ Defined in `src/app/globals.css`:
   product visuals excepted).
 - Mono `.label` only for eyebrows, indices, demo/evidence tags and illustration captions.
 
+## Cards: one frame, never a card inside a card
+- One hairline frame (`FRAME` in `ui/DeviceFrame`, 0–4px radius). Media runs edge to edge inside it.
+  No mats, bezels, inner shadows or overlapping floating cards.
+- Split regions with hairlines (`border-line`, `divide-line`), not with nested boxes or tinted panels.
+- Conversations use `ui/TranscriptLine`, not bubbles. Demos use `DemoFrame` + `DemoPane`.
+- Surface follows the section: `#0D1426` cards on dark, white cards on light. No beige or cream mock UI.
+- Desktop + phone captures share one frame (`ScreenPair`); tall captures sit in a row (`ShotRow`).
+
 ## Composition inventory (pick, don't repeat)
 | Pattern | Where it is used | Component |
 | --- | --- | --- |
-| Poster type over the glass mark | Home hero | `home/Hero`, `world/WorldSlot` |
+| Poster type over the glass mark | Home hero | `home/Hero`, `home/HeroStage` |
 | Before/after matrix with bridges | Home | `home/BeforeAfter` |
 | Inputs → core → outcomes | Home | `home/SystemFlow` |
 | Scroll-turned arc of numbered cards | Home process | `home/ArcDial` |
