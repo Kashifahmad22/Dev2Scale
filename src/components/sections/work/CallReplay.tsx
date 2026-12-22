@@ -1,11 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, CircleDashed, PhoneIncoming, RotateCcw } from "lucide-react";
 import { useId, useState } from "react";
 import type { CallMoment } from "@/data/work";
-import { EASE_CLEAN } from "@/lib/animations";
-import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 import { cn } from "@/lib/utils";
 
 /**
@@ -24,7 +21,6 @@ export function CallReplay({
   compact?: boolean;
 }) {
   const [active, setActive] = useState(0);
-  const reduce = useSafeReducedMotion();
   const baseId = useId();
   const moment = moments[active];
   const done = active === moments.length - 1;
@@ -95,23 +91,12 @@ export function CallReplay({
       <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${active}`} className="grid lg:grid-cols-12">
         {/* Conversation */}
         <div className={cn("border-white/10 px-5 py-6 sm:px-6 lg:col-span-7 lg:border-r", compact ? "min-h-[20rem]" : "min-h-[26rem]")}>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.ol
-              key={moment.id}
-              className="space-y-3"
-              initial="hidden"
-              animate="show"
-              exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.15 } }}
-              variants={{ hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.45 } } }}
-            >
+          <ol key={moment.id} className="space-y-3">
               {moment.lines.map((line, i) => (
-                <motion.li
+                <li
                   key={i}
-                  variants={{
-                    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 10 },
-                    show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.4, ease: EASE_CLEAN } },
-                  }}
-                  className={cn("flex flex-col", line.speaker === "caller" ? "items-end" : "items-start")}
+                  style={{ animationDelay: `${i * 0.45}s` }}
+                  className={cn("flex animate-fade-up flex-col motion-reduce:animate-none", line.speaker === "caller" ? "items-end" : "items-start")}
                 >
                   <span className="mb-1 font-mono text-xs font-medium uppercase tracking-[0.14em] text-white/70">
                     {line.speaker === "caller" ? "Caller" : "AI receptionist"}
@@ -124,10 +109,9 @@ export function CallReplay({
                   >
                     {line.text}
                   </span>
-                </motion.li>
+                </li>
               ))}
-            </motion.ol>
-          </AnimatePresence>
+          </ol>
           <p className="mt-6 border-t border-white/10 pt-4 text-sm leading-relaxed text-white/65">
             <span className="font-semibold text-white">Why it matters: </span>
             {moment.insight}

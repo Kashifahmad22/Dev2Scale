@@ -45,7 +45,7 @@ export function Section({
         TONES[tone],
         spacing === "default" && "py-section",
         spacing === "tight" && "py-section-tight",
-        spacing === "compact" && "py-9 lg:py-[3.75rem]",
+        spacing === "compact" && "py-7 lg:py-[3.25rem]",
         divider && (tone === "night" ? "border-t border-line-dark" : "border-t"),
         id && "scroll-mt-20",
         className,

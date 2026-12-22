@@ -33,6 +33,8 @@ export interface ServiceContent {
   hero: { eyebrow: string; title: string; accent: string; intro: string };
   problem: { title: string; intro: string; points: { title: string; body: string }[] };
   deliverables: { title: string; items: { title: string; body: string }[] };
+  /** Plain-English answers to "can I trust it?", shown beside the demo. */
+  assurances?: { title: string; body: string }[];
   useCases: { title: string; items: { who: string; what: string }[] };
   approach: { title: string; steps: { title: string; body: string }[] };
   feature: ServiceFeature;
@@ -450,6 +452,20 @@ export const services: ServiceContent[] = [
         },
       ],
     },
+    assurances: [
+      {
+        title: "Speed",
+        body: "It picks up when the call or message arrives, evenings and Sundays included. You test it with us before customers do.",
+      },
+      {
+        title: "Guardrails",
+        body: "It answers only from information you have approved, and it is told what it must not answer.",
+      },
+      {
+        title: "Handover",
+        body: "When a person is needed, your team gets an alert with a summary, so the customer doesn’t have to start again.",
+      },
+    ],
     useCases: {
       title: "Good fits for AI",
       items: [

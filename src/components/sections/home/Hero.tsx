@@ -1,17 +1,17 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { JourneyLine } from "@/components/visuals/JourneyLine";
 import { primaryCta } from "@/config/site";
-import { pillars } from "@/data/agency";
-import { heroContent } from "@/data/home";
+import { heroContent, heroPillars } from "@/data/home";
 import { cn } from "@/lib/utils";
 
 const BAR = { build: "bg-accent-bright", automate: "bg-signal-bright", grow: "bg-ember-bright" } as const;
 
 /**
- * Hero: point of view, the customer journey line with customers falling out
- * at the gaps, and the three pillars as the answer. Text and buttons render
- * at full opacity on first paint; only the journey dots move.
+ * Hero, built for a ten-second read: the line, what we build and for whom,
+ * one main action, and the three pillars in plain words. All of it fits the
+ * first screen on a phone and a laptop. Nothing moves.
  */
 export function Hero() {
   const lines = heroContent.headline;
@@ -26,14 +26,11 @@ export function Hero() {
         aria-hidden
         className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_70%_30%,black,transparent_85%)]"
       />
-      <Container className="relative pt-[calc(var(--header-height)+1.25rem)] lg:pt-[calc(var(--header-height)+2.5rem)]">
-        <p className="label flex items-center gap-3 text-white/70">
-          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-danger-bright" />
-          {heroContent.eyebrow}
-        </p>
+      <Container className="relative pt-[calc(var(--header-height)+0.75rem)] sm:pt-[calc(var(--header-height)+2.5rem)] lg:pt-[calc(var(--header-height)+6.5rem)]">
+        <p className="text-sm font-medium text-white/75">{heroContent.eyebrow}</p>
 
-        <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h1 className="font-display text-display-2xl font-semibold lg:col-span-8">
+        <div className="mt-3 grid gap-4 sm:mt-5 sm:gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <h1 className="font-display text-[clamp(2.375rem,1rem+5vw,5.375rem)] font-semibold leading-[0.96] tracking-[-0.045em] max-[359px]:text-[2.125rem] lg:col-span-7">
             {lines.map((line, i) => (
               <span key={line} className={cn("block", i === lines.length - 1 ? "text-white/65" : "text-white")}>
                 {line}{" "}
@@ -41,9 +38,9 @@ export function Hero() {
             ))}
           </h1>
 
-          <div className="lg:col-span-4 lg:pb-3">
-            <p className="max-w-[30rem] text-lead text-white/80">{heroContent.intro}</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-start">
+          <div className="lg:col-span-5 lg:pb-2">
+            <p className="max-w-[34rem] text-body text-white/85 sm:text-lead">{heroContent.intro}</p>
+            <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-3">
               <Button href={primaryCta.href} size="lg" variant="inverse">
                 {primaryCta.label}
               </Button>
@@ -54,29 +51,24 @@ export function Hero() {
           </div>
         </div>
 
-        <figure className="mt-8 border-t border-white/10 pt-5 lg:mt-12">
-          <JourneyLine mode="flow" tone="dark" />
-          <figcaption className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-sm text-white/70">
-            <span className="flex items-center gap-2">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-danger-bright" />
-              Six places a customer slips away
-            </span>
-            <span>{heroContent.audience}</span>
-          </figcaption>
-        </figure>
-
-        <ul className="mt-5 grid grid-cols-3 border-t border-white/10">
-          {pillars.map((p, i) => (
+        <ul className="mt-6 grid border-t border-white/15 sm:mt-10 sm:grid-cols-3 lg:mt-20">
+          {heroPillars.map((p, i) => (
             <li
               key={p.id}
-              className={cn(
-                "relative py-4 sm:py-5",
-                i > 0 && "border-l border-white/10 pl-4 sm:pl-6",
-              )}
+              className={cn("relative border-white/10 max-sm:border-t max-sm:first:border-t-0", i > 0 && "sm:border-l sm:pl-6")}
             >
-              <span aria-hidden className={cn("absolute top-[-1px] h-[3px] w-8", BAR[p.id])} />
-              <p className="font-display text-lg font-semibold">{p.label}</p>
-              <p className="mt-1 text-xs leading-5 text-white/70 sm:text-sm">{p.services.map((s) => s.label).join(" · ")}</p>
+              <span aria-hidden className={cn("absolute max-sm:inset-y-3 max-sm:left-0 max-sm:w-[3px] sm:top-[-2px] sm:h-[3px] sm:w-10", BAR[p.id])} />
+              <Link
+                href={p.href}
+                prefetch={false}
+                className="group flex h-full items-center justify-between gap-3 py-2.5 max-sm:pl-4 sm:items-start sm:py-6 sm:pr-5"
+              >
+                <span>
+                  <span className="block font-display text-lg font-semibold sm:text-2xl">{p.label}</span>
+                  <span className="block text-sm leading-snug text-white/75 sm:mt-1.5 sm:max-w-[34ch] sm:text-support">{p.line}</span>
+                </span>
+                <ArrowRight size={16} aria-hidden className="flex-none text-white/50 transition-colors group-hover:text-white sm:mt-2" />
+              </Link>
             </li>
           ))}
         </ul>

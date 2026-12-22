@@ -105,10 +105,8 @@ visuals below the text, secondary floating cards dropped (store card on `Website
 workflow nodes in a single column, creative crops shortened.
 
 ## Motion
-- Default is **still**. An entrance (fade + 16–24px rise, 0.5–0.7s, `ease-clean`, once,
-  stagger 60–90ms) is opt-in via `enter` and reserved for sequences whose order is the
-  content. Never animate headings, paragraphs or card grids by default. One motion verb per
-  section, never the same verb twice in a row (motion-system skill → Vocabulary).
+- Default is **still**, and the homepage does not move at all (motion-system skill). Nothing
+  enters on scroll or advances by itself.
 - Micro: arrow nudge / rotate on hover, underline grow on links, 150–200ms.
 - Narrative loops only (see principle 6). No parallax scroll-jacking, no cursor followers,
   no decorative carousels.

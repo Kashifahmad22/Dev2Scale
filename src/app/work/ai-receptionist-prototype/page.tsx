@@ -131,7 +131,7 @@ export default function ReceptionistPrototypePage() {
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={0.08}>
+          <Reveal>
             <p className="label flex items-center gap-2 text-warning">
               <Wrench size={15} aria-hidden /> We’d fix
             </p>

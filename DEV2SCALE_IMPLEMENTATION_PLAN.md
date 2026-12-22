@@ -93,3 +93,18 @@ Implementation notes:
 - The reported "Application error" could not be reproduced. The hardening is
   `global-error.tsx` plus guards for missing browser APIs.
 - Older `DEV2SCALE_*` reports describe the site before this refactor.
+
+## Homepage clarity refactor (December 2026)
+
+A live review found the homepage failed a 10-second client test: repeated timelines, jargon,
+auto-advancing players and sideways-scrolling chips. Decisions:
+
+- `/` follows the rules listed under Direction in `CLAUDE.md`. The JourneyLine motif, the
+  auto-playing stage player and the Business View / System Architecture toggle are gone from it.
+- Wiring diagrams stay on `/solutions` (a switch on each demo) and on the automation and AI service
+  pages (a closed disclosure), labelled "How it’s wired (for technical teams)".
+- `framer-motion` was removed. Nothing left needed it, and it was loaded on every page. The small
+  mono and serif fonts are no longer preloaded.
+- Case-study galleries mount only the selected screenshot, so no hidden tab holds an unloaded image.
+- `/services/ai-systems` answers Speed, Guardrails and Handover in words. No response-time figure is
+  given because none has been measured.

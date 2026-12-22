@@ -137,36 +137,15 @@ const config: Config = {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0.35" },
         },
-        "dash-flow": {
-          to: { strokeDashoffset: "-24" },
-        },
         progress: {
           from: { transform: "scaleX(0)" },
           to: { transform: "scaleX(1)" },
-        },
-        marquee: {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(-50%)" },
-        },
-        "rise-in": {
-          from: { transform: "translateY(105%)" },
-          to: { transform: "translateY(0)" },
-        },
-        "signal-run": {
-          "0%": { transform: "translateY(0)", opacity: "0" },
-          "10%": { opacity: "1" },
-          "90%": { opacity: "1" },
-          "100%": { transform: "translateY(var(--signal-distance, 200px))", opacity: "0" },
         },
       },
       animation: {
         "fade-up": "fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both",
         progress: "progress var(--progress-duration, 4s) linear both",
-        "signal-run": "signal-run 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite",
         "soft-pulse": "pulse 2.4s ease-in-out infinite",
-        "dash-flow": "dash-flow 1.2s linear infinite",
-        marquee: "marquee var(--marquee-duration, 40s) linear infinite",
-        "rise-in": "rise-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both",
       },
     },
   },

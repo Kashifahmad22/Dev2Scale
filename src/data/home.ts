@@ -5,6 +5,7 @@
  */
 
 import type { PillarId } from "@/data/agency";
+import type { DemoId } from "@/data/demos";
 
 export interface FaqItem {
   question: string;
@@ -12,44 +13,132 @@ export interface FaqItem {
 }
 
 export const heroContent = {
-  eyebrow: "Websites · Systems · Marketing",
-  /** Point of view, rendered as masked lines; the last line is the muted clause. */
+  eyebrow: "For D2C brands and growing businesses",
+  /** Point of view; the last line is the muted clause. */
   headline: ["Good businesses", "lose customers", "in the gaps."],
   intro:
-    "Between the ad and the website. The enquiry and the reply. The follow-up and the sale. We design the website, systems and marketing of growing brands and businesses as one connected journey — so the customers you’ve earned don’t slip away.",
-  secondaryCta: { label: "See where customers drop off", href: "#gaps" },
-  audience: "For D2C brands, growing SMEs and ambitious service firms, in India and beyond.",
+    "We build websites, online stores, WhatsApp and AI automation, and Meta and Google Ads for D2C brands and growing SMEs. All built to work together, so fewer customers slip away.",
+  secondaryCta: { label: "See our work", href: "#work" },
 };
 
-/** Honest credibility: things a visitor can check for themselves. */
+/** The three pillars in one plain line each (hero strip). */
+export const heroPillars: { id: PillarId; label: string; line: string; href: string }[] = [
+  { id: "build", label: "Build", line: "Websites, online stores and landing pages", href: "/services/websites" },
+  { id: "automate", label: "Automate", line: "WhatsApp, AI receptionists and follow-ups", href: "/services/automation" },
+  { id: "grow", label: "Grow", line: "Meta and Google Ads, with clear reports", href: "/services/performance-marketing" },
+];
+
+export interface HomeGap {
+  title: string;
+  problem: string;
+  /** What we build to fix it. */
+  fix: string;
+  pillar: PillarId;
+  /** Short label in the enquiry form's gap picker. */
+  short: string;
+}
+
+/** Six places customers slip away, in the order a customer meets them. */
+export const homeGaps: HomeGap[] = [
+  {
+    title: "Ads you can’t measure",
+    problem: "You spend, but can’t see which ad sold.",
+    fix: "Tracked landing pages, clear reports",
+    pillar: "grow",
+    short: "Hard-to-track ads",
+  },
+  {
+    title: "An outdated website",
+    problem: "Visitors judge you before they call.",
+    fix: "A fast new website or online store",
+    pillar: "build",
+    short: "Outdated website",
+  },
+  {
+    title: "Missed calls and messages",
+    problem: "After hours, buyers try someone else.",
+    fix: "AI receptionist and WhatsApp replies",
+    pillar: "automate",
+    short: "Missed enquiries",
+  },
+  {
+    title: "Hours lost to copy-paste",
+    problem: "Your team types leads into a sheet.",
+    fix: "Every enquiry saved automatically",
+    pillar: "automate",
+    short: "Manual data entry",
+  },
+  {
+    title: "Tools that don’t talk",
+    problem: "Customer details sit in different places.",
+    fix: "One connected list of customers",
+    pillar: "automate",
+    short: "Disconnected tools",
+  },
+  {
+    title: "Leads that go quiet",
+    problem: "You reply once, then never again.",
+    fix: "Follow-ups that send themselves",
+    pillar: "automate",
+    short: "Weak follow-up",
+  },
+];
+
+/** The homepage's one journey: what we build, in the order a sale happens. */
+export const growthSteps: { title: string; body: string; service: string; href: string }[] = [
+  {
+    title: "Bring buyers in",
+    body: "Ads aimed at people likely to buy.",
+    service: "Ads",
+    href: "/services/performance-marketing",
+  },
+  {
+    title: "Turn visits into enquiries",
+    body: "A fast site with one clear next step.",
+    service: "Websites and stores",
+    href: "/services/websites",
+  },
+  {
+    title: "Reply in seconds",
+    body: "WhatsApp and calls, day and night.",
+    service: "AI receptionist",
+    href: "/services/ai-systems",
+  },
+  {
+    title: "Follow up automatically",
+    body: "Reminders go out on their own.",
+    service: "Automation",
+    href: "/services/automation",
+  },
+  {
+    title: "Track what actually sold",
+    body: "See which ad led to each sale.",
+    service: "Tracking",
+    href: "/services/performance-marketing",
+  },
+];
+
+/** Four things a visitor can check for themselves. */
 export const credibilityPoints = [
   {
-    phrase: "Scope & investment agreed in writing before anything starts.",
-    title: "Scope & investment in writing",
-    body: "A written proposal, fixed milestones and zero hidden fees. Third-party accounts sit in your name.",
+    title: "Written scope first",
+    body: "Agreed in writing before anything starts.",
     href: "/process",
-    link: "How we agree scope",
   },
   {
-    phrase: "Results come with their source.",
-    title: "Real work, with context",
-    body: "Results are shown with their source and caveats — never as round, unexplained numbers.",
+    title: "Results with their source",
+    body: "Every number says where it came from.",
     href: "/work",
-    link: "See our work",
   },
   {
-    phrase: "Demos you can click through.",
-    title: "Demos you can try",
-    body: "Click through working demonstrations of the automations we build.",
+    title: "Working demos",
+    body: "Try what we build before you call.",
     href: "/solutions",
-    link: "Try the demos",
   },
   {
-    phrase: "Everything is built in your name.",
-    title: "You own what we build",
-    body: "Domains, ad accounts, code and workflow tools sit in your name — not ours.",
+    title: "Everything in your name",
+    body: "Domains, ad accounts and code are yours.",
     href: "/process#ownership",
-    link: "See the hand-over list",
   },
 ];
 
@@ -57,14 +146,14 @@ export const credibilityPoints = [
 export const aboutContent = {
   title: "Technical enough to build it.",
   accent: "Commercial enough to know why.",
-  body: "Dev2Scale brings development, automation and marketing under one roof, so the people building your website also understand the campaign pointing at it and the workflow behind it.",
+  body: "Development, automation and marketing under one roof, so the people building your website also understand the ads pointing at it.",
 };
 
 /** Homepage closing CTA. */
 export const homeCta = {
   title: "Every business leaks somewhere.",
   accent: "Let’s find yours.",
-  body: "A free, no-obligation conversation about where customers come from, where they drop off, and what’s worth fixing first. You leave with a practical next step, whether or not you work with us.",
+  body: "A free, no-obligation chat about where you lose customers and what to fix first.",
 };
 
 /** Technologies we build with — listed as tools, not as partnerships. */
@@ -133,6 +222,9 @@ export interface Industry {
   name: string;
   need: string;
   typical: string[];
+  /** The demo closest to this business (id in data/demos.ts). */
+  demo: DemoId;
+  service: { label: string; href: string };
 }
 
 export const industries: Industry[] = [
@@ -140,31 +232,43 @@ export const industries: Industry[] = [
     name: "D2C & eCommerce brands",
     need: "A store that converts, and campaigns measured on sales.",
     typical: ["Store build", "Abandoned-cart follow-up", "Performance campaigns"],
+    demo: "follow-up",
+    service: { label: "eCommerce stores", href: "/services/ecommerce" },
   },
   {
     name: "Growing SMEs",
     need: "Sales, operations and marketing that keep up as enquiries climb.",
     typical: ["CRM and workflow automation", "Conversion-focused website", "Lead generation"],
+    demo: "crm",
+    service: { label: "Automation", href: "/services/automation" },
   },
   {
     name: "Professional & service firms",
     need: "Credibility up front, qualified consultations booked, and follow-ups that don’t rely on memory.",
     typical: ["Authority website", "Lead qualification", "Booking and follow-up flows"],
+    demo: "follow-up",
+    service: { label: "Websites", href: "/services/websites" },
   },
   {
     name: "Retail & wholesale",
     need: "Footfall, repeat buyers and bulk enquiries handled quickly.",
     typical: ["Catalogue website", "WhatsApp enquiry flows", "Local Meta campaigns"],
+    demo: "whatsapp",
+    service: { label: "Performance marketing", href: "/services/performance-marketing" },
   },
   {
     name: "Startups",
     need: "Launch fast, learn what converts, automate before hiring.",
     typical: ["Landing pages", "Web app MVPs", "n8n operations"],
+    demo: "crm",
+    service: { label: "Websites", href: "/services/websites" },
   },
   {
     name: "Local showrooms & clinics",
     need: "Found on Google, easy to call, never missing an enquiry.",
     typical: ["Business website", "AI receptionist", "Local lead generation"],
+    demo: "receptionist",
+    service: { label: "AI systems", href: "/services/ai-systems" },
   },
 ];
 

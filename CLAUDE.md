@@ -39,7 +39,7 @@ QA report. Demos must be labelled as demonstrations. Never publish service price
 ## Stack
 
 Next.js 14.2 (App Router) · React 18 · TypeScript (strict) · Tailwind CSS 3.4 ·
-Framer Motion 11 · Lucide React. No UI kit, no form library, no CSS-in-JS.
+Lucide React. Motion is plain CSS. No UI kit, no form library, no CSS-in-JS.
 Do not add dependencies without a documented reason.
 
 ```
@@ -57,7 +57,7 @@ src/components/
                     VerifiedQuoteSlot, ClientLogoStripSlot, BeforeAfterCompare,
                     FounderPortraitCard — empty data renders nothing
   motion/           ScrollProgress (see motion-system skill)
-  visuals/          JourneyLine (homepage motif) + product illustrations with fictional
+  visuals/          BookedEnquiry (homepage example) + product illustrations with fictional
                     businesses: EnquiryJourney, WebsiteMock, StoreMock, WorkflowCanvas,
                     CallConsole, CampaignBoard
 src/data/           agency.ts (engagement models, work, process, terms), home.ts,
@@ -66,7 +66,7 @@ src/data/           agency.ts (engagement models, work, process, terms), home.ts
                     services.ts, demos.ts, work.ts (portfolio + case studies),
                     testimonials.ts (permission-gated) — typed data, no JSX
 src/config/site.ts  identity, contact channels, nav, footer
-src/lib/            seo.ts, schema.ts, contact.ts, animations.ts, utils.ts
+src/lib/            seo.ts, schema.ts, contact.ts, utils.ts
 ```
 
 ## Design system
@@ -100,17 +100,22 @@ Type: `font-display` Bricolage Grotesque (headings), `font-sans` Inter (body),
 (`tone`, `wideAside`). Reading scale: `text-lead`, `text-body`, `text-support`,
 `title-item` (globals.css) — no ad-hoc 13–14px body copy.
 
-Direction (see `DEV2SCALE_DESIGN_DIRECTION.md`): the site is a **conversion machine** —
-"one enquiry, followed end to end". The homepage is **one story** —
-Understand → Recognise → Envision → Trust → Act (`DEV2SCALE_STORYBOARD.md`) — carried by
-one motif, the customer journey line (`visuals/JourneyLine`): leaking in the hero, inspected
-in `home/Gaps` (follows hover/swipe), closed in `home/ConnectedSystems` (Business View / System Architecture), chosen in the final CTA's
-`home/GapPicker`. Dark-led home (night hero, night connected journey, night demos, night closing CTA);
-poster-scale type; realistic, labelled product visuals instead of icons or skeleton
-bars; motion only where it narrates a sequence, always with a reduced-motion final
-state. Motion is opt-in: `Reveal`/`RevealGroup` render static unless given `enter`, and
-each homepage section uses at most one motion verb (vocabulary and per-section map in
-`DEV2SCALE_DESIGN_SYSTEM.md`) — no two consecutive sections share an ambient one. Routes with a night hero must be listed in `DARK_HERO_ROUTES` (Navbar). The
+Direction: the homepage must pass a **10-second client test**. A D2C founder or SME owner
+understands what we build, for whom, and what to do next without clicking, waiting or decoding
+anything. Rules for `/` (founder decision, December 2026; older `DEV2SCALE_*` reports describe
+earlier versions):
+
+- Plain English only. No technical vocabulary (triggers, queues, UTM, CRM upsert, n8n…). Wiring
+  diagrams live on `/solutions` and the automation and AI service pages, behind an optional
+  "How it’s wired (for technical teams)" control.
+- One journey visual at most: the five steps in `home/ConnectedSystems`. No timelines elsewhere.
+- Nothing auto-advances, loops or enters on scroll. Everything is visible without a click.
+- No sideways-scrolling strips at any width; chips wrap.
+- Budget: about 6,000px tall at 1440 and 8,000px at 390; no section over about 900px at 1440
+  except Selected Work. The hero's three pillars stay inside the first screen on a phone.
+
+Night hero, night "What we build" and night closing CTA; realistic, labelled product visuals
+instead of icons. `Reveal`/`RevealGroup` are static layout wrappers. Routes with a night hero must be listed in `DARK_HERO_ROUTES` (Navbar). The
 art-direction principles, composition inventory and quality checklist are in
 `.claude/skills/premium-agency-design/SKILL.md`.
 

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { demoSystems } from "@/data/systems";
 import { DualLensShowcase } from "@/components/story/DualLensShowcase";
 import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
-import { demoMeta, type DemoId } from "@/data/demos";
+import { demoMeta, OPEN_DEMO_EVENT, type DemoId } from "@/data/demos";
 import { TextLink } from "@/components/ui/Button";
 import { ReceptionistDemo } from "@/components/sections/demos/ReceptionistDemo";
 import { WhatsAppDemo } from "@/components/sections/demos/WhatsAppDemo";
@@ -22,7 +22,7 @@ const WIDGETS: Record<DemoId, () => JSX.Element> = {
 /**
  * Tabbed interactive demonstrations (WAI-ARIA tabs pattern with arrow keys).
  * Pass `ids` to show a subset; one id renders without tabs. `lens` adds the
- * Business View / System Architecture toggle. `?demo=<id>` opens that demo.
+ * customer view / "How it's wired" toggle. `?demo=<id>` opens that demo.
  */
 export function InteractiveDemos({
   ids,
@@ -43,7 +43,10 @@ export function InteractiveDemos({
   useEffect(() => {
     const wanted = demoMeta.find((d) => d.id === new URLSearchParams(window.location.search).get("demo"));
     if (wanted && (!ids || ids.includes(wanted.id))) setActive(wanted.id);
-    // Deep link, read once on load.
+    const onOpen = (e: Event) => setActive((e as CustomEvent<DemoId>).detail);
+    window.addEventListener(OPEN_DEMO_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_DEMO_EVENT, onOpen);
+    // Deep link read once on load; later requests on the same page arrive as events.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -60,7 +63,7 @@ export function InteractiveDemos({
   return (
     <div>
       {list.length > 1 ? (
-        <div role="tablist" aria-label="Demonstrations" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0">
+        <div role="tablist" aria-label="Demonstrations" className="flex flex-wrap gap-2">
           {list.map((d, i) => {
             const selected = d.id === active;
             return (

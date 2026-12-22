@@ -32,13 +32,13 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line-dark bg-night text-white/70">
-      <Container className="py-9 lg:py-12">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-7 lg:grid-cols-12">
+      <Container className="py-7 lg:py-12">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-5 lg:grid-cols-12">
           <div className="col-span-2 lg:col-span-4">
             <Logo tone="inverse" />
-            <p className="mt-4 max-w-sm text-support text-white/70">{footerContent.statement}</p>
+            <p className="mt-3 max-w-sm text-support text-white/70">{footerContent.statement}</p>
             {socials.length ? (
-              <ul className="mt-5 flex gap-2">
+              <ul className="mt-4 flex gap-2">
                 {socials.map(({ href, icon: Icon, label }) => (
                   <li key={label}>
                     <a
@@ -59,7 +59,7 @@ export function Footer() {
           {footerContent.columns.map((col) => (
             <div key={col.heading} className="min-w-0 lg:col-span-2">
               <h2 className="label font-mono text-white/70">{col.heading}</h2>
-              <ul className="mt-3">
+              <ul className="mt-2 lg:mt-3">
                 {col.links.map((link) => (
                   <li key={link.href}>
                     <Link href={link.href} className={linkClass}>
@@ -90,7 +90,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-9 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line-dark pt-6 text-sm text-white/70 lg:mt-12">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line-dark pt-4 text-sm lg:pt-6 text-white/70 lg:mt-12">
           <p>
             © {year} {siteConfig.company.legalName}. All rights reserved.
           </p>

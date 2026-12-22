@@ -1,5 +1,8 @@
 # Dev2Scale — Homepage storyboard
 
+> Superseded in December 2026 by the homepage clarity refactor. The rules in force are in
+> `CLAUDE.md` (Direction) and the section map in `DEV2SCALE_DESIGN_SYSTEM.md`. Kept as history.
+
 **Story logic:** Understand → Recognise → Envision → Trust → Act.
 **Point of view (the spine):** businesses rarely lose customers for lack of effort. They lose
 them *in the gaps* between the ad, the website, the reply, the hand-off and the follow-up.

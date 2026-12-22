@@ -4,15 +4,15 @@ import { useId, useState } from "react";
 import { onTabListKeyDown } from "@/lib/tabs";
 import { cn } from "@/lib/utils";
 
-export type Lens = "business" | "system";
+type Lens = "business" | "system";
 
 const LENSES: { id: Lens; label: string }[] = [
-  { id: "business", label: "Business View" },
-  { id: "system", label: "System Architecture" },
+  { id: "business", label: "What the customer sees" },
+  { id: "system", label: "How it’s wired (for technical teams)" },
 ];
 
-/** The segmented control on its own, for hosts that render the panels themselves. */
-export function LensToggle({
+/** Segmented control; the two labels stack on phones. */
+function LensToggle({
   lens,
   onChange,
   controls,
@@ -30,7 +30,7 @@ export function LensToggle({
       role="tablist"
       aria-label="Choose a view"
       onKeyDown={(e) => onTabListKeyDown(e, active, (i) => onChange(LENSES[i].id))}
-      className={cn("inline-flex rounded-full border border-white/20 bg-night p-1", className)}
+      className={cn("flex flex-col rounded-[1.5rem] border border-white/20 bg-night p-1 sm:inline-flex sm:flex-row sm:rounded-full", className)}
     >
       {LENSES.map((l) => (
         <button
@@ -43,7 +43,7 @@ export function LensToggle({
           tabIndex={l.id === lens ? 0 : -1}
           onClick={() => onChange(l.id)}
           className={cn(
-            "min-h-10 whitespace-nowrap rounded-full px-4 text-sm max-[359px]:px-2.5 font-medium transition-colors duration-200",
+            "min-h-11 rounded-full px-4 text-sm font-medium transition-colors duration-200",
             l.id === lens ? "bg-white text-ink" : "text-white/75 hover:text-white",
           )}
         >

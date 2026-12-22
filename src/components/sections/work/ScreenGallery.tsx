@@ -30,7 +30,7 @@ export function ScreenGallery({ steps, url, source, id }: { steps: WalkthroughSt
         role="tablist"
         aria-label="Screens"
         onKeyDown={(e) => onTabListKeyDown(e, active, setActive)}
-        className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+        className="flex flex-wrap gap-2"
       >
         {steps.map((step, i) => {
           const on = i === active;
@@ -61,18 +61,17 @@ export function ScreenGallery({ steps, url, source, id }: { steps: WalkthroughSt
           <span className="mx-auto truncate rounded-md bg-card px-3 py-0.5 font-mono text-xs text-ink-muted">{url}</span>
         </div>
         <div className="relative" style={{ aspectRatio: `${width} / ${height}` }}>
-          {steps.map((step, i) => (
-            <Image
-              key={step.id}
-              src={step.shot.src}
-              alt={step.shot.alt}
-              width={step.shot.width}
-              height={step.shot.height}
-              loading="lazy"
-              sizes="(min-width: 1024px) 60vw, 100vw"
-              className={cn("absolute inset-0 h-full w-full object-cover object-top", i !== active && "invisible")}
-            />
-          ))}
+          {/* Only the chosen screen is in the page, so nothing hidden is ever downloaded. */}
+          <Image
+            key={steps[active].id}
+            src={steps[active].shot.src}
+            alt={steps[active].shot.alt}
+            width={steps[active].shot.width}
+            height={steps[active].shot.height}
+            loading="lazy"
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            className="absolute inset-0 h-full w-full object-cover object-top"
+          />
         </div>
       </div>
 

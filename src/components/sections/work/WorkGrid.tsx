@@ -20,7 +20,7 @@ export function WorkGrid({ cards }: { cards: WorkCard[] }) {
 
   return (
     <div>
-      <div role="group" aria-label="Filter projects" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-0.5 sm:mx-0 sm:flex-wrap sm:px-0">
+      <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
         {(["All", ...workFilters] as Filter[]).map((f) => {
           const on = f === filter;
           return (

@@ -32,7 +32,7 @@ export function CaseNav({ chapters }: { chapters: ChapterLink[] }) {
 
   return (
     <nav aria-label="Chapters">
-      <ol className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:px-0 lg:block">
+      <ol className="flex flex-wrap gap-2 lg:block">
         {chapters.map((c, i) => {
           const on = c.id === active;
           return (

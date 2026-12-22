@@ -3,7 +3,7 @@ name: frontend-engineering
 description: Engineering standards for the Dev2Scale Next.js 14 App Router codebase — server vs client components, component architecture, content/data flow, TypeScript, Tailwind usage, accessibility patterns and how to add pages or sections. Use whenever writing or refactoring code in src/.
 ---
 
-# Frontend Engineering (Next.js 14 · React 18 · TS · Tailwind · Framer Motion)
+# Frontend Engineering (Next.js 14 · React 18 · TS · Tailwind)
 
 ## When to use
 Any code change under `src/`, adding a route, component, API route, or content type.
@@ -19,14 +19,13 @@ src/components/
   sections/         composed sections (home/, demos/, ContactForm, FinalCTA …)
 src/data/        typed copy & data (agency, home, services, demos) — no JSX
 src/config/site.ts  identity, contact channels, nav, footer
-src/lib/            seo.ts, schema.ts, contact.ts, animations.ts, utils.ts
+src/lib/            seo.ts, schema.ts, contact.ts, utils.ts
 ```
 
 ## Rules
 1. **Check before creating.** Search `components/ui` and `components/sections` first. Extend a
    primitive with a prop before writing a near-duplicate.
-2. **Server first.** Only add `"use client"` for state, effects, browser APIs or Framer
-   Motion. Keep client islands small; pass plain data down.
+2. **Server first.** Only add `"use client"` for state, effects, or browser APIs. Keep client islands small; pass plain data down.
 3. **Content lives in `src/data`.** Components receive data via props or import typed
    content. No business facts hard-coded in JSX.
 4. **Links:** internal → `next/link` (Button does this automatically for `/` and `#`
@@ -35,8 +34,8 @@ src/lib/            seo.ts, schema.ts, contact.ts, animations.ts, utils.ts
    `satisfies` for literal data.
 6. **Styling:** Tailwind tokens only (`bg-canvas`, `text-ink`, `border-line`, `text-accent`…).
    No raw hex in components except inside illustrative mock UIs. Compose with `cn()`.
-7. **Motion:** use `Reveal` / variants from `lib/animations.ts`; honour
-   `useReducedMotion()`. Animate `opacity`/`transform` only.
+7. **Motion:** CSS only, see the motion-system skill; honour reduced motion with
+   `motion-safe:` or `useSafeReducedMotion()`. Animate `opacity`/`transform` only.
 8. **Accessibility:** semantic landmarks, one `h1` per page, sequential headings, buttons
    for actions/links for navigation, `aria-expanded`/`aria-controls` on disclosures,
    visible focus (`focus-visible:ring`), labels on every input, `alt` on images

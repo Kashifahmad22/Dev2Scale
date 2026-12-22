@@ -8,7 +8,6 @@
  * - No client statistics, uptime figures or failure rates.
  */
 import type { DemoId } from "@/data/demos";
-import type { StageId } from "@/data/stations";
 
 export type LaneId = "trigger" | "logic" | "data" | "fallback";
 
@@ -68,87 +67,6 @@ function flow(
   };
 }
 
-/** The system behind each station of the connected journey (homepage). */
-export const stationSystems: Record<StageId, SystemDiagram> = {
-  attract: flow(
-    {
-      title: "Campaign tracking",
-      basis: "typical",
-      ownershipBadge: "Client-owned ad account and pixel",
-      tradeOffNote: "Why the campaign ID travels with the lead: a click count can’t tell you which ad brought a customer.",
-      lanes: { fallback: "Fallback / human" },
-    },
-    [
-      ["Ad click", "Meta or Google, tagged with campaign and creative"],
-      ["Landing match", "Each ad opens the page that repeats its offer"],
-      ["Source record", "Campaign ID saved with the visit and the enquiry"],
-      ["Spend review", "A person approves budget changes, not a script"],
-    ],
-    ["UTM + click ID", "store source", "outside agreed cost"],
-  ),
-  convert: flow(
-    {
-      title: "Enquiry capture",
-      basis: "typical",
-      ownershipBadge: "Client-owned domain, hosting and repository",
-      tradeOffNote: "Why we validate on the server as well as the page: a form that only checks in the browser accepts anything a bot sends.",
-    },
-    [
-      ["Form, call or WhatsApp", "One clear action per page"],
-      ["Validate and de-duplicate", "Server checks, rate limit, spam trap"],
-      ["Lead record", "Name, need and source in one row"],
-      ["Direct channel", "If a send fails, the visitor gets WhatsApp with the message ready"],
-    ],
-    ["POST", "create lead", "delivery fails"],
-  ),
-  respond: flow(
-    {
-      title: "Instant reply",
-      basis: "typical",
-      ownershipBadge: OWNED,
-      tradeOffNote: "Why low-confidence answers go to a person: a wrong answer costs more than a slightly slower one.",
-    },
-    [
-      ["Message or call", "WhatsApp, web chat or phone"],
-      ["Queue + AI reply", "Answers from approved business information only"],
-      ["Slot and transcript", "Calendar hold, conversation saved"],
-      ["Staff hand-over", "Unsure or urgent: a person is alerted with the context"],
-    ],
-    ["webhook", "book + log", "low confidence"],
-  ),
-  qualify: flow(
-    {
-      title: "Qualification and CRM",
-      basis: "typical",
-      ownershipBadge: OWNED,
-      tradeOffNote: "Why every step is safe to run twice: messaging platforms can deliver the same event more than once.",
-    },
-    [
-      ["New lead event", "From the form, chat or call"],
-      ["Rules + scoring", "Idempotency check, then need, budget and timing"],
-      ["CRM upsert", "One contact per customer, with an owner"],
-      ["Retry, then alert", "Failed runs retry, then a person is told"],
-    ],
-    ["event", "update contact", "CRM unavailable"],
-  ),
-  close: flow(
-    {
-      title: "Follow-up and attribution",
-      basis: "typical",
-      ownershipBadge: "Client-owned CRM and reporting",
-      tradeOffNote: "Why a sale is confirmed by a person: only the business knows whether money changed hands.",
-    },
-    [
-      ["Deal stage changes", "Won, lost or gone quiet"],
-      ["Follow-up sequence", "Stops the moment the customer replies"],
-      ["Sale matched to source", "Campaign ID joined to the CRM record"],
-      ["Monthly review", "People decide what to scale and what to stop"],
-    ],
-    ["stage event", "write outcome", "unmatched sale"],
-  ),
-};
-
-/** The system behind each interactive demo (/solutions lab). */
 export const demoSystems: Record<DemoId, SystemDiagram> = {
   receptionist: {
     title: "AI receptionist",

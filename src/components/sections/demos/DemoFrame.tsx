@@ -54,7 +54,7 @@ export function DemoButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors disabled:opacity-50",
+        "inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors disabled:opacity-50",
         variant === "primary"
           ? "bg-accent text-white hover:bg-accent-hover"
           : "border border-strong text-ink hover:border-ink",
