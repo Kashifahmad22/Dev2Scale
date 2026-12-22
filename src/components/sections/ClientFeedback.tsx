@@ -16,7 +16,7 @@ export function ClientFeedback({ tone = "paper" }: { tone?: "paper" | "canvas" }
   return (
     <section aria-labelledby="feedback-title" className={cn("py-section", tone === "paper" ? "bg-paper" : "bg-canvas")}>
       <Container>
-        <h2 id="feedback-title" className="flex items-center gap-3 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ink-muted">
+        <h2 id="feedback-title" className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.16em] text-ink-muted">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           In our clients’ words
         </h2>

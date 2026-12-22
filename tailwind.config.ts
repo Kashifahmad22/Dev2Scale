@@ -26,7 +26,7 @@ const config: Config = {
         ink: {
           DEFAULT: "#0B1533",
           soft: "#434C69",
-          muted: "#5F6782",
+          muted: "#4C546E",
         },
         accent: {
           DEFAULT: "#0B5FE8",
@@ -160,7 +160,7 @@ const config: Config = {
         },
       },
       animation: {
-        "fade-up": "fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both",
+        "fade-up": "fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both",
         progress: "progress var(--progress-duration, 4s) linear both",
         "signal-run": "signal-run 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite",
         "soft-pulse": "pulse 2.4s ease-in-out infinite",

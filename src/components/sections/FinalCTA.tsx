@@ -4,7 +4,7 @@ import { Eyebrow } from "@/components/ui/SectionHeading";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { GapPicker } from "@/components/sections/home/GapPicker";
 import { finalCtaContent } from "@/data/home";
-import { getWhatsAppUrl, siteConfig } from "@/config/site";
+import { getWhatsAppUrl, primaryCta, siteConfig } from "@/config/site";
 
 const NEXT_STEPS = [
   "Tell us about the business and what isn’t working.",
@@ -29,7 +29,6 @@ export function FinalCTA({
   title = finalCtaContent.title,
   accent = finalCtaContent.accent,
   body = finalCtaContent.body,
-  ctaLabel = "Let’s talk about your project",
   ctaHref = "/contact",
   withForm = false,
   withGaps = false,
@@ -37,7 +36,6 @@ export function FinalCTA({
   title?: string;
   accent?: string;
   body?: string;
-  ctaLabel?: string;
   /** Contextual destination, e.g. /contact?need=websites. */
   ctaHref?: string;
   withForm?: boolean;
@@ -71,7 +69,7 @@ export function FinalCTA({
               <ol className="mt-10 space-y-5">
                 {NEXT_STEPS.map((step, i) => (
                   <li key={step} className="flex gap-4 text-support text-white/80">
-                    <span className="font-mono text-[0.75rem] text-signal-bright">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-mono text-xs text-signal-bright">{String(i + 1).padStart(2, "0")}</span>
                     {step}
                   </li>
                 ))}
@@ -80,7 +78,7 @@ export function FinalCTA({
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               {!withForm ? (
                 <Button href={ctaHref} size="lg" variant="inverse">
-                  {ctaLabel}
+                  {primaryCta.label}
                 </Button>
               ) : null}
               {whatsapp ? (
@@ -95,7 +93,7 @@ export function FinalCTA({
               ) : null}
             </div>
             {withForm && siteConfig.contact.email ? (
-              <p className="mt-8 text-sm text-white/50">
+              <p className="mt-8 text-sm text-white/70">
                 Prefer email?{" "}
                 <a href={`mailto:${siteConfig.contact.email}`} className="text-white/80 underline underline-offset-2 hover:text-white">
                   {siteConfig.contact.email}

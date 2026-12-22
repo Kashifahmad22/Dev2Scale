@@ -8,14 +8,14 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { siteConfig } from "@/config/site";
+import { primaryCta, siteConfig } from "@/config/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "About Dev2Scale",
   description:
-    "Dev2Scale is a founder-led digital growth and automation partner for businesses in India and beyond — combining web development, automation and performance marketing.",
+    "Dev2Scale is a founder-led team building connected web, automation and growth systems for D2C brands, SMEs and scaling businesses in India and beyond — combining web development, automation and performance marketing.",
   path: "/about",
 });
 
@@ -40,10 +40,10 @@ export default function AboutPage() {
         eyebrow="About"
         title="We connect the parts of a business"
         accent="that usually work alone."
-        intro={`${siteConfig.name} combines web development, automation and performance marketing for small and medium-sized businesses — primarily in India, and open to clients anywhere. Our view is simple: the website, the inbox and the ad account are usually built by different people who never talk to each other, and the business loses customers in between.`}
+        intro={`${siteConfig.name} combines web development, automation and performance marketing for D2C brands, growing SMEs and ambitious service businesses — primarily in India, and open to clients anywhere. Our view is simple: the website, the inbox and the ad account are usually built by different people who never talk to each other, and the business loses customers in between.`}
         actions={
           <Button href="/contact" size="lg">
-            Talk to us
+            {primaryCta.label}
           </Button>
         }
         aside={

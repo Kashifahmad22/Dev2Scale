@@ -74,7 +74,7 @@ export function ReceptionistDemo() {
                     line.speaker === "agent" ? "rounded-bl-sm bg-accent-soft text-ink" : "rounded-br-sm bg-paper text-ink",
                   )}
                 >
-                  <span className="label mb-0.5 block text-[0.5625rem] text-ink-muted">
+                  <span className="label mb-0.5 block text-xs text-ink-muted">
                     {line.speaker === "agent" ? "AI receptionist" : "Caller"}
                   </span>
                   {line.text}

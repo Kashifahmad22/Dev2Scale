@@ -278,7 +278,7 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
           <InteractiveDemos ids={["receptionist", "whatsapp"]} />
           <div className="mt-16 grid gap-8 border-t border-line-dark pt-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <p className="label text-white/55">Recorded walkthrough</p>
+              <p className="label text-white/70">Recorded walkthrough</p>
               <h3 className="mt-3 text-2xl font-semibold text-white">A lead-qualification bot, start to finish.</h3>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-white/70">
                 A short screen recording of a qualification flow in action. It loads from Loom only when you press play.

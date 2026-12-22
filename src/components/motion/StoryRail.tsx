@@ -121,8 +121,8 @@ export function StoryRail() {
                 {/* Wide screens: inline label. */}
                 <span
                   className={cn(
-                    "hidden pr-1.5 font-mono text-[0.625rem] uppercase tracking-[0.12em] transition-colors duration-300 min-[1600px]:inline",
-                    on ? (dark ? "text-white" : "text-ink") : dark ? "text-white/50" : "text-ink-muted",
+                    "hidden pr-1.5 font-mono text-xs font-medium uppercase tracking-[0.12em] transition-colors duration-300 min-[1600px]:inline",
+                    on ? (dark ? "text-white" : "text-ink") : dark ? "text-white/70" : "text-ink-muted",
                   )}
                 >
                   {act.label}
@@ -130,7 +130,7 @@ export function StoryRail() {
                 {/* Narrower screens: label on hover / focus, beside the rail. */}
                 <span
                   className={cn(
-                    "pointer-events-none absolute left-full ml-3 whitespace-nowrap rounded-full px-2.5 py-1 font-mono text-[0.625rem] uppercase tracking-[0.12em] opacity-0 transition-all duration-200 ease-clean group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 -translate-x-1 min-[1600px]:hidden",
+                    "pointer-events-none absolute left-full ml-3 whitespace-nowrap rounded-full px-2.5 py-1 font-mono text-xs font-medium uppercase tracking-[0.12em] opacity-0 transition-all duration-200 ease-clean group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 -translate-x-1 min-[1600px]:hidden",
                     dark ? "bg-white text-ink" : "bg-ink text-white",
                   )}
                 >

@@ -165,7 +165,7 @@ export function Navbar() {
                               <span className={cn("h-2 w-2 rounded-[2px]", pillarStyles[s.pillar].dot)} aria-hidden />
                               {s.name}
                             </span>
-                            <span className="mt-1 block text-[0.8125rem] leading-snug text-ink-muted">{s.tagline}</span>
+                            <span className="mt-1 block text-sm leading-snug text-ink-muted">{s.tagline}</span>
                           </Link>
                         </li>
                       ))}

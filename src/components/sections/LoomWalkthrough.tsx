@@ -31,7 +31,7 @@ export function LoomWalkthrough({ loomId, title }: { loomId: string; title: stri
             <Play size={24} className="translate-x-0.5 fill-current" aria-hidden />
           </span>
           <span className="relative text-sm font-medium">
-            Play walkthrough <span className="text-white/60">· loads from Loom</span>
+            Play walkthrough <span className="text-white/70">· loads from Loom</span>
           </span>
         </button>
       )}

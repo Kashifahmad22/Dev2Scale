@@ -27,7 +27,7 @@ export function ConnectedParts({ className }: { className?: string }) {
               </span>
               <span className="min-w-0">
                 <span className="block text-[0.9375rem] font-semibold text-ink">{p.name}</span>
-                <span className="block text-[0.75rem] text-ink-muted line-through decoration-ink/30">{p.before}</span>
+                <span className="block text-xs text-ink-muted line-through decoration-ink/30">{p.before}</span>
               </span>
             </li>
           );
@@ -35,7 +35,7 @@ export function ConnectedParts({ className }: { className?: string }) {
       </ul>
       <div className="mx-auto my-3 h-8 w-px bg-ink/25 sm:ml-[calc(50%-2rem)]" />
       <div className="rounded-xl bg-night p-4 text-white sm:ml-16">
-        <p className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-signal-bright">Connected</p>
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal-bright">Connected</p>
         <p className="mt-1.5 text-[0.9375rem] font-medium leading-snug">
           One record of every customer — from the ad they saw to the reply they got and the sale.
         </p>

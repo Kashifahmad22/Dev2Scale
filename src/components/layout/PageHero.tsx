@@ -63,7 +63,7 @@ export function PageHero({
               {accent ? (
                 <>
                   {" "}
-                  <span className={dark ? "text-white/45" : "text-ink-muted"}>{accent}</span>
+                  <span className={dark ? "text-white/65" : "text-ink-muted"}>{accent}</span>
                 </>
               ) : null}
             </h1>
@@ -73,14 +73,14 @@ export function PageHero({
               <dl className={cn("mt-10 grid max-w-2xl grid-cols-2 gap-6 border-t pt-6 sm:flex sm:gap-10", dark && "border-white/15")}>
                 {facts.map((f) => (
                   <div key={f.label}>
-                    <dt className={cn("text-sm", dark ? "text-white/55" : "text-ink-muted")}>{f.label}</dt>
+                    <dt className={cn("text-sm", dark ? "text-white/70" : "text-ink-muted")}>{f.label}</dt>
                     <dd className={cn("mt-1 font-display text-lg font-semibold tracking-tight", dark ? "text-white" : "text-ink")}>{f.value}</dd>
                   </div>
                 ))}
               </dl>
             ) : null}
           </div>
-          {aside ? <div className={cn("mt-12 motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] lg:mt-0", wideAside ? "lg:col-span-6" : "lg:col-span-5")}>{aside}</div> : null}
+          {aside ? <div className={cn("mt-12 lg:mt-0", wideAside ? "lg:col-span-6" : "lg:col-span-5")}>{aside}</div> : null}
         </div>
       </Container>
     </section>

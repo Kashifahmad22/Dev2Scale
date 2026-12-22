@@ -27,7 +27,7 @@ export function CaseStudyFeature({
       <div className="relative flex flex-col justify-between gap-10 bg-night p-7 text-white sm:p-10 lg:col-span-5">
         <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 opacity-60" />
         <div className="relative">
-          <p className="label flex items-center gap-2 text-white/55">
+          <p className="label flex items-center gap-2 text-white/70">
             <span className={cn("h-2 w-2 rounded-[2px]", pillar.dot === "bg-ink" ? "bg-white" : pillar.dot)} />
             {study.service}
           </p>

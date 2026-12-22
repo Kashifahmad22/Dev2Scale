@@ -12,6 +12,7 @@ import { Section } from "@/components/ui/Section";
 import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
 import { evidenceLabels } from "@/data/agency";
 import { callAgent, patnaFashion as pf, pshStore, receptionist } from "@/data/work";
+import { primaryCta } from "@/config/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -48,7 +49,7 @@ export default function PatnaFashionPage() {
               </div>
               <h1 className="mt-6 font-display text-display-xl font-semibold">
                 Patna Fashion
-                <span className="block text-white/45">A festive campaign built to make the phone ring.</span>
+                <span className="block text-white/65">A festive campaign built to make the phone ring.</span>
               </h1>
               <p className="mt-7 max-w-xl text-lead text-white/70">{s.dek}</p>
 
@@ -56,11 +57,11 @@ export default function PatnaFashionPage() {
                 <p className="font-display text-[clamp(3.5rem,2rem+5vw,6rem)] font-semibold leading-[0.9] tracking-[-0.04em]">{sales.value}</p>
                 <p className="text-white/80 sm:pb-2">
                   {sales.label}
-                  <span className="block text-sm text-white/50">alongside {spend.value} in Meta ad spend</span>
+                  <span className="block text-sm text-white/70">alongside {spend.value} in Meta ad spend</span>
                 </p>
               </div>
-              <p className="mt-5 flex max-w-xl items-start gap-2 text-sm text-white/60">
-                <Info size={15} aria-hidden className="mt-0.5 flex-none text-white/45" />
+              <p className="mt-5 flex max-w-xl items-start gap-2 text-sm text-white/70">
+                <Info size={15} aria-hidden className="mt-0.5 flex-none text-white/70" />
                 <span>
                   <strong className="font-semibold text-white">Business-reported.</strong> {pf.attributionNote}{" "}
                   <a href="#outcome" className="underline decoration-white/30 underline-offset-2 hover:text-white">
@@ -145,7 +146,7 @@ export default function PatnaFashionPage() {
             <Reveal key={c.src} delay={i * 0.08} className="lg:col-span-3">
               <figure>
                 <PhoneFrame shot={c} sizes="(min-width: 1024px) 300px, 70vw" className="mx-auto max-w-[17rem]" />
-                <figcaption className="mt-4 text-center text-sm text-white/55">{c.caption}</figcaption>
+                <figcaption className="mt-4 text-center text-sm text-white/70">{c.caption}</figcaption>
               </figure>
             </Reveal>
           ))}
@@ -154,7 +155,7 @@ export default function PatnaFashionPage() {
               <div className="overflow-hidden rounded-xl bg-white p-2">
                 <Image src={pf.placements.src} alt={pf.placements.alt} width={pf.placements.width} height={pf.placements.height} sizes="(min-width: 1024px) 600px, 100vw" className="block h-auto w-full" />
               </div>
-              <figcaption className="mt-4 text-sm text-white/55">{pf.placements.caption}</figcaption>
+              <figcaption className="mt-4 text-sm text-white/70">{pf.placements.caption}</figcaption>
             </figure>
           </Reveal>
         </div>
@@ -226,14 +227,14 @@ export default function PatnaFashionPage() {
               </div>
               <h2 id="call-agent-title" className="mt-6 font-display text-display-md font-semibold">
                 445 calls placed.
-                <span className="block text-white/45">Every one needs answering.</span>
+                <span className="block text-white/65">Every one needs answering.</span>
               </h2>
               <p className="mt-6 text-body text-white/70">{callAgent.summary.dek}</p>
               <JourneyStrip lit={["Discover", "Enquire", "Reply"]} tone="dark" className="mt-10 max-w-md" />
             </div>
             <div className="lg:col-span-5 lg:col-start-8">
               <div className="rounded-xl border border-white/15 p-6">
-                <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-white/50">Patna Fashion call agent</p>
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-white/70">Patna Fashion call agent</p>
                 {callAgent.status ? <p className="mt-3 text-white">{callAgent.status}</p> : null}
                 {callAgent.capabilities.length > 0 ? (
                   <ul className="mt-4 space-y-2">
@@ -253,12 +254,12 @@ export default function PatnaFashionPage() {
                       Watch the call workflow
                     </Button>
                   </div>
-                  <p className="mt-3 text-xs text-white/45">A labelled prototype — not the Patna Fashion agent.</p>
+                  <p className="mt-3 text-xs text-white/70">A labelled prototype — not the Patna Fashion agent.</p>
                 </div>
               </div>
               <p className="mt-6 text-sm text-white/65">
                 Want to improve how your business handles incoming enquiries?{" "}
-                <TextLink href={callAgent.summary.cta.href} className="text-white">
+                <TextLink href={callAgent.summary.ctaHref} className="text-white">
                   Explore what we can build
                 </TextLink>
               </p>
@@ -292,7 +293,7 @@ export default function PatnaFashionPage() {
               <TextLink href={pshStore.summary.href}>See the store</TextLink>
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Button href={s.cta.href} className="max-sm:h-auto max-sm:min-h-12 max-sm:whitespace-normal max-sm:py-3 max-sm:text-center">{s.cta.label}</Button>
+              <Button href={s.ctaHref}>{primaryCta.label}</Button>
               <TextLink href="/services/performance-marketing">How we run campaigns</TextLink>
             </div>
           </div>

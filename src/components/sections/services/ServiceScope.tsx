@@ -59,7 +59,7 @@ function Marker({ n, className }: { n: number; className: string }) {
   return (
     <span
       className={cn(
-        "absolute z-10 flex h-6 w-6 items-center justify-center rounded-full bg-accent font-mono text-[0.625rem] font-medium text-white ring-4 ring-canvas",
+        "absolute z-10 flex h-6 w-6 items-center justify-center rounded-full bg-accent font-mono text-xs font-medium text-white ring-4 ring-canvas",
         className,
       )}
     >
@@ -147,12 +147,12 @@ function StoreWireframe() {
         </div>
         <div className="flex gap-1.5">
           {["UPI", "Card", "COD"].map((m) => (
-            <span key={m} className="rounded border bg-card px-1.5 py-0.5 font-mono text-[0.5625rem] text-ink-muted">
+            <span key={m} className="rounded border bg-card px-1.5 py-0.5 font-mono text-xs text-ink-muted">
               {m}
             </span>
           ))}
         </div>
-        <div className="flex h-7 items-center justify-center rounded-full bg-accent text-[0.625rem] font-medium text-white">Checkout</div>
+        <div className="flex h-7 items-center justify-center rounded-full bg-accent text-xs font-medium text-white">Checkout</div>
       </div>
       <div className="mt-3 flex items-center gap-2 rounded-lg bg-night px-3 py-2.5">
         <span className="h-1.5 w-1.5 rounded-full bg-success" />
@@ -233,7 +233,7 @@ function Phases({ items }: { items: Item[] }) {
           <section className={cn("h-full rounded-xl p-6 sm:p-9", p === 0 ? "border bg-card" : "bg-night text-white")}>
             <div className="flex items-baseline justify-between gap-4">
               <h3 className={cn("font-display text-2xl font-semibold tracking-tight", p === 0 ? "text-ink" : "text-white")}>{phase.name}</h3>
-              <p className={cn("label", p === 0 ? "text-ink-muted" : "text-white/55")}>{phase.note}</p>
+              <p className={cn("label", p === 0 ? "text-ink-muted" : "text-white/70")}>{phase.note}</p>
             </div>
             <ol className="mt-8 space-y-6">
               {phase.items.map((d, i) => (

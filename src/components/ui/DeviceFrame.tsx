@@ -45,8 +45,8 @@ export function BrowserFrame({
         {url ? (
           <span
             className={cn(
-              "mx-auto min-w-0 truncate rounded-md px-3 py-0.5 font-mono text-[0.6875rem]",
-              tone === "dark" ? "bg-white/5 text-white/50" : "bg-card text-ink-muted",
+              "mx-auto min-w-0 truncate rounded-md px-3 py-0.5 font-mono text-xs",
+              tone === "dark" ? "bg-white/5 text-white/70" : "bg-card text-ink-muted",
             )}
           >
             {url}
@@ -124,7 +124,7 @@ export function StatusTag({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.12em]",
+        "inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.12em]",
         tone === "dark"
           ? proto
             ? "border-white/25 text-white/70"

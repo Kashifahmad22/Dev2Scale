@@ -37,8 +37,8 @@ function ProjectMeta({ n, p, tone = "light" }: { n: number; p: ProjectSummary; t
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-between gap-3 border-t py-4 font-mono text-[0.75rem] uppercase tracking-[0.14em]",
-        dark ? "border-white/30 text-white/55" : "border-ink text-ink-muted",
+        "flex flex-wrap items-center justify-between gap-3 border-t py-4 font-mono text-xs font-medium uppercase tracking-[0.14em]",
+        dark ? "border-white/30 text-white/70" : "border-ink text-ink-muted",
       )}
     >
       <span>
@@ -120,7 +120,7 @@ export default function WorkPage() {
               </div>
             </Reveal>
           </div>
-          <p className="mt-16 border-t border-ink/15 pt-5 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-ink-muted">
+          <p className="mt-16 border-t border-ink/15 pt-5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">
             Same owner ↓ The campaign we ran for the menswear showroom
           </p>
         </article>
@@ -144,7 +144,7 @@ export default function WorkPage() {
               <div className="mt-8 border-y border-white/15 py-6">
                 <p className="font-display text-[clamp(3rem,2rem+3vw,4.5rem)] font-semibold leading-none tracking-[-0.04em]">₹2L+</p>
                 <p className="mt-3 text-white/80">{patnaFashion.outcomeSentence}</p>
-                <p className="mt-3 text-sm text-white/55">
+                <p className="mt-3 text-sm text-white/70">
                   <strong className="font-semibold text-white/80">Business-reported. </strong>
                   {patnaFashion.attributionNote}
                 </p>
@@ -185,7 +185,7 @@ export default function WorkPage() {
       {/* 05 — Prototype: visibly different */}
       <Section tone="paper">
         <article aria-labelledby="w-rc" className="rounded-2xl border border-dashed border-ink/30 p-6 sm:p-10">
-          <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-ink-muted">
+          <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">
             <span>05 · {rc.category}</span>
             <StatusTag status={rc.status} />
           </div>

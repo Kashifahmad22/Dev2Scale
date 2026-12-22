@@ -71,7 +71,7 @@ export function WhatsAppDemo() {
               <div key={i} className={cn("flex", m.from === "user" ? "justify-end" : "justify-start")}>
                 <p
                   className={cn(
-                    "max-w-[85%] rounded-lg px-3 py-1.5 text-[0.8125rem] leading-relaxed shadow-sm",
+                    "max-w-[85%] rounded-lg px-3 py-1.5 text-sm leading-relaxed shadow-sm",
                     m.from === "user" ? "rounded-tr-none bg-[#D9FDD3] text-ink" : "rounded-tl-none bg-white text-ink",
                   )}
                 >
@@ -92,7 +92,7 @@ export function WhatsAppDemo() {
                     key={o.label}
                     type="button"
                     onClick={() => answer(o.label, o.score)}
-                    className="rounded-full border border-[#25D366]/50 bg-[#25D366]/10 px-3 py-1.5 text-[0.8125rem] font-medium text-[#0B6B3A] transition-colors hover:bg-[#25D366]/20"
+                    className="rounded-full border border-[#25D366]/50 bg-[#25D366]/10 px-3 py-1.5 text-sm font-medium text-[#0B6B3A] transition-colors hover:bg-[#25D366]/20"
                   >
                     {o.label}
                   </button>
@@ -116,7 +116,7 @@ export function WhatsAppDemo() {
             <div className="mt-5">
               <p className="text-xs text-ink-muted">Routed as</p>
               <p className="mt-1 font-display text-xl font-semibold text-ink">{outcome.label}</p>
-              <p className="mt-2 text-[0.8125rem] leading-relaxed text-ink-soft">{outcome.action}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{outcome.action}</p>
               <div className="mt-4">
                 <DemoButton variant="secondary" onClick={reset}>
                   <RotateCcw size={15} aria-hidden /> Try other answers
@@ -124,7 +124,7 @@ export function WhatsAppDemo() {
               </div>
             </div>
           ) : (
-            <p className="mt-5 text-[0.8125rem] leading-relaxed text-ink-soft">
+            <p className="mt-5 text-sm leading-relaxed text-ink-soft">
               Each answer adds to the score. At the end the lead is routed: hot leads alert the owner, warm leads get a nurture
               sequence, early-stage leads aren’t pushed.
             </p>

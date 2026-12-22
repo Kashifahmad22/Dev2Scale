@@ -10,6 +10,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { problems } from "@/data/home";
 import { pillarStyles } from "@/lib/pillars";
+import { primaryCta } from "@/config/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -44,14 +45,14 @@ export default function SolutionsPage() {
         eyebrow="Solutions"
         title="Problems we solve,"
         accent="and how the fix works."
-        intro="Start from the problem you recognise, then try a working demonstration of the system we’d build. Every demo uses a fictional business and runs in your browser."
+        intro="Start from the problem you recognise, then try a working demonstration of the system we’d build. Built for brands and teams whose enquiries are outgrowing their inbox. Every demo uses a fictional business and runs in your browser."
         actions={
           <>
             <Button href="#demos" size="lg" variant="inverse">
               Try the demos
             </Button>
             <Button href="/contact" size="lg" variant="outline-inverse">
-              Discuss my problem
+              {primaryCta.label}
             </Button>
           </>
         }

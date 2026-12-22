@@ -126,7 +126,7 @@ export function WorkflowCanvas({ className }: { className?: string }) {
     >
       <div aria-hidden>
         <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-          <p className="flex items-center gap-2 text-[0.75rem] font-medium">
+          <p className="flex items-center gap-2 text-xs font-medium">
             <span
               className={cn(
                 "h-2 w-2 rounded-full",
@@ -135,7 +135,7 @@ export function WorkflowCanvas({ className }: { className?: string }) {
             />
             New enquiry → reply, record, follow up
           </p>
-          <p className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-white/55">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-white/55">
             {running ? "Running" : step > LAST ? "Completed" : "Waiting"}
           </p>
         </div>
@@ -163,7 +163,7 @@ export function WorkflowCanvas({ className }: { className?: string }) {
           </div>
         </div>
 
-        <ol className="grid gap-1.5 border-t border-white/10 px-4 py-4 font-mono text-[0.6875rem] sm:px-6">
+        <ol className="grid gap-1.5 border-t border-white/10 px-4 py-4 font-mono text-xs sm:px-6">
           {LOG.map((l, i) => (
             <li
               key={l.text}
@@ -181,7 +181,7 @@ export function WorkflowCanvas({ className }: { className?: string }) {
           ))}
         </ol>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-4 py-2.5 font-mono text-[0.625rem] text-white/55">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-4 py-2.5 font-mono text-xs text-white/55">
           <span>
             Execution log · {Math.min(step, LAST)} / {LAST} steps
           </span>
@@ -224,14 +224,14 @@ function Node({
         <Icon size={14} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-white/55">
+        <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/55">
           {def.app}
         </span>
-        <span className="block truncate text-[0.75rem] font-medium lg:text-[0.8125rem]">
+        <span className="block truncate text-xs font-medium lg:text-[0.8125rem]">
           {def.title}
         </span>
         {!compact ? (
-          <span className="block truncate text-[0.625rem] text-white/55">
+          <span className="block truncate text-xs text-white/55">
             {def.detail}
           </span>
         ) : null}

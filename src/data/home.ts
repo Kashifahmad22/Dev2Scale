@@ -16,10 +16,9 @@ export const heroContent = {
   /** Point of view, rendered as masked lines; the last line is the muted clause. */
   headline: ["Good businesses", "lose customers", "in the gaps."],
   intro:
-    "Between the ad and the website. The enquiry and the reply. The follow-up and the sale. We design your website, systems and marketing as one connected journey — so the customers you’ve earned don’t slip away.",
-  primaryCta: { label: "Discuss your business", href: "/contact" },
+    "Between the ad and the website. The enquiry and the reply. The follow-up and the sale. We design the website, systems and marketing of growing brands and businesses as one connected journey — so the customers you’ve earned don’t slip away.",
   secondaryCta: { label: "See where customers drop off", href: "#gaps" },
-  audience: "For local businesses, retailers, eCommerce brands, service firms and startups — in India and beyond.",
+  audience: "For D2C brands, growing SMEs and ambitious service firms, in India and beyond.",
 };
 
 /** Honest credibility: things a visitor can check for themselves. */
@@ -200,24 +199,24 @@ export interface Industry {
 
 export const industries: Industry[] = [
   {
-    name: "Retail & wholesale",
-    need: "Footfall, repeat buyers and bulk enquiries handled quickly.",
-    typical: ["Catalogue website", "WhatsApp enquiry flows", "Local Meta campaigns"],
-  },
-  {
-    name: "eCommerce & D2C",
+    name: "D2C & eCommerce brands",
     need: "A store that converts, and campaigns measured on sales.",
     typical: ["Store build", "Abandoned-cart follow-up", "Performance campaigns"],
   },
   {
-    name: "Professional services",
-    need: "Credibility up front and qualified consultations booked.",
-    typical: ["Authority website", "Lead qualification", "Booking automation"],
+    name: "Growing SMEs",
+    need: "Sales, operations and marketing that keep up as enquiries climb.",
+    typical: ["CRM and workflow automation", "Conversion-focused website", "Lead generation"],
   },
   {
-    name: "Local businesses",
-    need: "Found on Google, easy to call, never missing an enquiry.",
-    typical: ["Business website", "AI receptionist", "Local lead generation"],
+    name: "Professional & service firms",
+    need: "Credibility up front, qualified consultations booked, and follow-ups that don’t rely on memory.",
+    typical: ["Authority website", "Lead qualification", "Booking and follow-up flows"],
+  },
+  {
+    name: "Retail & wholesale",
+    need: "Footfall, repeat buyers and bulk enquiries handled quickly.",
+    typical: ["Catalogue website", "WhatsApp enquiry flows", "Local Meta campaigns"],
   },
   {
     name: "Startups",
@@ -225,9 +224,9 @@ export const industries: Industry[] = [
     typical: ["Landing pages", "Web app MVPs", "n8n operations"],
   },
   {
-    name: "Service businesses",
-    need: "Bookings, reminders and follow-ups that don’t rely on memory.",
-    typical: ["Booking flows", "Follow-up sequences", "CRM integration"],
+    name: "Local showrooms & clinics",
+    need: "Found on Google, easy to call, never missing an enquiry.",
+    typical: ["Business website", "AI receptionist", "Local lead generation"],
   },
 ];
 

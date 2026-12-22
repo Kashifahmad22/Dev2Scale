@@ -80,10 +80,10 @@ export function EnquiryJourney() {
           <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
           <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
         </div>
-        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-white/55">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-white/55">
           One enquiry, end to end
         </p>
-        <p className="rounded-full border border-white/15 px-2 py-0.5 text-[0.625rem] text-white/60">
+        <p className="rounded-full border border-white/15 px-2 py-0.5 text-xs text-white/60">
           Illustration
         </p>
       </div>
@@ -117,7 +117,7 @@ export function EnquiryJourney() {
             >
               <span
                 className={cn(
-                  "block font-mono text-[0.625rem] tracking-[0.12em]",
+                  "block font-mono text-xs tracking-[0.12em]",
                   on ? "text-signal-bright" : "text-white/55",
                 )}
               >
@@ -178,7 +178,7 @@ export function EnquiryJourney() {
           </div>
         </div>
         <div className="hidden border-l border-white/10 p-5 sm:block">
-          <p className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-white/55">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-white/55">
             What happened
           </p>
           <ol className="mt-4 space-y-3.5">
@@ -209,7 +209,7 @@ export function EnquiryJourney() {
                     ) : null}
                   </span>
                   <span>
-                    <span className="block font-mono text-[0.625rem] text-white/55">
+                    <span className="block font-mono text-xs text-white/55">
                       {entry.time}
                     </span>
                     <span
@@ -227,7 +227,7 @@ export function EnquiryJourney() {
           </ol>
         </div>
       </div>
-      <p className="border-t border-white/10 px-4 py-2.5 text-[0.6875rem] text-white/55">
+      <p className="border-t border-white/10 px-4 py-2.5 text-xs text-white/55">
         Lakeside Dental Care is a fictional business. Times and steps are
         illustrative.
       </p>
@@ -241,7 +241,7 @@ function PresenceStage() {
   return (
     <div className="mx-auto w-[15.5rem] overflow-hidden rounded-[1.75rem] border-[5px] border-[#1d2645] bg-canvas text-ink shadow-2xl">
       <div className="flex items-center justify-between px-4 pb-2 pt-3">
-        <span className="text-[0.625rem] font-semibold tracking-tight">
+        <span className="text-xs font-semibold tracking-tight">
           Lakeside Dental
         </span>
         <span className="flex gap-1">
@@ -254,19 +254,19 @@ function PresenceStage() {
           Gentle dental care, open till 9 pm.
         </p>
         <div className="mt-2.5 flex gap-1.5">
-          <span className="inline-flex h-6 items-center gap-1 rounded-full bg-accent px-2.5 text-[0.5625rem] font-medium text-white">
+          <span className="inline-flex h-6 items-center gap-1 rounded-full bg-accent px-2.5 text-xs font-medium text-white">
             <Phone size={9} aria-hidden /> Call
           </span>
-          <span className="inline-flex h-6 items-center gap-1 rounded-full border border-ink/15 px-2.5 text-[0.5625rem] font-medium">
+          <span className="inline-flex h-6 items-center gap-1 rounded-full border border-ink/15 px-2.5 text-xs font-medium">
             <MessageCircle size={9} aria-hidden /> WhatsApp
           </span>
         </div>
       </div>
       <div className="mx-3 mb-3 space-y-1.5 rounded-xl border bg-card p-3">
-        <p className="text-[0.625rem] font-semibold">Book a visit</p>
+        <p className="text-xs font-semibold">Book a visit</p>
         <Field label="Name" value="Riya Mehta" />
         <Field label="What do you need?" value="Toothache since yesterday" />
-        <div className="flex h-7 items-center justify-center gap-1 rounded-lg bg-success text-[0.625rem] font-medium text-white">
+        <div className="flex h-7 items-center justify-center gap-1 rounded-lg bg-success text-xs font-medium text-white">
           <Check size={10} strokeWidth={3} aria-hidden /> Enquiry sent
         </div>
       </div>
@@ -277,8 +277,8 @@ function PresenceStage() {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border bg-canvas px-2 py-1">
-      <p className="text-[0.5rem] text-ink-muted">{label}</p>
-      <p className="text-[0.625rem] font-medium">{value}</p>
+      <p className="text-xs text-ink-muted">{label}</p>
+      <p className="text-xs font-medium">{value}</p>
     </div>
   );
 }
@@ -287,14 +287,14 @@ function AutomationStage() {
   return (
     <div className="mx-auto w-full max-w-[19rem] overflow-hidden rounded-xl bg-[#efeae2] text-ink shadow-2xl">
       <div className="flex items-center gap-2 bg-signal px-3 py-2.5 text-white">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20 text-[0.5625rem] font-semibold">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20 text-xs font-semibold">
           LD
         </span>
         <span>
-          <span className="block text-[0.6875rem] font-semibold leading-tight">
+          <span className="block text-xs font-semibold leading-tight">
             Lakeside Dental Care
           </span>
-          <span className="block text-[0.5625rem] text-white/75">
+          <span className="block text-xs text-white/75">
             Business account
           </span>
         </span>
@@ -332,14 +332,14 @@ function Bubble({
     >
       <div
         className={cn(
-          "max-w-[85%] rounded-lg px-2.5 py-1.5 text-[0.6875rem] leading-snug shadow-sm",
+          "max-w-[85%] rounded-lg px-2.5 py-1.5 text-xs leading-snug shadow-sm",
           side === "out"
             ? "rounded-tl-none bg-white"
             : "rounded-tr-none bg-[#d9fdd3]",
         )}
       >
         {children}
-        <span className="ml-2 inline-block align-bottom text-[0.5rem] text-ink-muted">
+        <span className="ml-2 inline-block align-bottom text-xs text-ink-muted">
           {time}
         </span>
       </div>
@@ -356,35 +356,35 @@ function ConversionStage() {
   return (
     <div className="mx-auto w-full max-w-[21rem] rounded-xl bg-card p-3 text-ink shadow-2xl">
       <div className="flex items-center justify-between px-1">
-        <p className="text-[0.6875rem] font-semibold">Patient enquiries</p>
-        <p className="font-mono text-[0.5625rem] uppercase tracking-wider text-ink-muted">
+        <p className="text-xs font-semibold">Patient enquiries</p>
+        <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">
           CRM · pipeline
         </p>
       </div>
       <div className="mt-2.5 grid grid-cols-3 gap-2">
         {columns.map((col, i) => (
           <div key={col.name} className="rounded-lg bg-paper p-1.5">
-            <p className="px-1 text-[0.5625rem] font-semibold uppercase tracking-wider text-ink-muted">
+            <p className="px-1 text-xs font-semibold uppercase tracking-wider text-ink-muted">
               {col.name}
             </p>
             <div className="mt-1.5 space-y-1.5">
               {col.cards.map((c) => (
                 <div
                   key={c}
-                  className="rounded-md border bg-card px-1.5 py-1.5 text-[0.5625rem] leading-tight text-ink-soft"
+                  className="rounded-md border bg-card px-1.5 py-1.5 text-xs leading-tight text-ink-soft"
                 >
                   {c}
                 </div>
               ))}
               {i === 2 ? (
                 <div className="animate-fade-up rounded-md border-2 border-signal bg-signal-soft px-1.5 py-1.5 [animation-delay:250ms]">
-                  <p className="text-[0.625rem] font-semibold leading-tight">
+                  <p className="text-xs font-semibold leading-tight">
                     Riya Mehta
                   </p>
-                  <p className="mt-0.5 text-[0.5rem] leading-tight text-ink-soft">
+                  <p className="mt-0.5 text-xs leading-tight text-ink-soft">
                     Toothache · Tomorrow 10:30
                   </p>
-                  <p className="mt-1 inline-flex rounded bg-signal px-1 text-[0.5rem] font-medium text-white">
+                  <p className="mt-1 inline-flex rounded bg-signal px-1 text-xs font-medium text-white">
                     Website
                   </p>
                 </div>
@@ -407,15 +407,15 @@ function GrowthStage() {
   return (
     <div className="mx-auto w-full max-w-[21rem] rounded-xl bg-card p-4 text-ink shadow-2xl">
       <div className="flex items-baseline justify-between">
-        <p className="text-[0.6875rem] font-semibold">Bookings by source</p>
-        <p className="font-mono text-[0.5625rem] uppercase tracking-wider text-ink-muted">
+        <p className="text-xs font-semibold">Bookings by source</p>
+        <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">
           This month
         </p>
       </div>
       <ul className="mt-3 space-y-2">
         {sources.map((s) => (
           <li key={s.name}>
-            <div className="flex justify-between text-[0.5625rem] text-ink-soft">
+            <div className="flex justify-between text-xs text-ink-soft">
               <span>{s.name}</span>
               {s.highlight ? (
                 <span className="font-medium text-accent">
@@ -437,16 +437,16 @@ function GrowthStage() {
       </ul>
       <div className="mt-4 grid grid-cols-2 gap-2 border-t pt-3">
         <div>
-          <p className="text-[0.5rem] font-semibold uppercase tracking-wider text-success">
+          <p className="text-xs font-semibold uppercase tracking-wider text-success">
             Keep
           </p>
-          <p className="text-[0.625rem] leading-tight">Website enquiry form</p>
+          <p className="text-xs leading-tight">Website enquiry form</p>
         </div>
         <div>
-          <p className="text-[0.5rem] font-semibold uppercase tracking-wider text-warning">
+          <p className="text-xs font-semibold uppercase tracking-wider text-warning">
             Test next
           </p>
-          <p className="text-[0.625rem] leading-tight">New Meta ad creative</p>
+          <p className="text-xs leading-tight">New Meta ad creative</p>
         </div>
       </div>
     </div>

@@ -28,7 +28,7 @@ export function GapPicker() {
 
   return (
     <fieldset>
-      <legend className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-white/55">
+      <legend className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-white/70">
         Which gap sounds like your business?
       </legend>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -51,7 +51,7 @@ export function GapPicker() {
               {on ? (
                 <Check size={14} strokeWidth={3} aria-hidden />
               ) : i < journeyGaps.length ? (
-                <span aria-hidden className="font-mono text-[0.625rem] text-danger-bright">
+                <span aria-hidden className="font-mono text-xs text-danger-bright">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               ) : null}
@@ -60,7 +60,7 @@ export function GapPicker() {
           );
         })}
       </div>
-      <p className="mt-3 text-sm text-white/50" aria-live="polite">
+      <p className="mt-3 text-sm text-white/70" aria-live="polite">
         {picked ? "We’ve started your message — add a line or two in your own words." : "Pick one to start your message, or just write to us."}
       </p>
       {picked ? (

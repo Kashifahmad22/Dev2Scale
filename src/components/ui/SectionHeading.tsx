@@ -35,12 +35,12 @@ export function Eyebrow({
     <p
       className={cn(
         "label flex items-center gap-3",
-        tone === "dark" ? "text-white/60" : "text-ink-muted",
+        tone === "dark" ? "text-white/70" : "text-ink-muted",
         className,
       )}
     >
       <span aria-hidden className={cn("h-[3px] w-6 flex-none", tone === "dark" ? "bg-gradient-to-r from-brand-amber to-accent-bright" : "bg-gradient-to-r from-brand-orange to-accent")} />
-      {index ? <span className={tone === "dark" ? "text-white/55" : "text-ink-muted"}>{index} /</span> : null}
+      {index ? <span className={tone === "dark" ? "text-white/70" : "text-ink-muted"}>{index} /</span> : null}
       <span>{children}</span>
     </p>
   );
@@ -88,7 +88,7 @@ export function SectionHeading({
           {accent ? (
             <>
               {" "}
-              <span className={dark ? "text-white/45" : "text-ink-muted"}>{accent}</span>
+              <span className={dark ? "text-white/65" : "text-ink-muted"}>{accent}</span>
             </>
           ) : null}
         </Tag>

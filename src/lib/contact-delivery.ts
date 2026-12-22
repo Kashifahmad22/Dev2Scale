@@ -86,15 +86,15 @@ async function sendEmail(e: Enquiry, meta: { submittedAt: string; page: string }
   const table = rows(e)
     .map(
       ([k, v]) =>
-        `<tr><td style="padding:6px 16px 6px 0;color:#5F6782;vertical-align:top">${k}</td><td style="padding:6px 0;color:#0B1533">${escapeHtml(v)}</td></tr>`,
+        `<tr><td style="padding:6px 16px 6px 0;color:#4C546E;vertical-align:top">${k}</td><td style="padding:6px 0;color:#0B1533">${escapeHtml(v)}</td></tr>`,
     )
     .join("");
   const html = `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.5">
 <h2 style="margin:0 0 12px;font-size:18px;color:#0B1533">New enquiry from ${escapeHtml(siteConfig.name)} website</h2>
 <table style="border-collapse:collapse">${table}</table>
-<p style="margin:16px 0 4px;color:#5F6782">Message</p>
+<p style="margin:16px 0 4px;color:#4C546E">Message</p>
 <p style="margin:0;white-space:pre-wrap;color:#0B1533">${escapeHtml(e.message)}</p>
-<p style="margin:20px 0 0;font-size:12px;color:#5F6782">Submitted ${escapeHtml(meta.submittedAt)} from ${escapeHtml(meta.page)}</p>
+<p style="margin:20px 0 0;font-size:12px;color:#4C546E">Submitted ${escapeHtml(meta.submittedAt)} from ${escapeHtml(meta.page)}</p>
 </div>`;
   const text = `${rows(e)
     .map(([k, v]) => `${k}: ${v}`)

@@ -44,7 +44,8 @@ export interface ProjectSummary {
   /** Journey touchpoints (data/journey.ts) this work strengthens. */
   touchpoints: string[];
   capabilities: string[];
-  cta: { label: string; href: string };
+  /** Contextual contact link; the wording is always primaryCta.label. */
+  ctaHref: string;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -66,7 +67,7 @@ export const gharbeyond = {
     dek: "We designed and built gharbeyond.com for a travel agency in Begusarai, Bihar — destinations, packages with prices and itineraries, and a trip planner that sends a complete enquiry straight to the agency’s WhatsApp.",
     touchpoints: ["Visit", "Enquire", "Reply"],
     capabilities: ["Website design", "Front-end development", "Content structure", "WhatsApp enquiry flow", "Launch on Vercel"],
-    cta: { label: "Discuss a website like this", href: "/contact?need=websites" },
+    ctaHref: "/contact?need=websites",
   } satisfies ProjectSummary,
   liveUrl: "https://gharbeyond.com",
   /** Where the screenshots come from; shown under the gallery. */
@@ -182,7 +183,7 @@ export const pshStore = {
     dek: "We designed and built the online store for PSH (Patna Saree Handloom), the saree and ethnic-wear sister brand of Patna Fashion. Catalogue, filters, festive collections, Razorpay checkout and the admin behind it, and we run Meta campaigns for both brands.",
     touchpoints: ["Discover", "Visit", "Enquire"],
     capabilities: ["Store design", "Catalogue structure", "Filters & collections", "Cart & checkout", "Razorpay payments", "Store admin", "Meta campaigns"],
-    cta: { label: "Discuss a store like this", href: "/contact?need=ecommerce" },
+    ctaHref: "/contact?need=ecommerce",
   } satisfies ProjectSummary,
   /** Where the store is reachable today (preview deployment). */
   previewUrl: "https://frontend-omega-red-85.vercel.app/",
@@ -369,7 +370,7 @@ export const patnaFashion = {
     dek: "Meta “Call now” ads for a men’s fashion showroom in Begusarai during the Durga Puja season — real stock, one clear offer, and calls as the measure.",
     touchpoints: ["Discover", "Enquire"],
     capabilities: ["Campaign strategy", "Creative direction", "Meta Ads setup", "Call-focused optimisation"],
-    cta: { label: "Talk about your marketing", href: "/contact?need=marketing" },
+    ctaHref: "/contact?need=marketing",
   } satisfies ProjectSummary,
   /** Business-reported outcome — always shown with `attributionNote`. */
   outcome: [
@@ -487,7 +488,7 @@ export const callAgent = {
     dek: "Patna Fashion’s ads are built to produce calls — 445 calls placed across the account. We built an AI call agent for the showroom, designed for exactly that moment: a customer calling while the counter is busy.",
     touchpoints: ["Enquire", "Reply"],
     capabilities: ["Voice agent design", "Call handling"],
-    cta: { label: "Explore what we can build", href: "/contact?need=ai-systems" },
+    ctaHref: "/contact?need=ai-systems",
   } satisfies ProjectSummary,
   /** e.g. "Live on the showroom number since …" — null until confirmed. */
   status: null as string | null,
@@ -535,7 +536,7 @@ export const receptionist = {
     dek: "A workflow demonstration built from a recorded test call, plus the configuration we wrote for a dental practice. Not a client deployment.",
     touchpoints: ["Enquire", "Reply", "Record", "Follow up"],
     capabilities: ["Voice agent design", "Conversation design", "Data capture", "Escalation rules"],
-    cta: { label: "See how it could support your customers", href: "/contact?need=ai-systems" },
+    ctaHref: "/contact?need=ai-systems",
   } satisfies ProjectSummary,
   source:
     "Built from a recorded test call with a template voice assistant for a fictional clinic, run on Vapi. Lines are quoted from the transcript and trimmed; the caller’s personal details are replaced with placeholders. This was a test: no real appointment or reminder was created.",

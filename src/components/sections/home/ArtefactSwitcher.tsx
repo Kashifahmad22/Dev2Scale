@@ -67,7 +67,7 @@ export function ArtefactSwitcher({ panels }: { panels: Panel[] }) {
                 on ? "border-ink bg-ink text-white" : "border-ink/15 text-ink-soft hover:border-ink/40 hover:text-ink",
               )}
             >
-              <span className={cn("font-mono text-[0.625rem]", on ? "text-white/60" : "text-ink-muted")}>0{i + 1}</span>
+              <span className={cn("font-mono text-xs", on ? "text-white/70" : "text-ink-muted")}>0{i + 1}</span>
               {p.artefact.tab}
             </button>
           );
@@ -91,7 +91,7 @@ export function ArtefactSwitcher({ panels }: { panels: Panel[] }) {
           >
             <div className="min-w-0 lg:col-span-7">{panel.visual}</div>
             <div className="lg:col-span-5">
-              <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-signal">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-signal">
                 Closes: {panel.artefact.closes}
               </p>
               <h3 className="mt-3 font-display text-[1.75rem] font-semibold leading-tight tracking-[-0.025em] text-ink">
@@ -102,7 +102,7 @@ export function ArtefactSwitcher({ panels }: { panels: Panel[] }) {
               <ol className="mt-6 divide-y divide-line border-y border-line">
                 {panel.artefact.thinking.map((t, i) => (
                   <li key={t} className="flex gap-4 py-4 text-body text-ink">
-                    <span className="mt-1 font-mono text-[0.6875rem] text-ink-muted">0{i + 1}</span>
+                    <span className="mt-1 font-mono text-xs text-ink-muted">0{i + 1}</span>
                     {t}
                   </li>
                 ))}

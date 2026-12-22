@@ -197,12 +197,12 @@ function Player() {
                   aria-label={`${s.verb}: ${gapLabel(s.closes)}`}
                   className={cn(
                     "w-full rounded-md pb-2 pt-1 text-left transition-colors duration-300",
-                    i === active ? "text-white" : "text-white/55",
+                    i === active ? "text-white" : "text-white/70",
                   )}
                 >
                   <StepBar i={i} active={active} finished={finished} progress={progress} />
-                  <span className="mt-2 block font-mono text-[0.625rem] tabular-nums text-white/55">0{i + 1}</span>
-                  <span className="block truncate text-[0.8125rem] font-semibold tracking-[-0.01em]">{s.verb}</span>
+                  <span className="mt-2 block font-mono text-xs tabular-nums text-white/70">0{i + 1}</span>
+                  <span className="block truncate text-sm font-semibold tracking-[-0.01em]">{s.verb}</span>
                 </button>
               </li>
             ))}
@@ -227,18 +227,18 @@ function Player() {
                     aria-current={on ? "step" : undefined}
                     className={cn(
                       "relative w-full rounded-xl px-5 py-4 text-left transition-colors duration-300",
-                      on ? "text-white" : "text-white/55 hover:text-white/80",
+                      on ? "text-white" : "text-white/70 hover:text-white/80",
                     )}
                   >
                     <span className="flex items-baseline gap-3">
-                      <span className="font-mono text-[0.75rem] tabular-nums">0{i + 1}</span>
+                      <span className="font-mono text-xs tabular-nums">0{i + 1}</span>
                       <span className="font-display text-[1.5rem] font-semibold tracking-[-0.03em] xl:text-[1.75rem]">
                         {s.verb}
                       </span>
                       <span
                         className={cn(
-                          "ml-auto font-mono text-[0.625rem] uppercase tracking-[0.14em]",
-                          on || i < active || finished ? "text-signal-bright" : "text-white/55",
+                          "ml-auto font-mono text-xs font-medium uppercase tracking-[0.14em]",
+                          on || i < active || finished ? "text-signal-bright" : "text-white/70",
                         )}
                       >
                         {gapLabel(s.closes)}
@@ -287,7 +287,7 @@ function Player() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.4, ease: EASE_CLEAN }}
-                    className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-signal-bright px-3 py-1 text-[0.6875rem] font-semibold text-night"
+                    className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-signal-bright px-3 py-1 text-xs font-semibold text-night"
                   >
                     <Check size={12} strokeWidth={3} aria-hidden /> All six gaps closed
                   </motion.p>
@@ -295,7 +295,7 @@ function Player() {
               </AnimatePresence>
             </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-2.5 font-mono text-[0.625rem] text-white/60 sm:px-5">
+            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-2.5 font-mono text-xs text-white/70 sm:px-5">
               <span className="flex min-w-0 items-center gap-2">
                 <span className="h-1.5 w-1.5 flex-none rounded-full bg-signal-bright" />
                 <span className="truncate">{stage.craft}</span>
@@ -396,7 +396,7 @@ function ScreenLabel({
   children: React.ReactNode;
 }) {
   return (
-    <p className="mb-3 flex items-center gap-2 font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-ink-muted">
+    <p className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
       <Icon size={12} />
       {children}
     </p>
@@ -410,8 +410,8 @@ function AttractScreen() {
       <div className="overflow-hidden rounded-lg border border-line">
         <div className="flex items-center gap-2 px-3 py-2">
           <span className="h-5 w-5 rounded-full bg-[#0E7C86]" />
-          <span className="text-[0.6875rem] font-semibold">lakesidedental</span>
-          <span className="text-[0.5625rem] text-ink-muted">Sponsored</span>
+          <span className="text-xs font-semibold">lakesidedental</span>
+          <span className="text-xs text-ink-muted">Sponsored</span>
         </div>
         <div className="relative flex h-28 items-end bg-gradient-to-br from-[#DDF1F2] to-[#BFE3E6] p-3">
           <p className="max-w-[12rem] font-display text-[1.0625rem] font-semibold leading-tight text-[#0B3B40]">
@@ -419,10 +419,10 @@ function AttractScreen() {
           </p>
         </div>
         <div className="flex items-center justify-between px-3 py-2">
-          <span className="text-[0.625rem] text-ink-soft">
+          <span className="text-xs text-ink-soft">
             Lakeside Dental · 2 km away
           </span>
-          <span className="rounded-md bg-ink px-2 py-1 text-[0.5625rem] font-semibold text-white">
+          <span className="rounded-md bg-ink px-2 py-1 text-xs font-semibold text-white">
             Book now
           </span>
         </div>
@@ -440,18 +440,18 @@ function ConvertScreen() {
       </p>
       <div className="mt-3 grid gap-2">
         <div className="rounded-md border border-line px-2.5 py-1.5">
-          <p className="text-[0.5rem] text-ink-muted">Name</p>
-          <p className="text-[0.6875rem]">Riya Mehta</p>
+          <p className="text-xs text-ink-muted">Name</p>
+          <p className="text-xs">Riya Mehta</p>
         </div>
         <div className="rounded-md border border-line px-2.5 py-1.5">
-          <p className="text-[0.5rem] text-ink-muted">What do you need?</p>
-          <p className="text-[0.6875rem]">Toothache since yesterday</p>
+          <p className="text-xs text-ink-muted">What do you need?</p>
+          <p className="text-xs">Toothache since yesterday</p>
         </div>
         <motion.p
           initial={{ scale: 0.96 }}
           animate={{ scale: [0.96, 1.03, 1] }}
           transition={{ duration: 0.6, delay: 0.35 }}
-          className="flex items-center justify-center gap-1.5 rounded-md bg-[#167A4A] py-2 text-[0.6875rem] font-semibold text-white"
+          className="flex items-center justify-center gap-1.5 rounded-md bg-[#167A4A] py-2 text-xs font-semibold text-white"
         >
           <Check size={12} strokeWidth={3} /> Enquiry sent
         </motion.p>
@@ -484,7 +484,7 @@ function RespondScreen() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: 0.15 + i * 0.28 }}
             className={cn(
-              "max-w-[85%] rounded-lg px-2.5 py-1.5 text-[0.6875rem] leading-snug shadow-sm",
+              "max-w-[85%] rounded-lg px-2.5 py-1.5 text-xs leading-snug shadow-sm",
               m.me ? "ml-auto bg-[#DCF8C6]" : "bg-white",
             )}
           >
@@ -503,11 +503,11 @@ function QualifyScreen() {
       <div className="flex items-start justify-between">
         <div>
           <p className="text-[0.875rem] font-semibold">Riya Mehta</p>
-          <p className="text-[0.625rem] text-ink-muted">
+          <p className="text-xs text-ink-muted">
             Source: Instagram ad → website
           </p>
         </div>
-        <span className="rounded-full bg-[#FDECEA] px-2 py-0.5 text-[0.5625rem] font-semibold text-[#A3341F]">
+        <span className="rounded-full bg-[#FDECEA] px-2 py-0.5 text-xs font-semibold text-[#A3341F]">
           Urgent
         </span>
       </div>
@@ -518,13 +518,13 @@ function QualifyScreen() {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.3, delay: 0.2 + i * 0.15 }}
-            className="rounded-full bg-paper px-2 py-0.5 text-[0.5625rem] font-medium text-ink-soft"
+            className="rounded-full bg-paper px-2 py-0.5 text-xs font-medium text-ink-soft"
           >
             {t}
           </motion.span>
         ))}
       </div>
-      <ul className="mt-3 divide-y divide-line border-y border-line text-[0.625rem]">
+      <ul className="mt-3 divide-y divide-line border-y border-line text-xs">
         <li className="flex items-center justify-between py-1.5">
           <span>Assigned to front desk</span>
           <Check size={12} className="text-[#167A4A]" />
@@ -546,13 +546,13 @@ function CloseScreen() {
         <CalendarCheck size={16} className="text-[#167A4A]" /> Riya Mehta ·
         Tomorrow 10:30 am
       </p>
-      <p className="mt-1 text-[0.625rem] text-ink-muted">
+      <p className="mt-1 text-xs text-ink-muted">
         Came from: Reel · “Same-day appointments”
       </p>
-      <p className="mt-4 font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-ink-muted">
+      <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
         This week’s calls
       </p>
-      <ul className="mt-1.5 divide-y divide-line text-[0.6875rem]">
+      <ul className="mt-1.5 divide-y divide-line text-xs">
         {[
           {
             ad: "Reel · Same-day appointments",
@@ -580,7 +580,7 @@ function CloseScreen() {
             <span className="truncate">{d.ad}</span>
             <span
               className={cn(
-                "rounded-full px-2 py-0.5 text-[0.5625rem] font-semibold",
+                "rounded-full px-2 py-0.5 text-xs font-semibold",
                 d.tone,
               )}
             >

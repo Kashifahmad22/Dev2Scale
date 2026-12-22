@@ -10,6 +10,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
 import { patnaFashion, pshFrameUrl, pshLinkLabel, pshLinkText, pshStore as ps } from "@/data/work";
+import { primaryCta } from "@/config/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -42,7 +43,7 @@ export default function PshSareesPage() {
             <div className="lg:col-span-8">
               <div className="flex flex-wrap items-center gap-3">
                 <StatusTag status={s.status} />
-                <span className="rounded-full border border-ember/40 px-3 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ember">
+                <span className="rounded-full border border-ember/40 px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.12em] text-ember">
                   {ps.launchStatus}
                 </span>
                 <Eyebrow>Case study · {s.category}</Eyebrow>
@@ -52,7 +53,7 @@ export default function PshSareesPage() {
                 <span className="block text-ink-muted">Browse to checkout, no DMs.</span>
               </h1>
             </div>
-            <div className="motion-safe:animate-fade-up lg:col-span-4 lg:pb-3">
+            <div className="lg:col-span-4 lg:pb-3">
               <p className="text-lead text-ink-soft">{s.dek}</p>
               <div className="mt-7 flex flex-col items-start gap-2">
                 <Button href={ps.previewUrl} variant="secondary" arrow="external">
@@ -128,7 +129,7 @@ export default function PshSareesPage() {
             </Eyebrow>
             <h2 className="mt-6 font-display text-display-md font-semibold text-white">
               The same store,
-              <span className="block text-white/45">sized for a thumb.</span>
+              <span className="block text-white/65">sized for a thumb.</span>
             </h2>
             <p className="mt-5 text-body text-white/70">
               Filters open in a drawer, product photos swipe, and the price with Add to cart and Buy now stays on screen while
@@ -140,7 +141,7 @@ export default function PshSareesPage() {
               <Reveal key={shot.src} delay={i * 0.08}>
                 <figure>
                   <PhoneFrame shot={shot} crop sizes="(min-width: 1024px) 260px, 32vw" />
-                  <figcaption className="mt-3 text-center font-mono text-[0.625rem] uppercase tracking-[0.12em] text-white/50">
+                  <figcaption className="mt-3 text-center font-mono text-xs font-medium uppercase tracking-[0.12em] text-white/70">
                     {shot.caption}
                   </figcaption>
                 </figure>
@@ -175,7 +176,7 @@ export default function PshSareesPage() {
               <Reveal key={shot.src} delay={i * 0.08}>
                 <figure>
                   <PhoneFrame shot={shot} crop sizes="(min-width: 1024px) 180px, 45vw" />
-                  <figcaption className="mt-3 text-center font-mono text-[0.625rem] uppercase tracking-[0.12em] text-ink-muted">
+                  <figcaption className="mt-3 text-center font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
                     {shot.caption}
                   </figcaption>
                 </figure>
@@ -213,7 +214,7 @@ export default function PshSareesPage() {
             <table className="mt-8 w-full border-collapse text-left text-support">
               <caption className="sr-only">Calls placed, cost per call and spend for the three PSH ad sets shown</caption>
               <thead>
-                <tr className="border-b border-ink/15 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink-muted">
+                <tr className="border-b border-ink/15 font-mono text-xs font-medium uppercase tracking-[0.1em] text-ink-muted">
                   <th scope="col" className="py-2 pr-3 font-normal">Ad set</th>
                   <th scope="col" className="py-2 pr-3 text-right font-normal">Calls</th>
                   <th scope="col" className="hidden py-2 pr-3 text-right font-normal sm:table-cell">Per call</th>
@@ -319,8 +320,8 @@ export default function PshSareesPage() {
               {ps.honesty}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Button href={s.cta.href} className="max-sm:h-auto max-sm:min-h-12 max-sm:whitespace-normal max-sm:py-3 max-sm:text-center">
-                {s.cta.label}
+              <Button href={s.ctaHref}>
+                {primaryCta.label}
               </Button>
               <TextLink href="/services/ecommerce">How we build stores</TextLink>
             </div>

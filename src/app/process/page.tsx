@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { primaryCta } from "@/config/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -40,7 +41,7 @@ export default function ProcessPage() {
         intro="The same process for a website, an automation or a campaign. It’s designed so you always know what’s happening, what you’re approving and what you’re paying for."
         actions={
           <Button href="/contact" size="lg">
-            Start with a free consultation
+            {primaryCta.label}
           </Button>
         }
         aside={

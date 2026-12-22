@@ -15,7 +15,7 @@ export function Credibility() {
       <Container>
         <div className="grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-3">
-            <h2 id="credibility-title" className="flex items-center gap-3 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ink-muted">
+            <h2 id="credibility-title" className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.16em] text-ink-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
               Before you call us
             </h2>
@@ -54,7 +54,7 @@ export function Credibility() {
         </RevealGroup>
 
         <div className="mt-14 flex flex-col gap-3 lg:ml-[25%] lg:flex-row lg:items-baseline lg:gap-8">
-          <p className="flex-none font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ink-muted">Tools we build with</p>
+          <p className="flex-none font-mono text-xs font-medium uppercase tracking-[0.16em] text-ink-muted">Tools we build with</p>
           <p className="text-support text-ink-soft">
             {toolset.join("  ·  ")}
             <span className="mt-1 block text-xs text-ink-muted">Listed because we use them in client work — not as partnerships or endorsements.</span>

@@ -10,6 +10,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
 import { gharbeyond as gb } from "@/data/work";
+import { primaryCta } from "@/config/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -48,7 +49,7 @@ export default function GharBeyondPage() {
                 <span className="block text-ink-muted">Browsing, turned into a planned enquiry.</span>
               </h1>
             </div>
-            <div className="motion-safe:animate-fade-up lg:col-span-4 lg:pb-3">
+            <div className="lg:col-span-4 lg:pb-3">
               <p className="text-lead text-ink-soft">{s.dek}</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Button href={gb.liveUrl} variant="secondary" arrow="external">
@@ -123,7 +124,7 @@ export default function GharBeyondPage() {
             </Eyebrow>
             <h2 className="mt-6 font-display text-display-md font-semibold text-white">
               The same journey,
-              <span className="block text-white/45">sized for a thumb.</span>
+              <span className="block text-white/65">sized for a thumb.</span>
             </h2>
             <p className="mt-5 text-body text-white/70">
               Every page is designed for small screens: stacked cards, readable prices, a menu that stays out of the way, and
@@ -135,7 +136,7 @@ export default function GharBeyondPage() {
               <Reveal key={shot.src} delay={i * 0.08}>
                 <figure>
                   <PhoneFrame shot={shot} crop sizes="(min-width: 1024px) 260px, 32vw" />
-                  <figcaption className="mt-3 text-center font-mono text-[0.625rem] uppercase tracking-[0.12em] text-white/50">
+                  <figcaption className="mt-3 text-center font-mono text-xs font-medium uppercase tracking-[0.12em] text-white/70">
                     {shot.caption}
                   </figcaption>
                 </figure>
@@ -189,7 +190,7 @@ export default function GharBeyondPage() {
               {gb.honesty}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Button href={s.cta.href} className="max-sm:h-auto max-sm:min-h-12 max-sm:whitespace-normal max-sm:py-3 max-sm:text-center">{s.cta.label}</Button>
+              <Button href={s.ctaHref}>{primaryCta.label}</Button>
               <TextLink href="/services/websites">How we build websites</TextLink>
             </div>
           </div>

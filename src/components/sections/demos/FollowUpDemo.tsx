@@ -19,7 +19,7 @@ export function FollowUpDemo() {
             <label
               key={opt.label}
               className={cn(
-                "cursor-pointer rounded-full px-3.5 py-1.5 text-[0.8125rem] font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent",
+                "cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent",
                 choice === i ? "bg-ink text-white" : "text-ink-soft hover:text-ink",
               )}
             >
@@ -44,7 +44,7 @@ export function FollowUpDemo() {
                   </span>
                   <div className="rounded-lg border border-success/25 bg-success-soft px-3 py-2">
                     <p className="text-sm font-semibold text-ink">Lead replied on Day {replyDay}</p>
-                    <p className="text-[0.8125rem] text-ink-soft">
+                    <p className="text-sm text-ink-soft">
                       Sequence stopped · assigned to a salesperson with the full history · CRM stage: In conversation
                     </p>
                   </div>

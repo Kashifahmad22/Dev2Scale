@@ -38,7 +38,7 @@ export interface ServiceContent {
   feature: ServiceFeature;
   faqs: FaqItem[];
   related: ServiceSlug[];
-  cta: { title: string; body: string; label: string };
+  cta: { title: string; body: string };
 }
 
 export const services: ServiceContent[] = [
@@ -152,7 +152,6 @@ export const services: ServiceContent[] = [
     cta: {
       title: "Planning a new website or a redesign?",
       body: "Tell us about the business and what the site needs to do. We’ll recommend the right scope — and say so if a smaller project is enough.",
-      label: "Discuss my website",
     },
   },
 
@@ -266,7 +265,6 @@ export const services: ServiceContent[] = [
     cta: {
       title: "Ready to take orders properly?",
       body: "Share your catalogue size, how you sell today and where you want to be. We’ll come back with a scoped proposal.",
-      label: "Discuss my store",
     },
   },
 
@@ -380,7 +378,6 @@ export const services: ServiceContent[] = [
     cta: {
       title: "Which part of your week should run itself?",
       body: "Walk us through how an enquiry moves through your business today. We’ll point out what can be automated and what should stay human.",
-      label: "Scope my automation",
     },
   },
 
@@ -494,7 +491,6 @@ export const services: ServiceContent[] = [
     cta: {
       title: "Where are you losing customers to unanswered calls or messages?",
       body: "Tell us how calls and enquiries come in today. We’ll tell you honestly whether an AI agent is the right fix.",
-      label: "Scope my AI system",
     },
   },
 
@@ -607,7 +603,6 @@ export const services: ServiceContent[] = [
     cta: {
       title: "Want your ad spend to show up as customers?",
       body: "Tell us what you sell, who buys it and what you’ve tried. We’ll recommend where to start — or tell you what to fix first.",
-      label: "Discuss my campaigns",
     },
   },
 ];

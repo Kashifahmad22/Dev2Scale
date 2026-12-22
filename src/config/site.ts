@@ -13,7 +13,7 @@ export const siteConfig = {
   name: "Dev2Scale",
   tagline: "Build. Automate. Grow.",
   description:
-    "Dev2Scale builds high-performing websites, automates business operations with AI and workflows, and runs performance marketing that turns attention into enquiries.",
+    "Dev2Scale builds connected growth, web and automation systems for D2C brands, growing SMEs and scaling businesses.",
   url: siteUrl,
   locale: "en_IN",
 

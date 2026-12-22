@@ -46,7 +46,7 @@ export function TextReveal({
   const all = [...words, ...mutedWords];
 
   const strong = tone === "dark" ? "text-white" : "text-ink";
-  const soft = tone === "dark" ? "text-white/45" : "text-ink-muted";
+  const soft = tone === "dark" ? "text-white/70" : "text-ink-muted";
 
   if (reduce) {
     return (

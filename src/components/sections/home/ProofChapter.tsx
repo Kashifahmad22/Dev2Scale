@@ -31,7 +31,7 @@ export function ProofChapter() {
         <Reveal className="lg:col-span-4">
           <div className="flex flex-wrap items-center gap-3">
             <StatusTag status={gb.status} />
-            <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink-muted">{gb.category}</span>
+            <span className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">{gb.category}</span>
           </div>
           <h3 id="proof-gb" className="mt-6 font-display text-display-sm font-semibold text-ink">
             {gb.client}
@@ -60,7 +60,7 @@ export function ProofChapter() {
         <Reveal delay={0.08} className="lg:col-span-5 lg:col-start-8 lg:self-center">
           <div className="flex flex-wrap items-center gap-3">
             <StatusTag status={pf.status} />
-            <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink-muted">{pf.category}</span>
+            <span className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">{pf.category}</span>
           </div>
           <h3 id="proof-pf" className="mt-6 font-display text-display-sm font-semibold text-ink">
             {pf.client}
@@ -85,7 +85,7 @@ export function ProofChapter() {
       {/* The next gap — hands over to the demos */}
       <div className="mt-24 grid gap-8 rounded-2xl border border-line bg-card p-6 sm:p-10 lg:mt-32 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">
-          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink-muted">The gap after the ad</p>
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">The gap after the ad</p>
           <p className="mt-4 font-display text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
             Patna Fashion’s ads have produced 445 calls placed.
             <span className="block text-ink-muted">Every one of them needs answering.</span>

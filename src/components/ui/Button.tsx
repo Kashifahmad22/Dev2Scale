@@ -10,7 +10,7 @@ const VARIANTS: Record<Variant, string> = {
   secondary: "border border-strong bg-transparent text-ink hover:border-ink hover:bg-ink/[0.03]",
   ghost: "text-ink hover:text-accent px-0",
   inverse: "bg-white text-ink hover:bg-paper hover:shadow-[0_16px_34px_-18px_rgba(250,90,30,0.7)]",
-  "outline-inverse": "border border-white/25 text-white hover:border-white/60 hover:bg-white/[0.06]",
+  "outline-inverse": "border border-white/25 text-white/90 hover:border-white/50 hover:bg-white/5",
 };
 
 const SIZES: Record<Size, string> = {

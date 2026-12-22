@@ -68,7 +68,7 @@ export function InteractiveDemos({ ids, tone = "dark" }: { ids?: DemoId[]; tone?
                       : "border-strong text-ink-soft hover:border-ink hover:text-ink",
                 )}
               >
-                <span className="font-mono text-[0.6875rem] opacity-80">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-xs opacity-80">{String(i + 1).padStart(2, "0")}</span>
                 {d.tab}
               </button>
             );

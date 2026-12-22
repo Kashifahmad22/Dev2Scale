@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { primaryCta } from "@/config/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -30,11 +31,11 @@ export default function ServicesPage() {
         eyebrow="Services"
         title="Everything between a visitor and a customer,"
         accent="built and connected."
-        intro="Five services across three capabilities. Use one on its own, or connect them so your website, operations and marketing work as a single system."
+        intro="Five services across three capabilities, for D2C brands, growing SMEs and service firms. Use one on its own, or connect them so your website, operations and marketing work as a single system."
         actions={
           <>
             <Button href="/contact" size="lg">
-              Help me choose
+              {primaryCta.label}
             </Button>
             <Button href="/work" size="lg" variant="secondary">
               See our work
