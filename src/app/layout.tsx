@@ -27,6 +27,7 @@ const serif = localFont({
   style: "italic",
   variable: "--font-serif",
   display: "swap",
+  preload: false, // Only used in closing moments, far below the first screen.
 });
 
 const sans = localFont({
@@ -49,6 +50,7 @@ const mono = localFont({
   weight: "400 500",
   variable: "--font-mono",
   display: "swap",
+  preload: false, // Small labels only.
 });
 
 export const metadata: Metadata = {

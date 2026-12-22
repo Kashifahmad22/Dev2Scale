@@ -229,7 +229,7 @@ function Phases({ items }: { items: Item[] }) {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       {phases.map((phase, p) => (
-        <Reveal key={phase.name} delay={p * 0.08}>
+        <Reveal key={phase.name}>
           <section className={cn("h-full rounded-xl p-6 sm:p-7", p === 0 ? "border bg-card" : "bg-night text-white")}>
             <div className="flex items-baseline justify-between gap-4">
               <h3 className={cn("font-display text-2xl font-semibold tracking-tight", p === 0 ? "text-ink" : "text-white")}>{phase.name}</h3>

@@ -22,7 +22,7 @@ export function FounderPortraitCard({ compact = false, className }: {
 
   return (
     <figure className={cn("overflow-hidden rounded-2xl border border-ink/10 bg-card shadow-soft", compact && "flex", className)}>
-      <div className={cn("relative overflow-hidden bg-night", compact ? "aspect-[4/5] w-[42%] flex-none" : "aspect-[4/5] max-h-[26rem] w-full")}>
+      <div className={cn("relative overflow-hidden bg-night", compact ? "aspect-square w-[32%] flex-none lg:aspect-[4/5] lg:w-[42%]" : "aspect-[4/5] max-h-[26rem] w-full")}>
         {portrait ? (
           <Image
             src={portrait}

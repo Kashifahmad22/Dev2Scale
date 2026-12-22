@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { InteractiveDemos } from "@/components/sections/demos/InteractiveDemos";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
-import { attributionSystem, automationSystem, demoSystems } from "@/data/systems";
+import { attributionSystem, automationSystem, demoSystems, type SystemDiagram } from "@/data/systems";
 import { VideoWalkthroughFrame } from "@/components/story/VideoWalkthroughFrame";
 import { walkthroughs } from "@/data/media";
 import { ServiceHeroVisual } from "@/components/sections/services/ServiceHeroVisual";
@@ -263,7 +263,7 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
             description="Two workflows we commonly build. Change the inputs and watch what the system does. Fictional data; nothing is sent."
           />
           <InteractiveDemos ids={["follow-up", "crm"]} />
-          <SystemDiagramSlot diagram={automationSystem} className="mt-10" />
+          <TechnicalDiagram diagram={automationSystem} />
         </Section>
       );
 
@@ -279,7 +279,8 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
             description="Step through an after-hours call, or play the customer in a WhatsApp qualification flow. Fictional businesses; runs in your browser."
           />
           <InteractiveDemos ids={["receptionist", "whatsapp"]} />
-          <SystemDiagramSlot diagram={demoSystems.receptionist} className="mt-10" />
+          {service.assurances ? <Assurances items={service.assurances} /> : null}
+          <TechnicalDiagram diagram={demoSystems.receptionist} />
           <div className="mt-10 grid gap-8 border-t border-line-dark pt-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="label text-white/70">Recorded walkthrough</p>
@@ -316,6 +317,33 @@ function Feature({ service, index, tone }: { service: ServiceContent; index: str
         </Section>
       );
   }
+}
+
+/** The wiring, for readers who want it. Closed by default. */
+function TechnicalDiagram({ diagram }: { diagram: SystemDiagram }) {
+  return (
+    <details className="group mt-8 rounded-2xl border border-white/15">
+      <summary className="flex min-h-[3.25rem] cursor-pointer list-none items-center justify-between gap-4 px-5 text-support font-medium text-white [&::-webkit-details-marker]:hidden">
+        How it’s wired (for technical teams)
+        <ChevronDown size={18} aria-hidden className="flex-none text-white/70 transition-transform duration-200 group-open:rotate-180" />
+      </summary>
+      <SystemDiagramSlot diagram={diagram} framed={false} className="rounded-b-2xl border-t border-white/15" />
+    </details>
+  );
+}
+
+/** What an owner asks before letting a machine talk to customers. */
+function Assurances({ items }: { items: NonNullable<ServiceContent["assurances"]> }) {
+  return (
+    <dl className="mt-8 grid gap-6 rounded-2xl bg-card p-5 text-ink sm:p-7 md:grid-cols-3 md:gap-8">
+      {items.map((a) => (
+        <div key={a.title}>
+          <dt className="font-display text-xl font-semibold tracking-[-0.015em]">{a.title}</dt>
+          <dd className="mt-1.5 text-support text-ink-soft">{a.body}</dd>
+        </div>
+      ))}
+    </dl>
+  );
 }
 
 /** How this service runs and how it's agreed, in one compact block: details live on /process. */

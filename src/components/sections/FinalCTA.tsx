@@ -37,7 +37,7 @@ export function FinalCTA({
 }) {
   const whatsapp = getWhatsAppUrl("Hi Dev2Scale, I’d like to discuss a project.");
   return (
-    <section className={cn("relative overflow-hidden bg-night text-white", quickForm ? "py-9 lg:py-[3.75rem]" : "py-section-tight")} aria-labelledby="final-cta-title">
+    <section className={cn("relative overflow-hidden bg-night text-white", quickForm ? "py-7 lg:py-[3.25rem]" : "py-section-tight")} aria-labelledby="final-cta-title">
       {/* Brand light, from the logo: ember rising bottom-left, electric blue top-right. */}
       <div
         aria-hidden
@@ -45,26 +45,26 @@ export function FinalCTA({
       />
       <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_80%_at_20%_20%,black,transparent_80%)]" />
       <Container className="relative">
-        <div className={quickForm ? "grid gap-7 lg:grid-cols-12 lg:gap-14" : undefined}>
+        <div className={quickForm ? "grid gap-6 lg:grid-cols-12 lg:gap-14" : undefined}>
           <div className={quickForm ? "min-w-0 lg:col-span-6" : undefined}>
             <Eyebrow tone="dark">{finalCtaContent.eyebrow}</Eyebrow>
             <h2
               id="final-cta-title"
               className={
                 quickForm
-                  ? "mt-4 font-display text-display-md font-semibold text-white"
+                  ? "mt-3 font-display text-display-md font-semibold text-white"
                   : "mt-6 max-w-[22ch] font-display text-display-lg font-semibold text-white"
               }
             >
               {title} <span className="accent-serif font-normal text-accent-bright">{accent}</span>
             </h2>
-            <p className={cn("max-w-2xl text-white/75", quickForm ? "mt-4 text-body" : "mt-5 text-lead")}>{body}</p>
+            <p className={cn("max-w-2xl text-white/75", quickForm ? "mt-3 text-body" : "mt-5 text-lead")}>{body}</p>
             {quickForm ? (
               <div className="mt-5">
                 <GapPicker />
               </div>
             ) : null}
-            <div className={cn("mt-6 flex gap-3", quickForm ? "flex-wrap" : "flex-col sm:flex-row sm:flex-wrap")}>
+            <div className={cn("flex gap-3", quickForm ? "mt-4" : "mt-6", quickForm ? "flex-wrap" : "flex-col sm:flex-row sm:flex-wrap")}>
               {!quickForm ? (
                 <Button href={ctaHref} size="lg" variant="inverse">
                   {primaryCta.label}

@@ -21,12 +21,11 @@ export function SelectedWork() {
         eyebrow="Selected work"
         title="We’ve closed these gaps"
         accent="for real businesses."
-        description="The full evidence, and how to read it, is on each case study."
         action={<TextLink href="/work">All work, including the PSH Sarees store</TextLink>}
         size="compact"
       />
 
-      <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+      <div className="grid gap-3 lg:grid-cols-2 lg:gap-6">
         <WorkCard project={gharbeyond.summary} shot={gharbeyond.walkthrough[4].shot} cta="See the website">
           <ul className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4 max-sm:hidden">
             {gharbeyond.summary.capabilities.map((c) => (
@@ -42,8 +41,8 @@ export function SelectedWork() {
         </WorkCard>
       </div>
 
-      <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-line bg-card p-4 sm:p-6 lg:mt-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-        <p className="max-w-3xl text-support text-ink-soft">
+      <div className="mt-3 flex flex-col gap-3 rounded-2xl border border-line bg-card p-4 sm:p-6 lg:mt-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+        <p className="max-w-3xl text-sm text-ink-soft sm:text-support">
           <strong className="font-display text-xl font-semibold tracking-[-0.015em] text-ink">
             445 calls placed. Every one needs answering.
           </strong>
@@ -76,7 +75,7 @@ function WorkCard({
 }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-soft transition-colors duration-200 hover:border-ink/30">
-      <div className={portrait ? "relative h-32 overflow-hidden bg-night sm:h-60" : "relative h-32 overflow-hidden bg-paper sm:h-60"}>
+      <div className={portrait ? "relative h-28 overflow-hidden bg-night sm:h-52" : "relative h-28 overflow-hidden bg-paper sm:h-52"}>
         {portrait ? (
           <Image
             src={shot.src}
@@ -108,7 +107,7 @@ function WorkCard({
         </h3>
         <p className="mt-2 text-support text-ink-soft">{p.headline}</p>
         {children}
-        <span aria-hidden className="mt-auto inline-flex items-center gap-1.5 pt-4 text-support font-medium text-accent">
+        <span aria-hidden className="mt-auto inline-flex items-center gap-1.5 pt-3 text-support font-medium text-accent sm:pt-4">
           {cta} <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-0.5" />
         </span>
       </div>

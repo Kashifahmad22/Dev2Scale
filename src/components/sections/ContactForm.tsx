@@ -242,7 +242,7 @@ export function ContactForm({ channels, tone = "light", compact = false, classNa
         <h2 className="text-xl font-semibold text-ink sm:text-2xl">Tell us where you’re stuck</h2>
         <span className="label hidden text-ink-muted sm:inline">{compact ? "1 minute" : "2 minutes"}</span>
       </div>
-      <p id="form-note" className="mt-2 text-sm text-ink-soft">
+      <p id="form-note" className={cn("mt-2 text-sm text-ink-soft", compact && "max-sm:sr-only")}>
         {compact
           ? "Three lines are enough. We’ll come back with questions or a time to talk."
           : "Add an email or a phone number, whichever you’d like us to reply on."}
@@ -293,7 +293,7 @@ export function ContactForm({ channels, tone = "light", compact = false, classNa
               e.currentTarget.dataset.prefilled = "false";
             }}
             placeholder="E.g. Enquiries come in on WhatsApp and Instagram, but nobody follows up after the first reply…"
-            className={cn("field py-3", compact ? "min-h-[6rem]" : "min-h-[8.5rem]")}
+            className={cn("field py-3", compact ? "min-h-[5.5rem]" : "min-h-[8.5rem]")}
           />
           <FieldError id="error-message" message={errors.message} />
         </div>

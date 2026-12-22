@@ -71,7 +71,7 @@ export function SectionHeading({
   return (
     <Reveal
       className={cn(
-        compact ? "mb-6 lg:mb-8" : "mb-12 lg:mb-16",
+        compact ? "mb-4 sm:mb-6 lg:mb-8" : "mb-12 lg:mb-16",
         layout === "split" && "lg:grid lg:grid-cols-12 lg:gap-10",
         className,
       )}

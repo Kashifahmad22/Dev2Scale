@@ -17,6 +17,9 @@ export interface DemoMeta {
   serviceLabel: string;
 }
 
+/** Opens a demo in the lab from elsewhere on the same page; `detail` is its DemoId. */
+export const OPEN_DEMO_EVENT = "dev2scale:open-demo";
+
 export const demoMeta: DemoMeta[] = [
   {
     id: "receptionist",

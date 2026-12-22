@@ -6,7 +6,7 @@ small and medium-sized businesses. The site is organised around
 systems, and performance marketing.
 
 Built with Next.js 14 (App Router), React 18, TypeScript (strict), Tailwind CSS,
-Framer Motion and Lucide icons. There is no UI kit and no form library.
+Lucide icons. There is no UI kit and no form library.
 
 Contributor and AI-assistant rules are in [CLAUDE.md](CLAUDE.md). Read it before
 changing content. In particular, nothing on the site may be fabricated.

@@ -61,52 +61,23 @@ Headings are two-tone: the second clause is in `text-ink-muted`.
 **Rhythm rule:** no two adjacent sections share a tone *and* a layout pattern. The homepage
 sequence is below.
 
-## 3. Motion vocabulary
+## 3. Motion
 
-Six verbs. Each section uses at most one. No two consecutive sections share an **ambient**
-verb (Flow, Play, Scrub, Enter), meaning motion the visitor didn't ask for. Switch and Respond move only
-when the visitor acts, so they may sit next to each other (FAQ → Final CTA). Everything not
-listed here is **still**.
+Calm by default, CSS only. The rules, and the short list of allowed verbs (Switch, Play, Respond),
+live in `.claude/skills/motion-system/SKILL.md`. The homepage does not move at all.
 
-| Verb | Meaning | Implementation |
-| --- | --- | --- |
-| **Flow** | a process running (continuous loop) | `JourneyLine mode="flow"`, narrated illustrations; stops under reduced motion |
-| **Play** | a short narrated sequence, once, while in view | `ConversionMachine`: per-step progress bars, whole-journey rail, sliding `layoutId` highlight; pauses on mouse hover, on pick and on the pause button; Replay at the end |
-| **Scrub** | scroll drives a sequence (pinned) | **not on the homepage**: page length is a cost on a landing page. Inner pages only, and only when Play or Switch can't tell it |
-| **Switch** | state changes on user action | tabs, stage buttons, accordion, GapPicker |
-| **Enter** | one opt-in entrance where order is the content | `<RevealGroup enter>` (stagger 60–90ms, 0.5–0.7s, `EASE_CLEAN`, once) |
-| **Respond** | hover/focus feedback | 150–300ms; button glow, arrow nudge, Spotlight inside a card |
+### Homepage map
 
-`Reveal`, `RevealGroup` and `RevealItem` **render static by default**; pass `enter` to opt in.
-Hero h1s never start at `opacity: 0`. The home hero uses a clip-mask line rise, and inner-page
-hero text is static (only the illustration aside may fade in, `motion-safe:`).
-
-Under reduced motion:
-- every loop stops;
-- players don't autoplay (the button steps forward);
-- `enter` renders static;
-- `motion-safe:` CSS animations don't run.
-
-### Homepage map (Understand → Recognise → Envision → Trust → Act)
-
-| # | Section | Tone | Verb | Idea |
-| --- | --- | --- | --- | --- |
-| 1 | Hero | night | **Flow** | customers leak out of the journey |
-| 2 | Gaps — Recognise | canvas | **Respond** | six gaps as quote cards (grid on desktop, swipe row on phones); the journey line inspects whichever gap is hovered or swiped to |
-| 3 | ConversionMachine — Envision | night | **Play** | one enquiry through five stations, the same line closing as it plays |
-| 4 | Chapters | canvas | **Switch** | what we build, per pillar |
-| 5 | Proof — Trust | paper | *still* | two real projects, labelled |
-| 6 | Demos | night | **Switch** | try the systems |
-| 7 | Credibility | canvas | *still* | things a visitor can check |
-| 8 | Process | paper | **Enter** | five steps, in order |
-| 9 | Pricing | canvas | **Respond** | prices on the page |
-| 10 | About | paper | *still* | who builds it |
-| 11 | FAQ | canvas | **Switch** | objections answered |
-| 12 | Final CTA — Act | night | **Switch** | pick your gap, book |
-
-Recognise and Envision now contrast by design. Recognise is observational and still: the
-visitor reads and recognises their own business. Envision is progressive: the same line, now
-closing.
+| # | Section | Tone | Idea |
+| --- | --- | --- | --- |
+| 1 | Hero | night | what we build, for whom, one action, three pillars |
+| 2 | Gaps | canvas | six problems and their fixes, all visible |
+| 3 | ConnectedSystems | night | the page's one journey: five steps and one example |
+| 4 | SelectedWork | canvas | two real projects, labelled |
+| 5 | DemoTeaser | paper | one demo to play, three links |
+| 6 | HowWeWork | canvas | four promises, five steps, three engagement models |
+| 7 | FounderSnapshot | paper | who is behind it |
+| 8 | FinalCTA | night | name your gap, write to us |
 
 ## 4. Responsive
 
@@ -130,7 +101,7 @@ Test at 320, 375, 390, 430, 768, 1024, 1280, 1440, 1600 and 1920px.
 | Buttons / links | `ui/Button` (`primary`, `secondary`, `inverse`), `TextLink` |
 | Device mockups | `ui/DeviceFrame` (`BrowserFrame`, `PhoneFrame`, `EvidenceShot`, `StatusTag`) |
 | Pricing | `ui/PricingCard`, `sections/PricingOverview` |
-| Journey motif | `visuals/JourneyLine` (`flow` / `inspect` / `connect`), `sections/work/JourneyStrip` |
+| Journey strip (case studies) | `sections/work/JourneyStrip` |
 | Q&A | `ui/Accordion`, `sections/FAQSection` |
 | Illustrations | `visuals/*`, always captioned "Illustration · …" in `text-ink-muted` (dark: `text-white/55`) |
 

@@ -26,7 +26,7 @@ export function ShotTabs({
         role="tablist"
         aria-label={label}
         onKeyDown={(e) => onTabListKeyDown(e, active, setActive)}
-        className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-0.5 sm:mx-0 sm:flex-wrap sm:px-0"
+        className="flex flex-wrap gap-2"
       >
         {tabs.map(({ tab }, i) => (
           <button
@@ -51,27 +51,29 @@ export function ShotTabs({
       </div>
       <div className="mt-4 grid">
         {tabs.map(({ tab, shot }, i) => (
-          <figure
+          <div
             key={tab}
             role="tabpanel"
             id={`${id}-panel-${i}`}
             aria-labelledby={`${id}-tab-${i}`}
             className={cn("[grid-area:1/1]", i !== active && "invisible")}
           >
-            <div className="relative h-60 rounded-xl border border-line bg-paper sm:h-[25rem]">
-              <Image
-                src={shot.src}
-                alt={shot.alt}
-                fill
-                loading="lazy"
-                sizes="(min-width: 1024px) 860px, 100vw"
-                className="object-contain p-3 sm:p-5"
-              />
-            </div>
-            <figcaption className="mt-2.5 text-sm text-ink-muted">
-              {shot.caption}
-            </figcaption>
-          </figure>
+            <figure>
+              <div className="relative h-60 rounded-xl border border-line bg-paper sm:h-[25rem]">
+                {i === active ? (
+                  <Image
+                    src={shot.src}
+                    alt={shot.alt}
+                    fill
+                    loading="lazy"
+                    sizes="(min-width: 1024px) 860px, 100vw"
+                    className="object-contain p-3 sm:p-5"
+                  />
+                ) : null}
+              </div>
+              <figcaption className="mt-2.5 text-sm text-ink-muted">{shot.caption}</figcaption>
+            </figure>
+          </div>
         ))}
       </div>
     </div>

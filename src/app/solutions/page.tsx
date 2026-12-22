@@ -88,7 +88,7 @@ export default function SolutionsPage() {
           eyebrow="Interactive lab"
           title="Click through the systems"
           accent="we build."
-          description="Illustrative versions of real workflows, each with the architecture behind it: switch between Business View and System Architecture. They’re not connected to any client’s system — the point is to show the logic, so you can picture it in your business."
+          description="Illustrative versions of real workflows, running in your browser and not connected to any client. Technical teams can switch to see how each one is wired."
         />
         <InteractiveDemos lens />
       </Section>
