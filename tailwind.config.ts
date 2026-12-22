@@ -128,11 +128,6 @@ const config: Config = {
           from: { strokeDashoffset: "110" },
           to: { strokeDashoffset: "0" },
         },
-        "bridge-run": {
-          "0%": { transform: "translateX(0)", opacity: "0" },
-          "20%, 70%": { opacity: "1" },
-          "100%": { transform: "translateX(var(--bridge, 5rem))", opacity: "0" },
-        },
         progress: {
           from: { transform: "scaleX(0)" },
           to: { transform: "scaleX(1)" },
@@ -142,7 +137,6 @@ const config: Config = {
         "fade-up": "fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both",
         progress: "progress var(--progress-duration, 4s) linear both",
         "energy-run": "energy-run 3.2s linear infinite",
-        "bridge-run": "bridge-run 3.6s cubic-bezier(0.65, 0, 0.35, 1) infinite",
         "soft-pulse": "pulse 2.4s ease-in-out infinite",
       },
     },
