@@ -14,7 +14,7 @@ it out.
 | Piece | Driver | Fallback |
 | --- | --- | --- |
 | Glass mark (`home/HeroStage` → `visuals/MarkScene`) | breathing float, damped pointer tilt, about 8% depth drift with scroll, 56 motes; held at 60% opacity behind the headline (`sm` up), full strength on phones; dims as the hero leaves | `MarkPoster` SVG: reduced motion, no WebGL, lost context, any error |
-| Wires (`SystemFlow`) | ambient CSS loop; hover brightens one line | static lines under reduced motion |
+| System flow (`SystemFlow`, `.flow` in globals.css) | scroll draws the tangle, then the one line out; light then makes the trip on a 5s clock: in, through the mark, out to all four | full lines, still |
 | Strike lines (`BeforeAfter`, `.strike` in globals.css) | CSS `animation-timeline: view()`: each line crosses out the problem and its fix slides in, forwards and back; then a spark (`.spark`) runs one line at a time in a 7.2s relay | full line, still |
 | Process arc (`home/ArcDial`, `.dial` in globals.css) | scroll position, forwards and back | numbered list: phones, low windows, reduced motion, no JS |
 
