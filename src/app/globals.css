@@ -262,7 +262,13 @@
       transform-origin: left;
       animation: strike linear both;
       animation-timeline: view();
-      animation-range: cover 12% cover 38%;
+      animation-range: cover 4% cover 22%;
+    }
+    /* Its fix slides in as the stroke arrives. */
+    .answer {
+      animation: answer linear both;
+      animation-timeline: view();
+      animation-range: cover 8% cover 24%;
     }
   }
 }
@@ -279,5 +285,44 @@
 @keyframes strike {
   from {
     transform: scaleX(0);
+  }
+}
+@keyframes answer {
+  from {
+    opacity: 0.55; /* white stays above AA contrast throughout */
+    transform: translateX(-1rem);
+  }
+}
+
+/* A spark runs one before/after stroke at a time, top to bottom, and taps the fix's marker. */
+@media (prefers-reduced-motion: no-preference) {
+  .spark,
+  .spark-node {
+    animation: spark 7.2s linear calc(var(--i) * 1.2s) infinite backwards;
+  }
+  .spark-node {
+    animation-name: spark-node;
+  }
+}
+@keyframes spark {
+  from {
+    transform: translateX(-100%);
+  }
+  20%,
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes spark-node {
+  0%,
+  9% {
+    transform: none;
+  }
+  12% {
+    transform: scale(2.2);
+  }
+  22%,
+  to {
+    transform: none;
   }
 }

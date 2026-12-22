@@ -15,7 +15,7 @@ it out.
 | --- | --- | --- |
 | Glass mark (`home/HeroStage` → `visuals/MarkScene`) | breathing float, damped pointer tilt, about 8% depth drift with scroll, 56 motes; held at 60% opacity behind the headline (`sm` up), full strength on phones; dims as the hero leaves | `MarkPoster` SVG: reduced motion, no WebGL, lost context, any error |
 | Wires (`SystemFlow`) | ambient CSS loop; hover brightens one line | static lines under reduced motion |
-| Strike lines (`BeforeAfter`, `.strike` in globals.css) | CSS `animation-timeline: view()`: each line crosses out the problem and runs on to its fix, forwards and back | full line, still |
+| Strike lines (`BeforeAfter`, `.strike` in globals.css) | CSS `animation-timeline: view()`: each line crosses out the problem and its fix slides in, forwards and back; then a spark (`.spark`) runs one line at a time in a 7.2s relay | full line, still |
 | Process arc (`home/ArcDial`, `.dial` in globals.css) | scroll position, forwards and back | numbered list: phones, low windows, reduced motion, no JS |
 
 | Entrances (`.rise` in globals.css, on `ui/Reveal` and cards) | CSS `animation-timeline: view()`, 32px and from 80% opacity, so text never drops below AA | static where unsupported, or with reduced motion |
