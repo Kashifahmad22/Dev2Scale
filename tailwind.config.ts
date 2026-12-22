@@ -124,10 +124,6 @@ const config: Config = {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0.35" },
         },
-        "energy-run": {
-          from: { strokeDashoffset: "110" },
-          to: { strokeDashoffset: "0" },
-        },
         progress: {
           from: { transform: "scaleX(0)" },
           to: { transform: "scaleX(1)" },
@@ -136,7 +132,6 @@ const config: Config = {
       animation: {
         "fade-up": "fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both",
         progress: "progress var(--progress-duration, 4s) linear both",
-        "energy-run": "energy-run 3.2s linear infinite",
         "soft-pulse": "pulse 2.4s ease-in-out infinite",
       },
     },

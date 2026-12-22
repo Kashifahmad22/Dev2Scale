@@ -326,3 +326,106 @@
     transform: none;
   }
 }
+
+/*
+ * System flow. Scroll draws the tangle, then the single line out of the mark.
+ * After that light makes the trip on one 5s clock: in along every wire, a beat
+ * in the mark, out along the one line to all four outcomes.
+ */
+.flow-spark-in {
+  stroke-dasharray: 9 300;
+  stroke-dashoffset: 9; /* parked before the start of the path */
+}
+.flow-spark-out {
+  stroke-dasharray: 22 2000;
+  stroke-dashoffset: 22;
+}
+.flow-node {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow-spark-in {
+    animation: flow-spark-in 5s cubic-bezier(0.45, 0, 0.7, 1) infinite backwards;
+  }
+  .flow-spark-out {
+    animation: flow-spark-out 5s linear infinite;
+  }
+  .flow-mark {
+    animation: flow-mark 5s ease-in-out infinite;
+  }
+  .flow-node {
+    animation: flow-node 5s ease-out infinite;
+  }
+  @supports (animation-timeline: view()) {
+    .flow {
+      view-timeline: --flow;
+    }
+    .flow-in,
+    .flow-out {
+      stroke-dasharray: 100 100;
+      animation: flow-draw linear both;
+      animation-timeline: --flow;
+      animation-range: cover 6% cover 24%;
+    }
+    .flow-out {
+      animation-range: cover 22% cover 38%;
+    }
+    .flow-outcome {
+      animation: flow-outcome linear both;
+      animation-timeline: --flow;
+      animation-range: cover 28% cover 38%;
+    }
+  }
+}
+@keyframes flow-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes flow-outcome {
+  from {
+    opacity: 0.55; /* stays above AA contrast */
+  }
+}
+@keyframes flow-spark-in {
+  40%,
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes flow-mark {
+  36%,
+  62% {
+    transform: none;
+  }
+  48% {
+    transform: scale(1.06);
+  }
+}
+@keyframes flow-spark-out {
+  0%,
+  46% {
+    stroke-dashoffset: 22;
+  }
+  80%,
+  to {
+    stroke-dashoffset: var(--run);
+  }
+}
+@keyframes flow-node {
+  0%,
+  76% {
+    transform: none;
+  }
+  81% {
+    transform: scale(1.9);
+  }
+  94%,
+  to {
+    transform: none;
+  }
+}
