@@ -13,7 +13,7 @@ it out.
 ## What moves on the homepage
 | Piece | Driver | Fallback |
 | --- | --- | --- |
-| Glass mark (`home/HeroStage` → `visuals/MarkScene`) | breathing float, damped pointer tilt, about 8% depth drift with scroll, 56 motes; dims as the hero leaves | `MarkPoster` SVG: reduced motion, no WebGL, lost context, any error |
+| Glass mark (`home/HeroStage` → `visuals/MarkScene`) | breathing float, damped pointer tilt, about 8% depth drift with scroll, 56 motes; held at 60% opacity behind the headline (`sm` up), full strength on phones; dims as the hero leaves | `MarkPoster` SVG: reduced motion, no WebGL, lost context, any error |
 | Bridges and wires (`BeforeAfter`, `SystemFlow`) | ambient CSS loop; hover brightens one line | static lines under reduced motion |
 | Process arc (`home/ArcDial`, `.dial` in globals.css) | scroll position, forwards and back | numbered list: phones, low windows, reduced motion, no JS |
 
