@@ -1,6 +1,8 @@
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
+import { WorldSlot } from "@/components/world/WorldSlot";
+import type { SceneName } from "@/components/world/scenes";
 import { cn } from "@/lib/utils";
 
 interface PageHeroProps {
@@ -10,6 +12,10 @@ interface PageHeroProps {
   accent?: string;
   intro: React.ReactNode;
   actions?: React.ReactNode;
+  /** 3D scene beside the title. The aside then moves below, centred. */
+  scene?: SceneName;
+  /** Screenshots for the "gallery" scene. */
+  sceneImages?: string[];
   /** Right-hand column on large screens (illustration, facts, links). */
   aside?: React.ReactNode;
   /** Slim facts row under the actions, e.g. price and basis. */
@@ -31,6 +37,8 @@ export function PageHero({
   accent,
   intro,
   actions,
+  scene,
+  sceneImages,
   aside,
   facts,
   tone = "night",
@@ -39,6 +47,12 @@ export function PageHero({
   className,
 }: PageHeroProps) {
   const dark = tone === "night";
+  const side = scene ? (
+    <WorldSlot scene={scene} images={sceneImages} className="h-64 sm:h-80 lg:h-[min(34rem,68svh)]" posterClassName="max-w-[22rem] lg:max-w-[30rem]" />
+  ) : (
+    aside
+  );
+  const wide = wideAside || Boolean(scene);
   return (
     <section
       className={cn(
@@ -62,10 +76,10 @@ export function PageHero({
       ) : null}
       <Container className="relative">
         {breadcrumbs ? <Breadcrumbs items={breadcrumbs} tone={dark ? "dark" : "light"} /> : null}
-        <div className={cn(compact ? "mt-7" : "mt-8 sm:mt-10", aside ? "lg:grid lg:grid-cols-12 lg:items-center lg:gap-12" : null)}>
-          <div className={cn(aside ? (wideAside ? "lg:col-span-6" : "lg:col-span-7") : "max-w-4xl")}>
+        <div className={cn(compact ? "mt-7" : "mt-8 sm:mt-10", side ? "lg:grid lg:grid-cols-12 lg:items-center lg:gap-12" : null)}>
+          <div className={cn(side ? (wide ? "lg:col-span-6" : "lg:col-span-7") : "max-w-4xl")}>
             <Eyebrow tone={dark ? "dark" : "light"}>{eyebrow}</Eyebrow>
-            <h1 className={cn("mt-6", compact ? "max-w-[24ch] text-display-md" : aside ? "text-display-lg" : "max-w-[18ch] text-display-xl", dark ? "text-white" : "text-ink")}>
+            <h1 className={cn("mt-6", compact ? "max-w-[24ch] text-display-md" : side ? "text-display-lg" : "max-w-[18ch] text-display-xl", dark ? "text-white" : "text-ink")}>
               {title}
               {accent ? (
                 <>
@@ -87,8 +101,9 @@ export function PageHero({
               </dl>
             ) : null}
           </div>
-          {aside ? <div className={cn("mt-12 lg:mt-0", wideAside ? "lg:col-span-6" : "lg:col-span-5")}>{aside}</div> : null}
+          {side ? <div className={cn(scene ? "mt-6 lg:mt-0" : "mt-12 lg:mt-0", wide ? "lg:col-span-6" : "lg:col-span-5")}>{side}</div> : null}
         </div>
+        {scene && aside ? <div className="world-rise mx-auto mt-12 max-w-3xl lg:mt-16">{aside}</div> : null}
       </Container>
     </section>
   );

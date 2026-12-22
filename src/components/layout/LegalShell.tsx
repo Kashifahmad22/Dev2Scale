@@ -12,7 +12,7 @@ interface LegalShellProps {
 /** Shared layout for Privacy and Terms. */
 export function LegalShell({ title, updated, intro, children, path }: LegalShellProps) {
   return (
-    <main id="main" className="bg-canvas pb-24 pt-[calc(var(--header-height)+2.5rem)]">
+    <main id="main" data-gl="frame" className="relative bg-canvas pb-24 pt-[calc(var(--header-height)+2.5rem)]">
       <Container>
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: title, href: path }]} />
         <div className="mt-10 grid gap-10 lg:grid-cols-12">

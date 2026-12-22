@@ -39,9 +39,10 @@ QA report. Demos must be labelled as demonstrations. Never publish service price
 ## Stack
 
 Next.js 14.2 (App Router) · React 18 · TypeScript (strict) · Tailwind CSS 3.4 ·
-Lucide React. Motion is plain CSS, with two exceptions that load on demand and only on `/`:
-`three` + `@react-three/fiber` + `@react-three/drei` (hero sculpture) and `framer-motion` (process
-arc). Never import either from a component that is in the first load. No UI kit, no form library,
+Lucide React. The site is a Three.js experience: one persistent scene (`components/world`, with
+`three` + `@react-three/fiber` + `@react-three/drei`) runs behind every page and loads on demand.
+`framer-motion` drives the homepage process arc only, also on demand. Never import either from a
+component that is in the first load. No UI kit, no form library,
 no CSS-in-JS. Do not add dependencies without a documented reason.
 
 ```
@@ -58,8 +59,10 @@ src/components/
   story/            SystemDiagramSlot, DualLensShowcase, VideoWalkthroughFrame,
                     VerifiedQuoteSlot, ClientLogoStripSlot, BeforeAfterCompare,
                     FounderPortraitCard — empty data renders nothing
+  world/            the site-wide 3D scene: WorldLoader (when), World (render loop), scenes.ts
+                    (choreography), glass.ts (logo pieces), Gallery, WorldSlot (room on a page)
   motion/           ScrollProgress (see motion-system skill)
-  visuals/          MarkPoster + MarkScene (the logo as lit glass: SVG and Three.js) and product
+  visuals/          MarkPoster (the logo as lit glass in SVG, the 3D fallback) and product
                     illustrations with fictional businesses: EnquiryJourney, WebsiteMock,
                     StoreMock, WorkflowCanvas, CallConsole, CampaignBoard
 src/data/           agency.ts (engagement models, work, process, terms), home.ts,
@@ -126,6 +129,13 @@ whom and what to do next without clicking, waiting or decoding anything.
 - No sideways-scrolling strips at any width; chips wrap.
 - The hero's three pillars stay inside the first screen on phones and low laptop windows (`short:`
   and `squat:` variants).
+
+### The 3D world
+
+One fixed canvas sits above section backgrounds and below content. Sections must not create a
+stacking context; content goes in `Container` (`z-[2]`). A section names its scene with
+`<Section scene="…">` or holds a `<WorldSlot scene="…">`; unnamed ones get an ambient scene. Every
+page needs a slot or scene in its hero (`PageHero scene`). Text is always HTML, never in the canvas.
 
 Motion and WebGL rules: `.claude/skills/motion-system/SKILL.md`. Composition principles:
 `.claude/skills/premium-agency-design/SKILL.md`. Older `DEV2SCALE_*` reports describe earlier versions.

@@ -48,6 +48,7 @@ export default function ContactPage() {
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero
         compact
+        scene="mark"
         breadcrumbs={crumbs}
         eyebrow="Contact"
         title="Let’s talk about"

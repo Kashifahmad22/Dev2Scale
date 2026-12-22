@@ -50,7 +50,7 @@ export function CaseHero({
             <p className="mt-5 max-w-xl text-body text-white/75">{summary.dek}</p>
             {children}
           </div>
-          <div className="lg:col-span-6">{visual}</div>
+          <div data-gl="orbit" className="lg:col-span-6">{visual}</div>
         </div>
       </Container>
     </section>

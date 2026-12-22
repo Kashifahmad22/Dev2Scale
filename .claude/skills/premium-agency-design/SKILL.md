@@ -70,7 +70,7 @@ Defined in `src/app/globals.css`:
 ## Composition inventory (pick, don't repeat)
 | Pattern | Where it is used | Component |
 | --- | --- | --- |
-| Poster type over the glass mark | Home hero | `home/Hero`, `home/HeroStage` |
+| Poster type over the glass mark | Home hero | `home/Hero`, `world/WorldSlot` |
 | Before/after matrix with bridges | Home | `home/BeforeAfter` |
 | Inputs → core → outcomes | Home | `home/SystemFlow` |
 | Scroll-turned arc of numbered cards | Home process | `home/ArcDial` |

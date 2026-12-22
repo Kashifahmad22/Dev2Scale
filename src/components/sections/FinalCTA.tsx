@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
+import { WorldSlot } from "@/components/world/WorldSlot";
 import { finalCtaContent } from "@/data/home";
 import { getWhatsAppUrl, primaryCta, siteConfig } from "@/config/site";
 
@@ -34,7 +35,8 @@ export function FinalCTA({
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(42%_70%_at_0%_100%,rgba(250,90,30,0.28),transparent_70%),radial-gradient(42%_70%_at_100%_0%,rgba(7,87,242,0.34),transparent_70%)]"
       />
       <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_80%_at_20%_20%,black,transparent_80%)]" />
-      <Container className="relative">
+      <Container className="relative lg:grid lg:grid-cols-12 lg:items-center lg:gap-12">
+        <div className="lg:col-span-7">
         <Eyebrow tone="dark">{finalCtaContent.eyebrow}</Eyebrow>
         <h2 id="final-cta-title" className="mt-6 max-w-[22ch] text-display-lg font-bold text-white">
           {title} <span className="text-white/65">{accent}</span>
@@ -50,6 +52,8 @@ export function FinalCTA({
             </Button>
           ) : null}
         </div>
+        </div>
+        <WorldSlot scene="mark" className="mt-10 h-48 sm:h-64 lg:col-span-5 lg:mt-0 lg:h-80" />
       </Container>
     </section>
   );
