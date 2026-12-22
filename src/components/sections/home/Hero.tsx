@@ -28,7 +28,7 @@ export function Hero() {
         <div className="relative flex flex-1 flex-col items-center justify-center py-5 text-center sm:py-6 short:!py-3 squat:!py-1">
           <div className="relative w-full">
             <HeroStage className="absolute left-1/2 top-0 h-48 w-full -translate-x-1/2 -translate-y-1/2 sm:top-1/2 sm:h-[128%] sm:w-[106%] sm:-translate-y-[45.5%] lg:h-[150%] lg:w-[72rem]">
-              <div className="w-[17rem] sm:w-[31rem] lg:w-[48rem] squat:!w-[9.5rem] max-sm:[@media(max-height:600px)]:hidden [transform:perspective(900px)_rotateX(8deg)_rotateY(-12deg)]">
+              <div className="w-[17rem] sm:w-[31rem] lg:w-[48rem] short:!w-[27rem] squat:!w-[9.5rem] max-sm:[@media(max-height:600px)]:hidden [transform:perspective(900px)_rotateX(8deg)_rotateY(-12deg)]">
                 <MarkPoster className="h-auto w-full" />
               </div>
             </HeroStage>

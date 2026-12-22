@@ -32,9 +32,9 @@ export function ContactFinale() {
                   <a
                     href={href}
                     {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="inline-flex min-h-11 items-center gap-2 rounded border border-white/35 bg-void/30 px-4 text-sm font-medium text-white transition-colors duration-200 hover:border-white hover:bg-void/60"
+                    className="inline-flex min-h-11 items-center gap-2 rounded border border-white/35 bg-void/30 px-3 sm:px-4 text-sm font-medium text-white transition-colors duration-200 hover:border-white hover:bg-void/60"
                   >
-                    <Icon size={16} aria-hidden /> {label}
+                    <Icon size={16} aria-hidden className="max-sm:hidden" /> {label}
                   </a>
                 </li>
               ))}

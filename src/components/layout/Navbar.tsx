@@ -99,7 +99,7 @@ export function Navbar() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ease-clean",
-        solid ? "border-b border-line-dark bg-void/[0.98]" : "border-b border-transparent bg-transparent",
+        solid ? "border-b border-line-dark bg-void" : "border-b border-transparent bg-transparent",
       )}
     >
       <a
@@ -230,7 +230,7 @@ export function Navbar() {
                       <li key={s.slug}>
                         <Link
                           href={`/services/${s.slug}`}
-                          className="flex items-center gap-2 py-1.5 text-[0.9375rem] text-ink-soft"
+                          className="flex min-h-11 items-center gap-2 text-[0.9375rem] text-ink-soft"
                         >
                           <span className={cn("h-1.5 w-1.5 rounded-[2px]", pillarStyles[s.pillar].dot)} aria-hidden />
                           {s.name}
@@ -252,7 +252,7 @@ export function Navbar() {
               </Button>
             ) : null}
             <p className="pt-2 text-center text-sm text-ink-muted">
-              <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-accent">
+              <a href={`mailto:${siteConfig.contact.email}`} className="tap hover:text-accent">
                 {siteConfig.contact.email}
               </a>
             </p>

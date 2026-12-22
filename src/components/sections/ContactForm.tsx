@@ -292,7 +292,7 @@ export function ContactForm({ channels, compact = false, className }: ContactFor
               e.currentTarget.dataset.prefilled = "false";
             }}
             placeholder="E.g. Enquiries come in on WhatsApp and Instagram, but nobody follows up after the first reply…"
-            className={cn("field py-3", compact ? "field-line min-h-[4.25rem]" : "min-h-[8.5rem]")}
+            className={cn("field py-3", compact ? "field-line min-h-[6.5rem] sm:min-h-[4.25rem]" : "min-h-[8.5rem]")}
           />
           <FieldError id="error-message" message={errors.message} />
         </div>

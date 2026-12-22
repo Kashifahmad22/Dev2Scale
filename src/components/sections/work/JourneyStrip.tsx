@@ -40,7 +40,7 @@ export function JourneyStrip({
               />
               <span
                 className={cn(
-                  "mt-2 px-0.5 text-center font-mono text-xs font-medium uppercase leading-tight tracking-[0.04em] max-[359px]:px-0 max-[359px]:text-xs max-[359px]:tracking-normal",
+                  "mt-2 px-0.5 text-center text-xs font-medium leading-tight tracking-tight max-sm:px-0 sm:font-mono sm:uppercase sm:tracking-[0.04em]",
                   on ? "text-ink" : "text-ink-muted",
                   !on && "max-sm:invisible",
                 )}

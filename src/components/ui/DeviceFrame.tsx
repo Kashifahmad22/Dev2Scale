@@ -142,7 +142,7 @@ export function StatusTag({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded border px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.12em]",
+        "inline-flex items-center gap-2 rounded border px-2 py-1 font-mono text-xs font-medium uppercase tracking-[0.04em] sm:px-3 sm:tracking-[0.12em]",
         proto ? "border-dashed border-ink/30 text-ink-soft" : "border-signal-bright/40 text-signal-bright",
         className,
       )}

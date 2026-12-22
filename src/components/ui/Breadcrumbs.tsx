@@ -21,7 +21,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                 </span>
               ) : (
                 <>
-                  <Link href={item.href} className="transition-colors hover:text-ink">
+                  <Link href={item.href} className="tap transition-colors hover:text-ink">
                     {item.label}
                   </Link>
                   <ChevronRight size={14} aria-hidden className="text-ink-muted/60" />

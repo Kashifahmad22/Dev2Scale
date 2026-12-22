@@ -72,7 +72,7 @@ export default function AboutPage() {
             <li key={c.title} className="border-t border-ink/15 py-4">
               <h3 className="flex items-center gap-2 text-lg font-semibold text-ink">
                 <Check size={17} strokeWidth={2.5} aria-hidden className="flex-none text-accent" />
-                <Link href={c.href} className="underline-offset-4 hover:underline">
+                <Link href={c.href} className="tap underline-offset-4 hover:underline">
                   {c.title}
                 </Link>
               </h3>

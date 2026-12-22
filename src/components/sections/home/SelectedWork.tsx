@@ -39,7 +39,7 @@ export function SelectedWork() {
       </div>
 
       <TextLink href={receptionist.summary.href} className="mt-3 min-h-11 text-support lg:mt-4">
-        Ads make phones ring. See our AI receptionist prototype take a call
+        See our AI receptionist prototype take a call
       </TextLink>
     </Section>
   );
