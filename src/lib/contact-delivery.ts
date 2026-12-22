@@ -14,7 +14,15 @@ import type { Enquiry } from "@/lib/enquiry";
 
 const TIMEOUT_MS = 8000;
 
-function env(name: string): string {
+/** Every variable this module reads. Documented in .env.example. */
+type ContactEnvVar =
+  | "RESEND_API_KEY"
+  | "CONTACT_TO_EMAIL"
+  | "CONTACT_FROM_EMAIL"
+  | "CONTACT_WEBHOOK_URL"
+  | "CONTACT_WEBHOOK_SECRET";
+
+function env(name: ContactEnvVar): string {
   return (process.env[name] ?? "").trim();
 }
 

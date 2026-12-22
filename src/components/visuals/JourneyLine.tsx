@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import { AnimatePresence, motion, useInView } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Check } from "lucide-react";
-import { gapX, journeyGaps, touchpoints, touchpointX } from "@/content/journey";
+import { gapX, journeyGaps, touchpoints, touchpointX } from "@/data/journey";
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
+import { useVisible } from "@/lib/useVisible";
 import { EASE_CLEAN } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 
@@ -25,10 +26,6 @@ interface JourneyLineProps {
   active?: number;
   /** connect: how many gaps are closed, in journey order (0–6). */
   closed?: number;
-  /** Show every touchpoint label at small widths too. */
-  denseLabels?: boolean;
-  /** Tighter labels for narrow containers (e.g. inside a card). */
-  compact?: boolean;
   className?: string;
 }
 
@@ -38,9 +35,9 @@ const TRAVEL = 7.5; // seconds to cross the full line
 /** Where each flowing customer leaves the journey: a gap index, or 6 = becomes a customer. */
 const FATES = [1, 6, 2, 0, 4, 2, 6, 3, 5, 1];
 
-export function JourneyLine({ mode, tone = "dark", active = 0, closed = 0, denseLabels = false, compact = false, className }: JourneyLineProps) {
+export function JourneyLine({ mode, tone = "dark", active = 0, closed = 0, className }: JourneyLineProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 0.2 });
+  const inView = useVisible(ref, 0.2);
   const reduce = useSafeReducedMotion();
   const dark = tone === "dark";
 
@@ -109,8 +106,8 @@ export function JourneyLine({ mode, tone = "dark", active = 0, closed = 0, dense
               {mode !== "flow" && !shut ? (
                 <span
                   className={cn(
-                    "absolute top-[3.5rem] -translate-x-1/2 font-mono text-[0.625rem] tabular-nums transition-colors duration-500",
-                    hot ? dangerText : dark ? "text-white/55" : "text-ink-muted",
+                    "absolute top-[3.5rem] -translate-x-1/2 font-mono text-xs tabular-nums transition-colors duration-500",
+                    hot ? dangerText : dark ? "text-white/70" : "text-ink-muted",
                   )}
                   style={{ left: `${mid}%` }}
                 >
@@ -124,7 +121,6 @@ export function JourneyLine({ mode, tone = "dark", active = 0, closed = 0, dense
         {/* Touchpoints */}
         {touchpoints.map((t, i) => {
           const x = touchpointX(i);
-          const first = i === 0;
           const last = i === touchpoints.length - 1;
           const reached = mode === "connect" ? i <= closed : last;
           return (
@@ -142,21 +138,29 @@ export function JourneyLine({ mode, tone = "dark", active = 0, closed = 0, dense
                 )}
                 style={{ left: `${x}%` }}
               />
-              <span
-                className={cn(
-                  "absolute top-0 whitespace-nowrap font-mono uppercase",
-                  compact ? "text-[0.5625rem] tracking-[0.04em]" : "text-[0.625rem] tracking-[0.12em]",
-                  !first && !last ? "-translate-x-1/2" : last ? "-translate-x-full" : "",
-                  !first && !last && !denseLabels && "hidden sm:block",
-                  dark ? (last ? "text-white" : "text-white/55") : last ? "text-ink" : "text-ink-muted",
-                )}
-                style={{ left: `${x}%` }}
-              >
-                {t}
-              </span>
             </div>
           );
         })}
+
+        {/* Labels: one equal column each, so neighbours can't collide. Phones show the two ends only. */}
+        <div className="absolute inset-x-0 top-0 grid grid-cols-7">
+          {touchpoints.map((t, i) => {
+            const last = i === touchpoints.length - 1;
+            const near = mode === "inspect" && (i === active || i === active + 1);
+            return (
+              <span
+                key={t}
+                className={cn(
+                  "flex min-w-0 justify-center whitespace-nowrap text-xs font-medium leading-4",
+                  i > 0 && !last && "max-sm:invisible",
+                  dark ? (last || near ? "text-white" : "text-white/70") : last || near ? "text-ink" : "text-ink-muted",
+                )}
+              >
+                {t}
+              </span>
+            );
+          })}
+        </div>
 
         {mode === "flow" ? <FlowDots running={inView && !reduce} dark={dark} /> : null}
 
@@ -207,7 +211,7 @@ function FlowDots({ running, dark }: { running: boolean; dark: boolean }) {
       ))}
       {running
         ? FATES.map((fate, k) => {
-            const stop = fate >= journeyGaps.length ? 100 : gapX(fate);
+            const stop = fate >= journeyGaps.length ? touchpointX(journeyGaps.length) : gapX(fate);
             const leaks = fate < journeyGaps.length;
             const tArrive = ((stop / 100) * TRAVEL) / CYCLE;
             const tEnd = Math.min(tArrive + 0.09, 0.98);
@@ -215,10 +219,10 @@ function FlowDots({ running, dark }: { running: boolean; dark: boolean }) {
               <motion.span
                 key={k}
                 className={cn("absolute top-8 -mt-1 h-2 w-2 rounded-full", dot)}
-                style={{ x: "-50%", left: "0%" }}
+                style={{ x: "-50%", left: `${touchpointX(0)}%` }}
                 initial={{ opacity: 0 }}
                 animate={{
-                  left: ["0%", "0%", `${stop}%`, `${stop}%`, `${stop}%`],
+                  left: [`${touchpointX(0)}%`, `${touchpointX(0)}%`, `${stop}%`, `${stop}%`, `${stop}%`],
                   y: [0, 0, 0, leaks ? 30 : 0, leaks ? 30 : 0],
                   opacity: [0, 1, 1, 0, 0],
                   scale: [1, 1, 1, leaks ? 0.7 : 1.8, 1],

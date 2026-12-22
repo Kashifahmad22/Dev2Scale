@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Shot } from "@/content/work";
+import type { Shot } from "@/data/work";
 import { cn } from "@/lib/utils";
 
 /**

@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import type { ServiceContent } from "@/content/services";
+import type { ServiceContent } from "@/data/services";
 import { pillarStyles } from "@/lib/pillars";
 import { cn } from "@/lib/utils";
 

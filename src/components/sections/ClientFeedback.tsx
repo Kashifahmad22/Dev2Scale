@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { publishedTestimonials } from "@/content/testimonials";
+import { publishedTestimonials } from "@/data/testimonials";
 import { cn } from "@/lib/utils";
 
 /**
- * Genuine client feedback, with permission (content/testimonials.ts).
+ * Genuine client feedback, with permission (data/testimonials.ts).
  * Renders NOTHING until at least one permissioned quote exists — no empty
  * carousel, no placeholder quotes, no "coming soon" filler on the homepage.
  */

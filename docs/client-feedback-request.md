@@ -10,7 +10,7 @@ questions only. They never suggest an answer or draft a quote for the client.
 2. Get written permission for the exact text, plus the name and business as they
    will appear. A WhatsApp "yes, you can use this" counts, as long as it is a reply
    to the final text.
-3. Add the entry to `src/content/testimonials.ts` with
+3. Add the entry to `src/data/testimonials.ts` with
    `permission: "granted"` and `permissionDate`.
    - Until then, the `ClientFeedback` section renders nothing.
 4. Keep the screenshot of the permission message in `.evidence-private/`

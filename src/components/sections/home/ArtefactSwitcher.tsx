@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import type { Artefact } from "@/content/home";
+import type { Artefact } from "@/data/home";
 import { EASE_CLEAN } from "@/lib/animations";
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 import { cn } from "@/lib/utils";
@@ -118,7 +118,7 @@ export function ArtefactSwitcher({ panels }: { panels: Panel[] }) {
                 href={`/services/${panel.artefact.slug}`}
                 className="group mt-8 inline-flex items-center gap-2 font-medium text-accent"
               >
-                {panel.serviceName} — what’s included and what it costs
+                {panel.serviceName} — what’s included
                 <ArrowUpRight size={16} aria-hidden className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             </div>

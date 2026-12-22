@@ -1,6 +1,6 @@
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { JourneyStrip } from "@/components/sections/work/JourneyStrip";
-import { ScreenWalkthrough } from "@/components/sections/work/ScreenWalkthrough";
+import { ScreenGallery } from "@/components/sections/work/ScreenGallery";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button, TextLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
-import { gharbeyond as gb } from "@/content/work";
+import { gharbeyond as gb } from "@/data/work";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -111,7 +111,7 @@ export default function GharBeyondPage() {
           accent="one path to an enquiry."
           description="Real screens from the live site. Each one answers the question a traveller has at that point — and moves them one step closer to asking."
         />
-        <ScreenWalkthrough steps={gb.walkthrough} url="gharbeyond.com" />
+        <ScreenGallery id="gb" steps={gb.walkthrough} url="gharbeyond.com" source={gb.captureSource} />
       </Section>
 
       {/* Mobile */}

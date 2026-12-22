@@ -1,5 +1,5 @@
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { industries } from "@/content/home";
+import { industries } from "@/data/home";
 
 /** Who we help — an open, ruled list: the business, its need, where it usually starts. */
 export function Industries() {

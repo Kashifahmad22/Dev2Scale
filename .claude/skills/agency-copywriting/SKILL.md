@@ -34,7 +34,7 @@ Avoid: Submit, Learn more (alone), Click here, Get started (without object).
 Structure: Client & context → Challenge → What we did → Result (with source) → Caveats.
 - Use "reported by the client", "during the campaign period" when attribution is not
   isolated. Never "generated", "drove", "caused" unless attributed.
-- Only include fields that exist in `content/agency.ts`. Missing fields stay missing.
+- Only include fields that exist in `data/agency.ts`. Missing fields stay missing.
 
 ## Pricing copy
 - State what the fee covers and what it does not (ad spend, domains, subscriptions).

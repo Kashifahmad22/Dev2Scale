@@ -4,7 +4,7 @@
  * .claude/skills/dev2scale-brand/SKILL.md.
  */
 
-import type { PillarId } from "@/content/agency";
+import type { PillarId } from "@/data/agency";
 
 export interface FaqItem {
   question: string;
@@ -25,28 +25,32 @@ export const heroContent = {
 /** Honest credibility: things a visitor can check for themselves. */
 export const credibilityPoints = [
   {
-    title: "Prices on the page",
-    body: "Website and marketing fees are published, with what is and isn’t included.",
-    href: "/pricing",
-    link: "See pricing",
+    phrase: "Scope & investment agreed in writing before anything starts.",
+    title: "Scope & investment in writing",
+    body: "A written proposal, fixed milestones and zero hidden fees. Third-party accounts sit in your name.",
+    href: "/process",
+    link: "How we agree scope",
   },
   {
+    phrase: "Results come with their source.",
     title: "Real work, with context",
     body: "Results are shown with their source and caveats — never as round, unexplained numbers.",
     href: "/work",
     link: "See our work",
   },
   {
+    phrase: "Demos you can click through.",
     title: "Demos you can try",
     body: "Click through working demonstrations of the automations we build.",
     href: "/solutions",
     link: "Try the demos",
   },
   {
+    phrase: "Everything is built in your name.",
     title: "You own what we build",
     body: "Domains, ad accounts, code and workflow tools sit in your name — not ours.",
-    href: "/process",
-    link: "How we work",
+    href: "/process#ownership",
+    link: "See the hand-over list",
   },
 ];
 
@@ -231,7 +235,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: "How does the process work?",
     answer:
-      "It starts with a free consultation about your business and where enquiries get stuck. We then send a written proposal with scope, price and milestones. Once approved, we design, build, launch and hand over — and on retainers we keep optimising monthly.",
+      "It starts with a free consultation about your business and where enquiries get stuck. We then send a written proposal with scope, investment and milestones. Once approved, we design, build, launch and hand over — and on retainers we keep optimising monthly.",
   },
   {
     question: "How long does a website take?",
@@ -251,7 +255,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: "Do you manage advertising?",
     answer:
-      "Yes. Our performance marketing packages cover Meta Ads or Google Ads setup, audience research, creative and copy support, optimisation and monthly reporting, focused on enquiries and sales rather than clicks.",
+      "Yes. Our growth retainers cover Meta Ads or Google Ads setup, audience research, creative and copy support, optimisation and monthly reporting, focused on enquiries and sales rather than clicks.",
   },
   {
     question: "Is advertising spend included?",

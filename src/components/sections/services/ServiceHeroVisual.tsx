@@ -1,4 +1,4 @@
-import type { ServiceSlug } from "@/content/services";
+import type { ServiceSlug } from "@/data/services";
 import { CallConsole } from "@/components/visuals/CallConsole";
 import { CampaignBoard } from "@/components/visuals/CampaignBoard";
 import { StoreMock } from "@/components/visuals/StoreMock";

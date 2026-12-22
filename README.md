@@ -34,10 +34,10 @@ Requires Node.js 18.17 or later.
 | Change | File |
 | --- | --- |
 | Company identity, contact channels, nav, footer | `src/config/site.ts` |
-| Packages, prices, case studies, process, terms | `src/content/agency.ts` |
-| Homepage copy, FAQs, industries | `src/content/home.ts` |
-| Service pages (one entry per service) | `src/content/services.ts` |
-| Interactive demo scripts (fictional, labelled) | `src/content/demos.ts` |
+| Packages, prices, case studies, process, terms | `src/data/agency.ts` |
+| Homepage copy, FAQs, industries | `src/data/home.ts` |
+| Service pages (one entry per service) | `src/data/services.ts` |
+| Interactive demo scripts (fictional, labelled) | `src/data/demos.ts` |
 | Design tokens | `tailwind.config.ts` and `src/app/globals.css` |
 | Metadata and structured data helpers | `src/lib/seo.ts`, `src/lib/schema.ts` |
 | Enquiry validation and delivery | `src/lib/enquiry.ts`, `src/lib/contact-delivery.ts`, `src/app/api/contact/route.ts` |

@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section, type SectionTone } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/Button";
-import type { FaqItem } from "@/content/home";
+import type { FaqItem } from "@/data/home";
 import { faqSchema } from "@/lib/schema";
 
 /**

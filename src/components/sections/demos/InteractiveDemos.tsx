@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { demoMeta, type DemoId } from "@/content/demos";
+import { demoMeta, type DemoId } from "@/data/demos";
 import { TextLink } from "@/components/ui/Button";
 import { ReceptionistDemo } from "@/components/sections/demos/ReceptionistDemo";
 import { WhatsAppDemo } from "@/components/sections/demos/WhatsAppDemo";

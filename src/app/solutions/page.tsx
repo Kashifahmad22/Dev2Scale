@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { problems } from "@/content/home";
+import { problems } from "@/data/home";
 import { pillarStyles } from "@/lib/pillars";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";

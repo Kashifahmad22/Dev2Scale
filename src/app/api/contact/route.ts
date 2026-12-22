@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
   // Honeypot: bots fill every field. Respond like a success so they move on;
   // nothing is delivered. Humans never see this field.
   if (typeof body[HONEYPOT_FIELD] === "string" && (body[HONEYPOT_FIELD] as string).trim() !== "") {
-    return reply({ ok: true }, 200);
+    return reply({ ok: true, delivered: true }, 200);
   }
 
   const startedAt = Number(body.startedAt);
@@ -80,27 +80,18 @@ export async function POST(req: NextRequest) {
     return reply({ ok: false, code: "validation", message: "Please check the highlighted fields.", errors }, 400);
   }
 
+  // Valid enquiry, but nothing to deliver it with yet: tell the form to hand
+  // the brief to WhatsApp or email. See EnquiryResponse in lib/enquiry.ts.
   if (!isContactConfigured()) {
-    return reply(
-      {
-        ok: false,
-        code: "not_configured",
-        message: "Online enquiries aren’t switched on yet. Please email, WhatsApp or book a call instead.",
-      },
-      503,
-    );
+    return reply({ ok: true, delivered: false, fallback: "handoff", reason: "not_configured" }, 200);
   }
 
   const page = typeof body.page === "string" ? body.page.slice(0, 200) : "unknown";
   const delivered = await deliverEnquiry(enquiry, page);
   if (!delivered) {
-    return reply(
-      { ok: false, code: "delivery_failed", message: "We couldn’t send your message just now. Please try again or contact us directly." },
-      502,
-    );
+    return reply({ ok: true, delivered: false, fallback: "handoff", reason: "delivery_failed" }, 200);
   }
-
-  return reply({ ok: true }, 200);
+  return reply({ ok: true, delivered: true }, 200);
 }
 
 export function GET() {

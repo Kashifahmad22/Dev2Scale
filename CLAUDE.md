@@ -26,10 +26,10 @@ certifications, partnerships, addresses, team members, years of experience or
 results. The only client result on record is **Patna Fashion — "₹2 lakh+ in
 business-reported sales during the campaign period, alongside approximately ₹2,000
 in Meta advertising spend"**. It is client-reported and not attributed, so never
-call it ROAS. Portfolio facts live in `src/content/work.ts`. If content needs a fact we do
+call it ROAS. Portfolio facts live in `src/data/work.ts`. If content needs a fact we do
 not have, leave the config field empty (the UI renders nothing) and list it in the
 QA report. Demos must be labelled as demonstrations. Prices come only from
-`src/content/agency.ts`; new prices must be labelled "proposed" and approved by
+`src/data/agency.ts`; new prices must be labelled "proposed" and approved by
 the user. See `.claude/skills/case-study-integrity/SKILL.md`.
 
 ## Stack
@@ -54,7 +54,7 @@ src/components/
   visuals/          JourneyLine (homepage motif) + product illustrations with fictional
                     businesses: EnquiryJourney, WebsiteMock, StoreMock, WorkflowCanvas,
                     CallConsole, CampaignBoard
-src/content/        agency.ts (packages, work, process, terms), home.ts,
+src/data/        agency.ts (packages, work, process, terms), home.ts,
                     services.ts, demos.ts, work.ts (portfolio + case studies),
                     testimonials.ts (permission-gated) — typed data, no JSX
 src/config/site.ts  identity, contact channels, nav, footer
@@ -111,7 +111,7 @@ art-direction principles, composition inventory and quality checklist are in
 - Check `components/ui` and `components/sections` before creating a component;
   extend with props rather than duplicating.
 - Server components by default; `"use client"` only on interactive leaves.
-- Content and business facts live in `src/content` / `src/config`, not JSX.
+- Content and business facts live in `src/data` / `src/config`, not JSX.
 - Internal links via `next/link` (the `Button` component handles this).
 - Every page exports `metadata` from `buildMetadata()` in `src/lib/seo.ts` and
   is listed in `src/app/sitemap.ts`.

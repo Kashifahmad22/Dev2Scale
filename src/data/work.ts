@@ -8,7 +8,7 @@
  * - Numbers carry their source (`evidence`) and a plain-language note.
  * - Empty arrays / null fields render nothing — never fill them with guesses.
  */
-import type { Evidence } from "@/content/agency";
+import type { Evidence } from "@/data/agency";
 
 export type ProjectStatus = "client-project" | "prototype";
 
@@ -41,7 +41,7 @@ export interface ProjectSummary {
   status: ProjectStatus;
   headline: string;
   dek: string;
-  /** Journey touchpoints (content/journey.ts) this work strengthens. */
+  /** Journey touchpoints (data/journey.ts) this work strengthens. */
   touchpoints: string[];
   capabilities: string[];
   cta: { label: string; href: string };
@@ -69,6 +69,8 @@ export const gharbeyond = {
     cta: { label: "Discuss a website like this", href: "/contact?need=websites" },
   } satisfies ProjectSummary,
   liveUrl: "https://gharbeyond.com",
+  /** Where the screenshots come from; shown under the gallery. */
+  captureSource: "live site, captured Dec 2026",
   facts: [
     { label: "Client", value: "Ghar Beyond, travel agency · Begusarai, Bihar" },
     { label: "What we did", value: "Design, development and launch" },
@@ -192,6 +194,8 @@ export const pshStore = {
    */
   domainLive: false,
   launchStatus: "Built · launching soon",
+  /** Where the screenshots come from; shown under the gallery. */
+  captureSource: "preview build, captured Dec 2026",
   facts: [
     { label: "Client", value: "PSH Sarees & Ethnic Wear · sister brand of Patna Fashion" },
     { label: "What we did", value: "Store design and development" },

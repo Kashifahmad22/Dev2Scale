@@ -1,6 +1,6 @@
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { JourneyStrip } from "@/components/sections/work/JourneyStrip";
-import { ScreenWalkthrough } from "@/components/sections/work/ScreenWalkthrough";
+import { ScreenGallery } from "@/components/sections/work/ScreenGallery";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button, TextLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
-import { patnaFashion, pshFrameUrl, pshLinkLabel, pshLinkText, pshStore as ps } from "@/content/work";
+import { patnaFashion, pshFrameUrl, pshLinkLabel, pshLinkText, pshStore as ps } from "@/data/work";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -116,7 +116,7 @@ export default function PshSareesPage() {
           accent="one path to checkout."
           description="Real screens from the store, captured from its preview deployment. Each one answers the question a buyer has at that point, and moves them one step closer to paying."
         />
-        <ScreenWalkthrough steps={ps.walkthrough} url={pshFrameUrl} />
+        <ScreenGallery id="psh" steps={ps.walkthrough} url={pshFrameUrl} source={ps.captureSource} />
       </Section>
 
       {/* Mobile */}

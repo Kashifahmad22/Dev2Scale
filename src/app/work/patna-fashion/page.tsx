@@ -10,8 +10,8 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
-import { evidenceLabels } from "@/content/agency";
-import { callAgent, patnaFashion as pf, pshStore, receptionist } from "@/content/work";
+import { evidenceLabels } from "@/data/agency";
+import { callAgent, patnaFashion as pf, pshStore, receptionist } from "@/data/work";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 

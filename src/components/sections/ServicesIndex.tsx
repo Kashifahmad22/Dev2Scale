@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { services } from "@/content/services";
+import { services } from "@/data/services";
 import { pillarStyles } from "@/lib/pillars";
 import { cn } from "@/lib/utils";
 

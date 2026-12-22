@@ -5,7 +5,6 @@ import { directChannels } from "@/components/sections/FinalCTA";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
-import { isContactConfigured } from "@/lib/contact-delivery";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -24,7 +23,7 @@ const crumbs = [
 const nextSteps = [
   "We read your message and reply by email or WhatsApp.",
   "If it’s a fit, we book a free consultation to understand the business.",
-  "You receive a written proposal with scope, price and milestones.",
+  "You receive a written proposal with scope, investment and milestones.",
 ];
 
 export default function ContactPage() {
@@ -55,7 +54,7 @@ export default function ContactPage() {
       <Section tone="paper">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7 lg:order-2">
-            <ContactForm configured={isContactConfigured()} channels={directChannels()} />
+            <ContactForm channels={directChannels()} />
           </div>
           <aside className="lg:col-span-5 lg:order-1" aria-label="Other ways to reach us">
             <h2 className="label font-mono text-ink-muted">Prefer another way?</h2>

@@ -1,5 +1,5 @@
 import { ServicePage } from "@/components/sections/ServicePage";
-import { getService } from "@/content/services";
+import { getService } from "@/data/services";
 import { buildMetadata } from "@/lib/seo";
 
 const service = getService("automation");

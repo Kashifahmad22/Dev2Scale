@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Pause, Play, RotateCcw, SkipForward } from "lucide-react";
-import { receptionistScript } from "@/content/demos";
+import { receptionistScript } from "@/data/demos";
 import { DemoButton, DemoFrame } from "@/components/sections/demos/DemoFrame";
 import { cn } from "@/lib/utils";
 

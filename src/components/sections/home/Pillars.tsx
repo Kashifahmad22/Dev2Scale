@@ -3,7 +3,7 @@ import { TextLink } from "@/components/ui/Button";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section, type SectionTone } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { pillars } from "@/content/agency";
+import { pillars } from "@/data/agency";
 import { pillarStyles } from "@/lib/pillars";
 import { cn } from "@/lib/utils";
 

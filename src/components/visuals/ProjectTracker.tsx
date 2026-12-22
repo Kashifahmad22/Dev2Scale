@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { processSteps } from "@/content/agency";
+import { processSteps } from "@/data/agency";
 import { cn } from "@/lib/utils";
 
 /**

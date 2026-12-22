@@ -2,14 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { credibilityPoints, toolset } from "@/content/home";
-
-const PHRASES = [
-  "Prices are on the page.",
-  "Results come with their source.",
-  "Demos you can click through.",
-  "Everything is built in your name.",
-];
+import { credibilityPoints, toolset } from "@/data/home";
 
 /**
  * Proof as an editorial statement with footnotes. No logos, ratings or
@@ -35,7 +28,7 @@ export function Credibility() {
                     href={point.href}
                     className="text-ink decoration-accent decoration-2 underline-offset-[0.18em] transition-colors hover:text-accent hover:underline"
                   >
-                    {PHRASES[i]}
+                    {point.phrase}
                     <sup className="ml-0.5 font-mono text-[0.35em] font-normal tracking-normal text-accent">{i + 1}</sup>
                   </Link>{" "}
                 </span>

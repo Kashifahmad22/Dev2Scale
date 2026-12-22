@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check } from "lucide-react";
-import { journeyGaps } from "@/content/journey";
+import { journeyGaps } from "@/data/journey";
 import { PILLAR_TO_SERVICE, sendPrefill } from "@/lib/prefill";
 import { cn } from "@/lib/utils";
 

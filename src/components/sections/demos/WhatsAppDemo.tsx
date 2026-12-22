@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CheckCheck, RotateCcw } from "lucide-react";
-import { whatsappScript } from "@/content/demos";
+import { whatsappScript } from "@/data/demos";
 import { DemoButton, DemoFrame } from "@/components/sections/demos/DemoFrame";
 import { cn } from "@/lib/utils";
 

@@ -1,5 +1,5 @@
 import { FlaskConical } from "lucide-react";
-import { DEMO_LABEL } from "@/content/demos";
+import { DEMO_LABEL } from "@/data/demos";
 import { cn } from "@/lib/utils";
 
 /** Light card that hosts a demo widget, always carrying the demo label. */

@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { paymentTerms } from "@/content/agency";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -23,8 +22,8 @@ const crumbs = [
 ];
 
 const commitments = [
-  { title: "Fixed scope before payment", body: "You see exactly what’s included, the price and the milestones in writing before paying anything." },
-  { title: "Approval gates", body: `Payments follow progress — ${paymentTerms.website.join(", ").toLowerCase()}.` },
+  { title: "Fixed scope before payment", body: "You see exactly what’s included, the investment and the milestones in writing before paying anything." },
+  { title: "Approval gates", body: "Payments follow fixed milestones. You approve each stage before the next one begins." },
   { title: "Your accounts, your data", body: "Domains, hosting, ad accounts and automation tools are set up in your name with access you control." },
   { title: "A proper hand-over", body: "A walkthrough of what was built, admin access, and support after launch." },
 ];

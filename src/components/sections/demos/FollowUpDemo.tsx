@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check, Minus, UserRound } from "lucide-react";
-import { followUpReplyOptions, followUpSteps } from "@/content/demos";
+import { followUpReplyOptions, followUpSteps } from "@/data/demos";
 import { DemoFrame } from "@/components/sections/demos/DemoFrame";
 import { cn } from "@/lib/utils";
 

@@ -1,5 +1,5 @@
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { processSteps } from "@/content/agency";
+import { processSteps } from "@/data/agency";
 import { cn } from "@/lib/utils";
 
 /**

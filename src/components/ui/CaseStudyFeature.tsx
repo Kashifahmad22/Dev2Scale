@@ -1,6 +1,6 @@
 import { Info } from "lucide-react";
 import { Button, TextLink } from "@/components/ui/Button";
-import { evidenceLabels, type CaseStudy } from "@/content/agency";
+import { evidenceLabels, type CaseStudy } from "@/data/agency";
 import { pillarStyles } from "@/lib/pillars";
 import { cn } from "@/lib/utils";
 

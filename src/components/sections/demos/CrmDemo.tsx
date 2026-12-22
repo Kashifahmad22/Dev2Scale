@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Loader2, MessageCircle, RotateCcw, X } from "lucide-react";
-import { crmDemo } from "@/content/demos";
+import { crmDemo } from "@/data/demos";
 import { DemoButton, DemoFrame } from "@/components/sections/demos/DemoFrame";
 import { cn } from "@/lib/utils";
 

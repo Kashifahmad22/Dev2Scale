@@ -1,7 +1,7 @@
 /**
  * Site identity, contact channels, navigation and footer.
  *
- * Marketing copy and business data live in src/content/*. This file holds only
+ * Marketing copy and business data live in src/data/*. This file holds only
  * values that identify the business and how to reach it. Empty strings mean
  * "not available" — the UI hides anything that is empty. Never fill a field
  * with a plausible-looking placeholder (see CLAUDE.md → no fabricated claims).
@@ -40,20 +40,6 @@ export const siteConfig = {
     areaServed: ["India", "Worldwide"],
     foundedYear: "2025",
   },
-
-  /**
-   * Founder details render on the homepage and About page only when filled.
-   * Leave empty until the founder supplies them — do not invent a biography.
-   */
-  founder: {
-    name: "",
-    role: "Founder, Dev2Scale",
-    /** Optional path under /public, e.g. "/founder.jpg". */
-    photo: "",
-    /** First-person paragraphs written or approved by the founder. */
-    bio: [] as string[],
-    linkedin: "",
-  },
 } as const;
 
 export type SiteConfig = typeof siteConfig;
@@ -81,10 +67,10 @@ export const navLinks: NavLink[] = [
   { label: "Solutions", href: "/solutions" },
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
-  { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
 
+/** The one primary call to action. Reuse it; don't write new CTA wording. */
 export const primaryCta = {
   label: "Book a free consultation",
   href: "/contact",
@@ -115,7 +101,6 @@ export const footerContent = {
         { label: "Work", href: "/work" },
         { label: "About", href: "/about" },
         { label: "Process", href: "/process" },
-        { label: "Pricing", href: "/pricing" },
         { label: "Contact", href: "/contact" },
       ],
     },

@@ -3,7 +3,7 @@
  * an event; service pages link to /contact?need=<key>. The visitor can always
  * change what was pre-filled.
  */
-import type { consultationOptions, PillarId } from "@/content/agency";
+import type { consultationOptions, PillarId } from "@/data/agency";
 
 export type ServiceOption = (typeof consultationOptions)[number];
 

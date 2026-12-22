@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { callAgent, gharbeyond, patnaFashion, pshFrameUrl, pshLinkText, pshStore, receptionist, type ProjectSummary } from "@/content/work";
+import { callAgent, gharbeyond, patnaFashion, pshFrameUrl, pshLinkText, pshStore, receptionist, type ProjectSummary } from "@/data/work";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";

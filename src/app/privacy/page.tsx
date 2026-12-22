@@ -29,8 +29,8 @@ export default function PrivacyPage() {
       <LegalSection heading="What we collect">
         <p>
           <strong>Information you send us.</strong> When you use the enquiry form, we receive the details you enter: your
-          name, email address and/or phone number, business name, the service you’re interested in, an approximate budget
-          and your message. If you email, call, message us on WhatsApp or book a call, we receive the details you share
+          name, email address and/or phone number, business name, the service you’re interested in, how clear your
+          budget and scope are, and your message. If you email, call, message us on WhatsApp or book a call, we receive the details you share
           through that channel.
         </p>
         <p>
@@ -55,9 +55,10 @@ export default function PrivacyPage() {
 
       <LegalSection heading="Services that process data for us">
         <p>
-          The enquiry form opens WhatsApp with your enquiry typed out; it is sent only when you tap Send in WhatsApp, and
-          that conversation is subject to WhatsApp’s own terms and privacy policy. Where we have also set one up, a copy is
-          delivered to our inbox through an email-delivery provider and/or an automation tool that records the enquiry.
+          The enquiry form sends your details to our server, which delivers them to our inbox through an email-delivery
+          provider and/or an automation tool that records the enquiry. When direct delivery isn’t available, the form hands
+          you a pre-typed WhatsApp message or email instead; that is sent only when you tap Send, and WhatsApp conversations
+          are subject to WhatsApp’s own terms and privacy policy.
           Booking a call uses Calendly. These providers process data on our behalf to provide their service.
         </p>
         <p>

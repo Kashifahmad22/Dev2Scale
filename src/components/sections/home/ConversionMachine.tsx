@@ -1,6 +1,7 @@
 "use client";
 
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
+import { useVisible } from "@/lib/useVisible";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -8,7 +9,6 @@ import {
   MotionConfig,
   animate,
   motion,
-  useInView,
   useMotionValue,
   useTransform,
   type MotionValue,
@@ -30,6 +30,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { JourneyLine } from "@/components/visuals/JourneyLine";
+import { stations, type StageId } from "@/data/stations";
 import { EASE_CLEAN } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 
@@ -43,71 +44,7 @@ import { cn } from "@/lib/utils";
  * keeps the section about one screen tall. Fictional business; no metrics.
  */
 
-type StageId = "attract" | "convert" | "respond" | "qualify" | "close";
-
-const STAGES: {
-  id: StageId;
-  verb: string;
-  /** Gaps (0–5, see content/journey.ts) this station closes. */
-  closes: number[];
-  /** What it takes — capabilities, not one service line. */
-  craft: string;
-  title: string;
-  body: string;
-  href: string;
-  service: string;
-}[] = [
-  {
-    id: "attract",
-    verb: "Attract",
-    closes: [0],
-    craft: "Campaigns · audiences · tracking",
-    title: "The right people find you.",
-    body: "Meta and Google campaigns aimed at buyers, not browsers.",
-    href: "/services/performance-marketing",
-    service: "Performance Marketing",
-  },
-  {
-    id: "convert",
-    verb: "Convert",
-    closes: [1],
-    craft: "Website · UX · speed",
-    title: "Visitors become enquiries.",
-    body: "Fast pages with one clear action — book, call or WhatsApp.",
-    href: "/services/websites",
-    service: "Websites",
-  },
-  {
-    id: "respond",
-    verb: "Respond",
-    closes: [2],
-    craft: "WhatsApp · AI replies · booking",
-    title: "Every enquiry gets an instant reply.",
-    body: "WhatsApp and AI replies that answer, offer slots and book — day or night.",
-    href: "/services/ai-systems",
-    service: "AI Systems",
-  },
-  {
-    id: "qualify",
-    verb: "Qualify",
-    closes: [3, 4],
-    craft: "CRM · integrations · workflows",
-    title: "Hot leads reach your team first.",
-    body: "Each lead is tagged and logged in your CRM, and follow-ups run on their own.",
-    href: "/services/automation",
-    service: "Automation",
-  },
-  {
-    id: "close",
-    verb: "Close",
-    closes: [5],
-    craft: "Follow-ups · attribution · reporting",
-    title: "Sales feed the next campaign.",
-    body: "We track which ad brought each sale — then scale what works and stop what doesn’t.",
-    href: "/services/performance-marketing",
-    service: "Performance Marketing",
-  },
-];
+const STAGES = stations;
 
 /** Number of journey gaps closed once station i is reached. */
 const closedAt = (i: number) => Math.max(...STAGES[i].closes) + 1;
@@ -160,7 +97,7 @@ export function ConversionMachine() {
 function Player() {
   const reduce = useSafeReducedMotion();
   const root = useRef<HTMLDivElement>(null);
-  const inView = useInView(root, { amount: 0.45 });
+  const inView = useVisible(root, 0.45);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hover, setHover] = useState(false);
@@ -325,7 +262,7 @@ function Player() {
               className="absolute inset-x-0 top-0 z-10 h-[2px] origin-left bg-gradient-to-r from-brand-amber via-brand-orange to-brand-sky"
             />
             <div className="relative border-b border-white/10 px-4 pb-1 pt-4 sm:px-7 sm:pt-5">
-              <JourneyLine mode="connect" tone="dark" closed={closed} compact />
+              <JourneyLine mode="connect" tone="dark" closed={closed} />
             </div>
 
             <div className="relative grid h-[19.5rem] place-items-center overflow-hidden p-5 sm:h-[21rem] sm:p-8">

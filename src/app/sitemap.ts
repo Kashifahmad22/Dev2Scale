@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { services } from "@/content/services";
+import { services } from "@/data/services";
 import { absoluteUrl } from "@/lib/seo";
 
 /** Served at /sitemap.xml — every indexable route. */
@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/services", priority: 0.9, changeFrequency: "monthly" },
     ...services.map((s) => ({ path: `/services/${s.slug}`, priority: 0.9, changeFrequency: "monthly" as const })),
     { path: "/solutions", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/pricing", priority: 0.8, changeFrequency: "monthly" },
     { path: "/work", priority: 0.8, changeFrequency: "monthly" },
     { path: "/work/gharbeyond", priority: 0.7, changeFrequency: "monthly" },
     { path: "/work/psh-sarees", priority: 0.7, changeFrequency: "monthly" },

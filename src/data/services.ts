@@ -1,12 +1,12 @@
 /**
  * Service-page content. Each service has its own problem framing, deliverables,
  * use cases, approach, FAQs and a "feature" block chosen to prove that specific
- * service (packages, a demo, the case study…). Rendered by
+ * service (a build, a demo, the case study…). Rendered by
  * components/sections/ServicePage.tsx.
  */
 
-import type { PillarId } from "@/content/agency";
-import type { FaqItem } from "@/content/home";
+import type { PillarId } from "@/data/agency";
+import type { FaqItem } from "@/data/home";
 
 export type ServiceSlug =
   | "websites"
@@ -16,8 +16,8 @@ export type ServiceSlug =
   | "performance-marketing";
 
 export type ServiceFeature =
-  | "website-packages"
-  | "ecommerce-package"
+  | "website-proof"
+  | "ecommerce-proof"
   | "demo-follow-up"
   | "demo-receptionist"
   | "performance";
@@ -50,7 +50,7 @@ export const services: ServiceContent[] = [
     tagline: "Business websites and landing pages built to bring in enquiries.",
     metaTitle: "Business Website Development",
     metaDescription:
-      "Conversion-focused business websites and landing pages for Indian SMBs — responsive, fast, trackable and built to turn visitors into enquiries. From ₹15,000.",
+      "Conversion-focused business websites and landing pages for D2C brands, SMEs and service firms: responsive, fast, trackable and built to turn visitors into enquiries.",
     hero: {
       eyebrow: "Build · Websites",
       title: "Websites that turn visitors into",
@@ -59,7 +59,7 @@ export const services: ServiceContent[] = [
         "A website is often the first serious look a customer takes at your business. We design and build sites that explain what you do in seconds, look established on every phone, and make it easy to call, WhatsApp or enquire.",
     },
     problem: {
-      title: "Most small-business websites are brochures nobody acts on.",
+      title: "Most business websites are brochures nobody acts on.",
       intro:
         "The usual story: a site built years ago, slow on mobile, with a contact page buried three clicks deep and no way to tell whether it brings in a single customer.",
       points: [
@@ -86,7 +86,7 @@ export const services: ServiceContent[] = [
         },
         {
           title: "Responsive design",
-          body: "Premium, mobile-first design that matches your brand and reads well on a ₹10,000 phone.",
+          body: "Premium, mobile-first design that matches your brand and reads well on an entry-level phone.",
         },
         {
           title: "Enquiry routes",
@@ -109,10 +109,10 @@ export const services: ServiceContent[] = [
     useCases: {
       title: "Typical projects",
       items: [
-        { who: "A clinic or consultancy", what: "A 4–6 page site that builds trust and books consultations." },
-        { who: "A local retailer", what: "A clean presence with location, timings, WhatsApp and a product showcase." },
-        { who: "A service business running ads", what: "A focused landing page that matches the ad and captures the lead." },
-        { who: "An established firm", what: "A redesign that replaces an outdated site without losing what works." },
+        { who: "A growing brand running ads", what: "A focused landing page that matches the ad and captures the lead." },
+        { who: "A service firm or consultancy", what: "A site that builds trust, answers objections and books consultations." },
+        { who: "An established SME", what: "A redesign that replaces an outdated site without losing what works." },
+        { who: "A retailer or showroom", what: "A clean presence with location, timings, WhatsApp and a product showcase." },
       ],
     },
     approach: {
@@ -125,12 +125,12 @@ export const services: ServiceContent[] = [
         { title: "Launch & hand-over", body: "Go live, connect the domain, verify enquiry routes, show you around." },
       ],
     },
-    feature: "website-packages",
+    feature: "website-proof",
     faqs: [
       {
-        question: "How much does a business website cost?",
+        question: "How is a website project scoped?",
         answer:
-          "Our website projects currently range from ₹15,000–₹20,000 for a 2–3 page Digital Presence site to ₹20,000–₹30,000 for a 4–6 page Business Growth site. The exact price depends on scope and is fixed in the proposal.",
+          "By the pages, features and integrations it needs. After a free call you get a written proposal with the scope, timeline and investment fixed before anything starts. If a smaller project would do the job, we’ll say so.",
       },
       {
         question: "Do I need to provide the content?",
@@ -151,7 +151,7 @@ export const services: ServiceContent[] = [
     related: ["ecommerce", "performance-marketing", "automation"],
     cta: {
       title: "Planning a new website or a redesign?",
-      body: "Tell us about the business and what the site needs to do. We’ll recommend the right scope — and say so if a smaller package is enough.",
+      body: "Tell us about the business and what the site needs to do. We’ll recommend the right scope — and say so if a smaller project is enough.",
       label: "Discuss my website",
     },
   },
@@ -164,7 +164,7 @@ export const services: ServiceContent[] = [
     tagline: "Online stores set up to sell — catalogue, checkout, payments and tracking.",
     metaTitle: "eCommerce Website Development",
     metaDescription:
-      "eCommerce store development for D2C, fashion, jewellery and product brands in India — catalogue, checkout, payments, shipping and conversion tracking. ₹40,000–₹50,000.",
+      "eCommerce store development for D2C, fashion, jewellery and product brands in India — catalogue, checkout, payments, shipping and conversion tracking.",
     hero: {
       eyebrow: "Build · eCommerce",
       title: "Online stores built to",
@@ -204,7 +204,7 @@ export const services: ServiceContent[] = [
         },
         {
           title: "Catalogue setup",
-          body: "Up to 25 products uploaded with clean structure, plus training so your team can add more.",
+          body: "Products uploaded with clean structure, plus training so your team can add more.",
         },
         {
           title: "Conversion tracking",
@@ -239,7 +239,7 @@ export const services: ServiceContent[] = [
         { title: "Launch & training", body: "Go live, admin training, and support through the first weeks." },
       ],
     },
-    feature: "ecommerce-package",
+    feature: "ecommerce-proof",
     faqs: [
       {
         question: "Which platform do you build on?",
@@ -247,19 +247,19 @@ export const services: ServiceContent[] = [
           "We recommend the platform during scoping based on your catalogue, budget and how much you want to manage yourself. Platform subscriptions, premium themes and paid apps are confirmed in the proposal and billed to you directly.",
       },
       {
-        question: "What does the eCommerce package cost?",
+        question: "How is a store project quoted?",
         answer:
-          "Our Ecommerce Growth package is ₹40,000–₹50,000 as a one-time project fee. Payment-gateway charges, shipping-partner fees and platform subscriptions are separate.",
+          "On catalogue size, integrations and design depth. The proposal fixes scope and investment before work starts, and lists payment-gateway charges, shipping-partner fees and platform subscriptions separately because you pay those providers directly.",
       },
       {
-        question: "Can you upload more than 25 products?",
+        question: "How many products do you upload?",
         answer:
-          "Yes. Up to 25 products are included; additional uploads are quoted separately, and we train your team to add products themselves.",
+          "The number is agreed in the proposal based on your catalogue. Additional uploads are quoted separately, and we train your team to add products themselves.",
       },
       {
         question: "Can you also run ads for the store?",
         answer:
-          "Yes. Our Ecommerce Scale marketing package covers product, audience and creative testing, retargeting and checkout analysis. Ad spend is separate.",
+          "Yes. A growth retainer covers product, audience and creative testing, retargeting and checkout analysis. Ad spend is separate.",
       },
     ],
     related: ["performance-marketing", "websites", "automation"],
@@ -278,7 +278,7 @@ export const services: ServiceContent[] = [
     tagline: "Workflows that capture, route and follow up on every lead automatically.",
     metaTitle: "Business Process & WhatsApp Automation",
     metaDescription:
-      "Business process automation for SMBs — WhatsApp automation, lead capture, automated follow-ups, CRM integration and n8n workflows that remove repetitive work.",
+      "Business process automation for growing SMEs, D2C brands and service firms — WhatsApp automation, lead capture, automated follow-ups, CRM integration and n8n workflows that remove repetitive work.",
     hero: {
       eyebrow: "Automate · Workflows",
       title: "Take the repetitive work",
@@ -289,7 +289,7 @@ export const services: ServiceContent[] = [
     problem: {
       title: "Growth stalls when every lead depends on someone remembering.",
       intro:
-        "Most small teams run on WhatsApp, a spreadsheet and memory. It works at ten leads a week. At fifty, things start slipping through.",
+        "Most growing teams run on WhatsApp, a spreadsheet and memory. It works at ten leads a week. At fifty, things start slipping through.",
       points: [
         {
           title: "Leads in five places",
@@ -366,7 +366,7 @@ export const services: ServiceContent[] = [
           "Usually, yes. If the tools involved have an API, webhook or integration, we can connect them. We confirm what’s practical during scoping, before you commit.",
       },
       {
-        question: "How is automation priced?",
+        question: "How is automation quoted?",
         answer:
           "Automation is quoted per project after a scoping call, based on the workflows, tools and volume. Third-party running costs, such as messaging fees, are listed separately and billed to your accounts.",
       },
@@ -485,7 +485,7 @@ export const services: ServiceContent[] = [
           "Modern speech and language models support Hindi and many Indian languages. We test the languages your customers actually use during scoping before recommending a setup.",
       },
       {
-        question: "What does an AI system cost?",
+        question: "How is an AI system quoted?",
         answer:
           "AI systems are custom-scoped. You get a fixed project fee in the proposal; AI, telephony and messaging usage is billed by those providers to your own accounts and estimated up front.",
       },
@@ -506,7 +506,7 @@ export const services: ServiceContent[] = [
     tagline: "Meta and Google campaigns judged on enquiries and sales, not clicks.",
     metaTitle: "Performance Marketing & Meta Ads Management",
     metaDescription:
-      "Meta Ads and Google Ads management for Indian businesses — campaign strategy, audience and creative testing, conversion tracking and monthly reporting. From ₹12,000/month plus ad spend.",
+      "Meta Ads and Google Ads management for D2C brands, SMEs and service firms — campaign strategy, audience and creative testing, conversion tracking and monthly reporting.",
     hero: {
       eyebrow: "Grow · Performance marketing",
       title: "Optimise for customers,",
@@ -565,9 +565,9 @@ export const services: ServiceContent[] = [
     useCases: {
       title: "Typical engagements",
       items: [
-        { who: "Local retailers", what: "Campaigns that bring nearby customers in for an offer or a new collection." },
-        { who: "Service businesses", what: "Lead-generation campaigns feeding a qualification and follow-up flow." },
-        { who: "eCommerce brands", what: "Prospecting, retargeting and catalogue campaigns tied to purchases." },
+        { who: "D2C & eCommerce brands", what: "Prospecting, retargeting and catalogue campaigns tied to purchases." },
+        { who: "Service firms", what: "Lead-generation campaigns feeding a qualification and follow-up flow." },
+        { who: "Retailers & showrooms", what: "Campaigns that bring nearby customers in for an offer or a new collection." },
         { who: "New advertisers", what: "A structured first campaign to learn what works before scaling." },
       ],
     },
@@ -586,7 +586,7 @@ export const services: ServiceContent[] = [
       {
         question: "Is advertising spend included in your fee?",
         answer:
-          "No. Our management fee (from ₹12,000 to ₹30,000 per month depending on the package) covers our work. Ad spend is paid directly to Meta or Google from your own ad account.",
+          "No. Our management fee covers our work and is agreed in the proposal. Ad spend is paid directly to Meta or Google from your own ad account.",
       },
       {
         question: "Which platforms do you manage?",
@@ -606,7 +606,7 @@ export const services: ServiceContent[] = [
     related: ["websites", "ecommerce", "automation"],
     cta: {
       title: "Want your ad spend to show up as customers?",
-      body: "Tell us what you sell, who buys it and what you’ve tried. We’ll recommend a starting budget and package — or tell you what to fix first.",
+      body: "Tell us what you sell, who buys it and what you’ve tried. We’ll recommend where to start — or tell you what to fix first.",
       label: "Discuss my campaigns",
     },
   },

@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, CircleDashed, PhoneIncoming, RotateCcw } from "lucide-react";
 import { useId, useState } from "react";
-import type { CallMoment } from "@/content/work";
+import type { CallMoment } from "@/data/work";
 import { EASE_CLEAN } from "@/lib/animations";
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
  * Replays a real (test) call moment by moment: the conversation on the left,
  * the call record filling in on the right, the next action at the end.
  * Visitor-driven — nothing auto-advances. Reduced motion: lines appear at
- * once. Lines come from content/work.ts and are quoted, never written here.
+ * once. Lines come from data/work.ts and are quoted, never written here.
  */
 export function CallReplay({
   moments,

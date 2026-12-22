@@ -39,7 +39,7 @@ startups. Primary market India (prices in ₹), international clients welcome.
 - Headlines may use the serif-italic accent on **one** word or phrase.
 
 ## Claims policy (hard rules)
-May say: services we offer; our process; our stated prices (from `src/content/agency.ts`);
+May say: services we offer; our process; our stated prices (from `src/data/agency.ts`);
 technologies we work with; that demos are demonstrations; client-reported results with
 their source and caveat.
 

@@ -3,14 +3,13 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { GapPicker } from "@/components/sections/home/GapPicker";
-import { finalCtaContent } from "@/content/home";
+import { finalCtaContent } from "@/data/home";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
-import { isContactConfigured } from "@/lib/contact-delivery";
 
 const NEXT_STEPS = [
   "Tell us about the business and what isn’t working.",
   "We reply with questions or a time for a short call.",
-  "You get a recommendation and a price before anything starts.",
+  "You get a recommendation, with scope and investment in writing, before anything starts.",
 ];
 
 export function directChannels() {
@@ -106,7 +105,7 @@ export function FinalCTA({
           </div>
           {withForm ? (
             <div className="lg:col-span-7">
-              <ContactForm configured={isContactConfigured()} channels={directChannels()} tone="dark" />
+              <ContactForm channels={directChannels()} tone="dark" />
             </div>
           ) : null}
         </div>

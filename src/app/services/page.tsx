@@ -36,8 +36,8 @@ export default function ServicesPage() {
             <Button href="/contact" size="lg">
               Help me choose
             </Button>
-            <Button href="/pricing" size="lg" variant="secondary">
-              See pricing
+            <Button href="/work" size="lg" variant="secondary">
+              See our work
             </Button>
           </>
         }
@@ -48,7 +48,7 @@ export default function ServicesPage() {
           eyebrow="All services"
           title="Choose by the problem"
           accent="you need solved."
-          description="Each service page covers the problem, what’s included, how the project runs, pricing and FAQs."
+          description="Each service page covers the problem, what’s included, how we scope it and common questions."
         />
         <ServicesIndex headingLevel="h3" />
       </Section>

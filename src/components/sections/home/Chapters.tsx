@@ -6,8 +6,8 @@ import { CampaignBoard } from "@/components/visuals/CampaignBoard";
 import { StoreMock } from "@/components/visuals/StoreMock";
 import { WebsiteMock } from "@/components/visuals/WebsiteMock";
 import { WorkflowCanvas } from "@/components/visuals/WorkflowCanvas";
-import { artefacts, type Artefact } from "@/content/home";
-import { services } from "@/content/services";
+import { artefacts, type Artefact } from "@/data/home";
+import { services } from "@/data/services";
 
 /**
  * Chapter 4 — expertise. After the connected journey, the individual parts:

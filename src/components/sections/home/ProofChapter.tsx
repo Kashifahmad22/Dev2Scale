@@ -5,7 +5,7 @@ import { BrowserFrame, PhoneFrame, StatusTag } from "@/components/ui/DeviceFrame
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { gharbeyond, patnaFashion, receptionist } from "@/content/work";
+import { gharbeyond, patnaFashion, receptionist } from "@/data/work";
 
 /**
  * Homepage "Trust" chapter: proof that we've closed these gaps for real

@@ -7,7 +7,7 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { navLinks, primaryCta, getWhatsAppUrl, siteConfig } from "@/config/site";
-import { services } from "@/content/services";
+import { services } from "@/data/services";
 import { pillarStyles } from "@/lib/pillars";
 import { cn } from "@/lib/utils";
 

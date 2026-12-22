@@ -1,4 +1,4 @@
-import { touchpoints } from "@/content/journey";
+import { touchpoints } from "@/data/journey";
 import { cn } from "@/lib/utils";
 
 /**

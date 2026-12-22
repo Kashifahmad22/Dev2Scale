@@ -6,16 +6,15 @@ import { Chapters } from "@/components/sections/home/Chapters";
 import { ConversionMachine } from "@/components/sections/home/ConversionMachine";
 import { InteractiveDemos } from "@/components/sections/demos/InteractiveDemos";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
-import { PricingOverview } from "@/components/sections/PricingOverview";
 import { FounderNote } from "@/components/sections/FounderNote";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { ProofChapter } from "@/components/sections/home/ProofChapter";
 import { ClientFeedback } from "@/components/sections/ClientFeedback";
-import { Button, TextLink } from "@/components/ui/Button";
+import { TextLink } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { homeFaqs } from "@/content/home";
+import { homeFaqs } from "@/data/home";
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 
@@ -55,25 +54,10 @@ export default function HomePage() {
           eyebrow="What happens after you get in touch"
           title="No surprises."
           accent="Every step agreed before it starts."
-          description="We start by understanding the business, not by selling a package. Then a written proposal with scope, price and milestones — and you always know what you’re approving and paying for."
+          description="We start by understanding the business, not by selling a package. Then a written proposal with scope, investment and milestones — and you always know what you’re approving and paying for."
           action={<TextLink href="/process">The full process</TextLink>}
         />
         <ProcessSteps />
-      </Section>
-
-      <Section tone="canvas" id="pricing">
-        <SectionHeading
-          eyebrow="Pricing"
-          title="What it costs —"
-          accent="before you ask."
-          description="One-time project fees for builds, a monthly fee for running campaigns, your ad budget kept separate, and automation quoted after a scoping call."
-          action={
-            <Button href="/pricing" variant="secondary">
-              See full pricing
-            </Button>
-          }
-        />
-        <PricingOverview />
       </Section>
 
       <Section tone="paper" id="about">

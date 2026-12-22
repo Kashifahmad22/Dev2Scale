@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { JourneyLine } from "@/components/visuals/JourneyLine";
-import { heroContent } from "@/content/home";
+import { heroContent } from "@/data/home";
 
 /**
  * Chapter 1 — Understand. A point-of-view headline, then the customer

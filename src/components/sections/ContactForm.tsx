@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AlertCircle, CheckCircle2, ChevronDown, Loader2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
-import { budgetOptions, consultationOptions, timelineOptions } from "@/content/agency";
+import { budgetOptions, consultationOptions, timelineOptions } from "@/data/agency";
 import { NEED_TO_SERVICE, PREFILL_EVENT, type FormPrefill } from "@/lib/prefill";
 import {
   HONEYPOT_FIELD,
   LIMITS,
-  formatEnquiryForWhatsApp,
+  formatEnquiryMessage,
   normaliseEnquiry,
   validateEnquiry,
   type Enquiry,
@@ -26,47 +27,38 @@ interface DirectChannel {
 }
 
 interface ContactFormProps {
-  /** Server-computed: is at least one delivery channel configured? */
-  configured: boolean;
-  /** Alternatives shown when the form is unavailable or fails. */
+  /** Other ways to reach us, shown beside the confirmation. */
   channels: DirectChannel[];
   tone?: "light" | "dark";
+  /** Quick launcher (homepage): name, one contact detail and the challenge only. */
+  compact?: boolean;
   className?: string;
 }
 
 type Status = "idle" | "submitting" | "success" | "handoff" | "error";
-/** Did the background copy to our inbox/webhook go through? */
-type InboxCopy = "none" | "pending" | "sent" | "failed";
-
-/** The business WhatsApp chat, if a valid number is configured (site.ts). */
-const WHATSAPP_BASE = getWhatsAppUrl();
 
 /**
- * Enquiry form.
+ * Enquiry form. One flow, whatever is configured on the server:
  *
- * Primary path — WhatsApp handoff: after validation the visitor's WhatsApp
- * opens (app on phones, WhatsApp Web on desktop) in a chat with our number,
- * with the whole enquiry already typed; they tap Send. We never claim it was
- * delivered — the confirmation says the message is waiting for their Send.
- * If an email/webhook channel is configured too, a copy goes there in the
- * background, so the enquiry isn't lost if they don't send.
+ * 1. Validate, then POST to /api/contact.
+ * 2. `delivered: true`: the brief is in our inbox; say so.
+ * 3. `fallback: "handoff"` (no channel configured, or a provider outage, or we
+ *    couldn't reach the server): hand the same brief to WhatsApp or email,
+ *    already typed. We say it reaches us when they tap Send, never that it was
+ *    delivered.
  *
- * Without WhatsApp: success is shown only after /api/contact confirms that a
- * delivery channel accepted the message. With neither, the form is disabled
- * and says so (see production-readiness skill).
+ * The page never knows or mentions which case applies, so adding
+ * RESEND_API_KEY switches on direct delivery with no change here.
  */
-export function ContactForm({ configured, channels, tone = "light", className }: ContactFormProps) {
+export function ContactForm({ channels, tone = "light", compact = false, className }: ContactFormProps) {
   const pathname = usePathname();
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [serverMessage, setServerMessage] = useState("");
-  /** Last enquiry sent to WhatsApp — restored if the visitor goes back to edit it. */
+  /** Last enquiry handed over; restored if the visitor goes back to edit it. */
   const [draft, setDraft] = useState<Enquiry | null>(null);
-  const [waLink, setWaLink] = useState("");
-  const [waBlocked, setWaBlocked] = useState(false);
-  const [inboxCopy, setInboxCopy] = useState<InboxCopy>("none");
-  const viaWhatsApp = Boolean(WHATSAPP_BASE);
-  const canSend = viaWhatsApp || configured;
+  const [links, setLinks] = useState<{ whatsapp: string; email: string }>({ whatsapp: "", email: "" });
+  const [opened, setOpened] = useState(false);
   const startedAt = useRef<number>(0);
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
@@ -81,10 +73,10 @@ export function ContactForm({ configured, channels, tone = "light", className }:
     const apply = ({ service, message }: FormPrefill) => {
       const form = formRef.current;
       if (!form) return;
-      const select = form.elements.namedItem("service") as HTMLSelectElement | null;
-      if (select && service && (!select.value || select.dataset.prefilled === "true")) {
-        select.value = service;
-        select.dataset.prefilled = "true";
+      const field = form.elements.namedItem("service") as HTMLSelectElement | HTMLInputElement | null;
+      if (field && service && (!field.value || field.dataset.prefilled === "true")) {
+        field.value = service;
+        field.dataset.prefilled = "true";
       }
       const text = form.elements.namedItem("message") as HTMLTextAreaElement | null;
       if (text && message !== undefined && (!text.value.trim() || text.dataset.prefilled === "true")) {
@@ -103,74 +95,46 @@ export function ContactForm({ configured, channels, tone = "light", className }:
     if (status === "success" || status === "error" || status === "handoff") statusRef.current?.focus();
   }, [status]);
 
-  const dark = tone === "dark";
-
-  /** Background copy to the configured inbox/webhook. Never blocks or replaces the WhatsApp handoff. */
-  async function sendCopy(enquiry: Enquiry, honeypot: string) {
-    setInboxCopy("pending");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        keepalive: true, // survives the tab switching to WhatsApp
-        body: JSON.stringify({ ...enquiry, [HONEYPOT_FIELD]: honeypot, startedAt: startedAt.current, page: pathname }),
-      });
-      const data = (await res.json().catch(() => null)) as EnquiryResponse | null;
-      setInboxCopy(res.ok && data?.ok ? "sent" : "failed");
-    } catch {
-      setInboxCopy("failed");
-    }
+  function handOff(enquiry: Enquiry) {
+    const pageUrl = `${siteConfig.url}${pathname}`;
+    const whatsapp = getWhatsAppUrl(formatEnquiryMessage(enquiry, pageUrl)) ?? "";
+    const subject = `Enquiry from ${enquiry.name}`;
+    const email = siteConfig.contact.email
+      ? `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formatEnquiryMessage(enquiry, pageUrl, "plain"))}`
+      : "";
+    // Usually still inside the tap's activation window; if a browser blocks it, the button below does the same.
+    const win = whatsapp ? window.open(whatsapp, "_blank") : null;
+    if (win) win.opener = null;
+    setOpened(Boolean(win));
+    setLinks({ whatsapp, email });
+    setStatus("handoff");
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!canSend || status === "submitting") return;
+    if (status === "submitting") return;
 
-    if (viaWhatsApp && WHATSAPP_BASE) {
-      const raw = Object.fromEntries(new FormData(event.currentTarget).entries());
-      const enquiry = normaliseEnquiry(raw);
-      const clientErrors = validateEnquiry(enquiry, { requireContact: false });
-      setErrors(clientErrors);
-      setServerMessage("");
-      const firstError = Object.keys(clientErrors)[0] as EnquiryField | undefined;
-      if (firstError) {
-        formRef.current?.querySelector<HTMLElement>(`[name="${firstError}"]`)?.focus();
-        return;
-      }
-      const text = formatEnquiryForWhatsApp(enquiry, `${siteConfig.url}${pathname}`);
-      const url = `${WHATSAPP_BASE}?text=${encodeURIComponent(text)}`;
-      // Open synchronously inside the submit gesture, before any await, so pop-up blockers allow it.
-      const win = window.open(url, "_blank");
-      if (win) win.opener = null;
-      setWaBlocked(!win);
-      setWaLink(url);
-      setDraft(enquiry);
-      setStatus("handoff");
-      // The server requires an email or phone; without one, WhatsApp is the only copy.
-      if (configured && (enquiry.email || enquiry.phone)) void sendCopy(enquiry, String(raw[HONEYPOT_FIELD] ?? ""));
-      else setInboxCopy("none");
-      return;
+    const raw = Object.fromEntries(new FormData(event.currentTarget).entries());
+    // Compact form: one "email or phone" box fills whichever field it looks like.
+    if (compact) {
+      const reach = String(raw.reach ?? "").trim();
+      if (reach.includes("@")) raw.email = reach;
+      else raw.phone = reach;
     }
-
-    void submitToServer(event.currentTarget);
-  }
-
-  async function submitToServer(formEl: HTMLFormElement) {
-
-    const form = new FormData(formEl);
-    const raw = Object.fromEntries(form.entries());
     const enquiry = normaliseEnquiry(raw);
     const clientErrors = validateEnquiry(enquiry);
     setErrors(clientErrors);
     setServerMessage("");
-
     const firstError = Object.keys(clientErrors)[0] as EnquiryField | undefined;
     if (firstError) {
-      formRef.current?.querySelector<HTMLElement>(`[name="${firstError}"]`)?.focus();
+      const name = compact && (firstError === "email" || firstError === "phone") ? "reach" : firstError;
+      formRef.current?.querySelector<HTMLElement>(`[name="${name}"]`)?.focus();
       return;
     }
 
+    setDraft(enquiry);
     setStatus("submitting");
+    let data: EnquiryResponse | null = null;
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -182,26 +146,28 @@ export function ContactForm({ configured, channels, tone = "light", className }:
           page: pathname,
         }),
       });
-      const data = (await res.json().catch(() => null)) as EnquiryResponse | null;
-      if (res.ok && data?.ok) {
-        setStatus("success");
-        formRef.current?.reset();
-        return;
-      }
-      if (data && !data.ok && data.errors) setErrors(data.errors);
-      setServerMessage(
-        data && !data.ok ? data.message : "Something went wrong sending your message. Please try again.",
-      );
-      setStatus("error");
+      data = (await res.json()) as EnquiryResponse;
     } catch {
-      setServerMessage("We couldn’t reach the server. Check your connection and try again.");
-      setStatus("error");
+      // Offline, or the server didn't answer: the handoff still gets the brief to us.
     }
+
+    if (!data || (data.ok && !data.delivered)) {
+      handOff(enquiry);
+      return;
+    }
+    if (data.ok) {
+      setDraft(null);
+      setStatus("success");
+      return;
+    }
+    if (data.errors) setErrors(data.errors);
+    setServerMessage(data.message);
+    setStatus("error");
   }
 
   const surface = cn(
     "rounded-xl border p-6 sm:p-8",
-    dark ? "border-white/10 bg-white text-ink" : "bg-card",
+    tone === "dark" ? "border-white/10 bg-white text-ink" : "bg-card",
     className,
   );
 
@@ -210,10 +176,9 @@ export function ContactForm({ configured, channels, tone = "light", className }:
       <div className={surface}>
         <div ref={statusRef} tabIndex={-1} role="status" className="focus:outline-none">
           <CheckCircle2 size={28} className="text-success" aria-hidden />
-          <h2 className="mt-4 text-2xl font-semibold text-ink">Thanks — your message has been sent.</h2>
+          <h2 className="mt-4 text-2xl font-semibold text-ink">Thanks. Your message is in our inbox.</h2>
           <p className="mt-3 text-ink-soft">
-            It has reached our inbox. We’ll read it properly and reply by email or WhatsApp with
-            questions or a time to talk.
+            We’ll read it properly and reply by email or WhatsApp with questions or a time to talk.
           </p>
           <Button variant="secondary" className="mt-6" onClick={() => setStatus("idle")}>
             Send another message
@@ -228,67 +193,88 @@ export function ContactForm({ configured, channels, tone = "light", className }:
       <div className={surface}>
         <div ref={statusRef} tabIndex={-1} role="status" className="focus:outline-none">
           <MessageCircle size={28} className="text-success" aria-hidden />
-          <h2 className="mt-4 text-2xl font-semibold text-ink">
-            {waBlocked ? "One more step: open WhatsApp" : "Almost done: tap Send in WhatsApp"}
-          </h2>
+          <h2 className="mt-4 text-2xl font-semibold text-ink">Your brief is ready. One tap to send it.</h2>
           <p className="mt-3 text-ink-soft">
-            {waBlocked
-              ? "Your browser stopped WhatsApp from opening. Use the button below. Your enquiry is already typed out for us."
-              : `WhatsApp has opened a chat with Dev2Scale (${siteConfig.contact.phone}) with your enquiry typed out. It reaches us when you tap Send there.`}
+            {links.whatsapp
+              ? opened
+                ? `We’ve opened a WhatsApp chat with Dev2Scale (${siteConfig.contact.phone}) with everything typed out. Tap Send there and we’ll reply in the same chat.`
+                : `Everything you wrote is typed out for our WhatsApp (${siteConfig.contact.phone}). Open the chat, tap Send, and we’ll reply there.`
+              : "Everything you wrote is typed out in an email to us. Open it and tap Send, and we’ll reply there."}
           </p>
-          {inboxCopy === "sent" ? (
-            <p className="mt-2 flex items-center gap-1.5 text-sm text-ink-soft">
-              <CheckCircle2 size={14} className="text-success" aria-hidden /> A copy has also reached our inbox.
-            </p>
-          ) : null}
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Button href={waLink} arrow="external">
-              {waBlocked ? "Open WhatsApp" : "Open WhatsApp again"}
-            </Button>
-            <Button variant="secondary" onClick={() => setStatus("idle")}>
-              Edit my message
-            </Button>
+            {links.whatsapp ? (
+              <Button href={links.whatsapp} arrow="external">
+                {opened ? "Open WhatsApp again" : "Send on WhatsApp"}
+              </Button>
+            ) : null}
+            {links.email ? (
+              <Button href={links.email} variant={links.whatsapp ? "secondary" : "primary"} arrow={false}>
+                Send by email instead
+              </Button>
+            ) : null}
           </div>
-          <p className="mt-5 text-sm text-ink-muted">
-            No WhatsApp on this device? Reach us another way:
+          <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-soft">
+            <button
+              type="button"
+              onClick={() => setStatus("idle")}
+              className="min-h-11 font-medium text-accent underline-offset-2 hover:underline"
+            >
+              Edit my message
+            </button>
+            {channels
+              .filter((c) => c.href.includes("calendly"))
+              .map((c) => (
+                <a key={c.href} href={c.href} target="_blank" rel="noopener noreferrer" className="font-medium text-accent underline-offset-2 hover:underline">
+                  {c.label}
+                </a>
+              ))}
           </p>
-          <ChannelLinks channels={channels.filter((c) => !c.href.includes("wa.me"))} className="mt-2 text-sm" />
         </div>
       </div>
     );
   }
 
+  const busy = status === "submitting";
   return (
     <form ref={formRef} onSubmit={handleSubmit} noValidate className={surface} aria-describedby="form-note">
       <div className="flex items-baseline justify-between gap-4">
         <h2 className="text-xl font-semibold text-ink sm:text-2xl">Tell us where you’re stuck</h2>
-        <span className="label hidden text-ink-muted sm:inline">2 minutes</span>
+        <span className="label hidden text-ink-muted sm:inline">{compact ? "1 minute" : "2 minutes"}</span>
       </div>
       <p id="form-note" className="mt-2 text-sm text-ink-soft">
-        Fields marked <span aria-hidden>*</span>
-        <span className="sr-only">with an asterisk</span> are required.{" "}
-        {viaWhatsApp
-          ? "Sending opens WhatsApp with your enquiry typed out to us. You see it before you tap Send."
-          : "Add an email or a phone number — whichever you prefer we use."}
+        {compact
+          ? "Three lines are enough. We’ll come back with questions or a time to talk."
+          : "Add an email or a phone number, whichever you’d like us to reply on."}
       </p>
 
-      {!canSend ? (
-        <div className="mt-5 rounded-lg border border-warning/25 bg-warning-soft p-4 text-sm text-ink-soft" role="note">
-          <p className="font-medium text-ink">Online enquiries aren’t switched on yet.</p>
-          <p className="mt-1">
-            This form isn’t connected to an inbox, so it can’t send messages right now. Please use one
-            of these instead:
-          </p>
-          <ChannelLinks channels={channels} className="mt-3" />
-        </div>
-      ) : null}
-
-      <fieldset disabled={!canSend || status === "submitting"} className="mt-6 grid gap-5 sm:grid-cols-2">
+      <fieldset disabled={busy} className="mt-6 grid gap-5 sm:grid-cols-2">
         <legend className="sr-only">Your details</legend>
         <Field name="name" label="Your name" required autoComplete="name" maxLength={LIMITS.name} error={errors.name} defaultValue={draft?.name} />
-        <Field name="business" label="Business name" autoComplete="organization" maxLength={LIMITS.business} error={errors.business} defaultValue={draft?.business} />
-        <Field name="email" label="Email" type="email" autoComplete="email" inputMode="email" maxLength={LIMITS.email} error={errors.email} defaultValue={draft?.email} contactOptional={viaWhatsApp} />
-        <Field name="phone" label="Phone / WhatsApp" type="tel" autoComplete="tel" inputMode="tel" maxLength={LIMITS.phone} error={errors.phone} defaultValue={draft?.phone} contactOptional={viaWhatsApp} />
+        {compact ? (
+          <div>
+            <FieldLabel htmlFor="field-reach" required>
+              Email or WhatsApp number
+            </FieldLabel>
+            <input
+              id="field-reach"
+              name="reach"
+              required
+              maxLength={LIMITS.email}
+              defaultValue={draft?.email || draft?.phone}
+              aria-invalid={errors.email || errors.phone ? true : undefined}
+              aria-describedby={errors.email || errors.phone ? "error-reach" : undefined}
+              className="field h-12"
+            />
+            <FieldError id="error-reach" message={errors.email ?? errors.phone} />
+            <input type="hidden" name="service" defaultValue={draft?.service} />
+          </div>
+        ) : (
+          <>
+            <Field name="business" label="Business name" autoComplete="organization" maxLength={LIMITS.business} error={errors.business} defaultValue={draft?.business} />
+            <Field name="email" label="Email" type="email" autoComplete="email" inputMode="email" maxLength={LIMITS.email} error={errors.email} defaultValue={draft?.email} />
+            <Field name="phone" label="Phone / WhatsApp" type="tel" autoComplete="tel" inputMode="tel" maxLength={LIMITS.phone} error={errors.phone} defaultValue={draft?.phone} />
+          </>
+        )}
         <div className="sm:col-span-2">
           <FieldLabel htmlFor="field-message" required>
             What’s the challenge right now?
@@ -296,7 +282,7 @@ export function ContactForm({ configured, channels, tone = "light", className }:
           <textarea
             id="field-message"
             name="message"
-            rows={5}
+            rows={compact ? 3 : 5}
             required
             maxLength={LIMITS.message}
             defaultValue={draft?.message}
@@ -306,16 +292,18 @@ export function ContactForm({ configured, channels, tone = "light", className }:
               e.currentTarget.dataset.prefilled = "false";
             }}
             placeholder="E.g. Enquiries come in on WhatsApp and Instagram, but nobody follows up after the first reply…"
-            className="field min-h-[8.5rem] py-3"
+            className={cn("field py-3", compact ? "min-h-[6rem]" : "min-h-[8.5rem]")}
           />
           <FieldError id="error-message" message={errors.message} />
         </div>
-        <div className="grid gap-5 sm:col-span-2 sm:grid-cols-3">
-          <SelectField name="service" label="Kind of help" options={consultationOptions} error={errors.service} value={draft?.service} />
-          <SelectField name="timeline" label="Timeline" options={timelineOptions} error={errors.timeline} value={draft?.timeline} />
-          <SelectField name="budget" label="Budget" options={budgetOptions} error={errors.budget} value={draft?.budget} />
-        </div>
-        {/* Honeypot — hidden from people and assistive tech. */}
+        {compact ? null : (
+          <div className="grid gap-5 sm:col-span-2 sm:grid-cols-3">
+            <SelectField name="service" label="Kind of help" options={consultationOptions} error={errors.service} value={draft?.service} />
+            <SelectField name="timeline" label="Timeline" options={timelineOptions} error={errors.timeline} value={draft?.timeline} />
+            <SelectField name="budget" label="Budget & scope" options={budgetOptions} error={errors.budget} value={draft?.budget} />
+          </div>
+        )}
+        {/* Honeypot: hidden from people and assistive tech. */}
         <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
           <label>
             Leave this empty
@@ -343,15 +331,10 @@ export function ContactForm({ configured, channels, tone = "light", className }:
       </div>
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <Button type="submit" size="lg" disabled={!canSend || status === "submitting"} arrow={status === "submitting" ? false : "right"}>
-          {status === "submitting" ? (
+        <Button type="submit" size="lg" disabled={busy} arrow={busy ? false : "right"}>
+          {busy ? (
             <>
               <Loader2 size={18} className="animate-spin" aria-hidden /> Sending…
-            </>
-          ) : viaWhatsApp ? (
-            <>
-              {/* Icon hidden on the narrowest phones so the button fits the form at 320px. */}
-              <MessageCircle size={18} aria-hidden className="hidden min-[360px]:block" /> Send on WhatsApp
             </>
           ) : (
             "Send enquiry"
@@ -359,9 +342,9 @@ export function ContactForm({ configured, channels, tone = "light", className }:
         </Button>
         <p className="text-xs leading-relaxed text-ink-muted sm:max-w-[16rem]">
           We use your details only to reply. See our{" "}
-          <a href="/privacy" className="underline underline-offset-2 hover:text-accent">
+          <Link href="/privacy" className="underline underline-offset-2 hover:text-accent">
             privacy policy
-          </a>
+          </Link>
           .
         </p>
       </div>
@@ -421,7 +404,6 @@ function Field({
   error,
   required,
   type = "text",
-  contactOptional = false,
   ...rest
 }: {
   name: EnquiryField;
@@ -429,12 +411,10 @@ function Field({
   error?: string;
   required?: boolean;
   type?: string;
-  /** WhatsApp handoff: email and phone are both simply optional. */
-  contactOptional?: boolean;
 } & Omit<React.InputHTMLAttributes<HTMLInputElement>, "name" | "type">) {
   const id = `field-${name}`;
-  // Email and phone are each optional, but one of them is needed (unless contactOptional).
-  const contactField = (name === "email" || name === "phone") && !contactOptional;
+  // Email and phone are each optional, but one of them is needed.
+  const contactField = name === "email" || name === "phone";
   const optionalLabel = contactField ? undefined : required;
   return (
     <div>
