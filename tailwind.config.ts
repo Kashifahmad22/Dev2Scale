@@ -142,12 +142,14 @@ const config: Config = {
       addVariant("short", "@media (min-width: 640px) and (max-height: 780px)");
       addVariant("squat", "@media (max-width: 639px) and (max-height: 760px)");
     }),
-    // Where the homepage process turns on an arc (globals.css `.dial`, home/DialDriver).
+    // Where the homepage process turns on an arc (globals.css `.dial`, home/DialDriver). `.no-js` only
+    // exists inside <noscript>, so visitors without JavaScript keep the list.
     plugin(({ addVariant }) =>
-      addVariant(
-        "dial",
-        "@media (min-width: 768px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)",
-      ),
+      addVariant("dial", "@media (min-height: 310px) and (prefers-reduced-motion: no-preference) { .dial:not(:has(.no-js)) & }"),
+    ),
+    // Room for a left-to-right drawing: tablets up, and phones held sideways.
+    plugin(({ addVariant }) =>
+      addVariant("wide", "@media (min-width: 768px), (min-width: 640px) and (orientation: landscape)"),
     ),
   ],
 };

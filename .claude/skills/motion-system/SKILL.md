@@ -14,13 +14,18 @@ it out.
 | Piece | Driver | Fallback |
 | --- | --- | --- |
 | Glass mark (`home/HeroStage` → `visuals/MarkScene`) | breathing float, damped pointer tilt, about 8% depth drift with scroll, 56 motes; held at 60% opacity behind the headline (`sm` up), full strength on phones; dims as the hero leaves | `MarkPoster` SVG: reduced motion, no WebGL, lost context, any error |
-| System flow (`SystemFlow`, `.flow` in globals.css) | scroll draws the wires one by one into the framed mark, lights the frame, then draws one line out that lights each outcome as it arrives; the section holds for 36vh from 768px wide and 640px tall, phones draw as they scroll past; once connected, light makes the trip on a 5s clock | full lines, still, no hold |
+| System flow (`SystemFlow`, `.flow` in globals.css) | scroll draws the wires one by one into the framed mark, lights the frame, then draws one line out that lights each outcome as it arrives; the section holds still on every device (60vh on phones, 36vh from 768px wide and 640px tall); once connected, light makes the trip on a 5s clock | full lines, still, no hold |
 | Strike lines (`BeforeAfter`, `.strike` in globals.css) | CSS `animation-timeline: view()`: each line crosses out the problem and its fix slides in, forwards and back; then a spark (`.spark`) runs one line at a time in a 7.2s relay | full line, still |
-| Process arc (`home/ArcDial`, `.dial` in globals.css) | scroll position, forwards and back | numbered list: phones, low windows, reduced motion, no JS |
+| Process arc (`home/ArcDial`, `.dial` in globals.css) | scroll position, forwards and back | numbered list: reduced motion, no JS |
+| Entrances (`.rise` in globals.css, on `ui/Reveal` and cards) | CSS `animation-timeline: view()`, 32px and from 80% opacity, so text never drops below AA | static with reduced motion |
 
-| Entrances (`.rise` in globals.css, on `ui/Reveal` and cards) | CSS `animation-timeline: view()`, 32px and from 80% opacity, so text never drops below AA | static where unsupported, or with reduced motion |
+- **Same animation on every device** (founder decision, December 2026): phones, tablets and older browsers
+  get what desktop gets, sized for the screen, not a reduced version. `motion/ScrollDriver` drives the
+  scroll-linked CSS where `animation-timeline` is missing (iOS before 26): same keyframes, paused, placed by
+  `--p`. A new `animation-timeline` rule needs its `.scroll-js` twin and a `--from`/`--to` in the same change.
+  Check it on a WebKit without the feature.
 
-- Content never waits for motion: entrances start visible, run without JavaScript, and nothing autoplays.
+- Content never waits for motion: entrances start visible, and nothing autoplays.
 - `.rise` owns `transform` and `opacity`. Hover lift on the same element uses the `translate` property.
 - The arc uses native scrolling with a sticky stage. Never intercept the wheel.
 
