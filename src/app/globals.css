@@ -328,9 +328,9 @@
 }
 
 /*
- * System flow. Scroll draws the tangle, then the single line out of the mark.
- * After that light makes the trip on one 5s clock: in along every wire, a beat
- * in the mark, out along the one line to all four outcomes.
+ * System flow. Scroll tells it in order: the tangle runs into the framed mark,
+ * the frame lights, one line leaves and reaches each outcome. Then light makes
+ * the same trip on a 5s clock.
  */
 .flow-spark-in {
   stroke-dasharray: 9 300;
@@ -358,24 +358,74 @@
     animation: flow-node 5s ease-out infinite;
   }
   @supports (animation-timeline: view()) {
+    /* Phones: the drawing runs down the page, so it draws as it scrolls past. */
     .flow {
       view-timeline: --flow;
+      --draw-in: cover 12% cover 35%;
+      --power: cover 34% cover 38%;
+      --draw-out: cover 37% cover 54%;
+      --arrive: cover 49% cover 54%;
+    }
+    /* Wider and tall enough: hold the section still while it draws. */
+    @media (min-width: 768px) and (min-height: 640px) {
+      .flow-runway {
+        view-timeline: --flow;
+      }
+      .flow-runway::after {
+        content: "";
+        display: block;
+        height: 40vh;
+      }
+      .flow-stage {
+        position: sticky;
+        top: calc(50vh - 11.5rem);
+      }
+      .flow {
+        view-timeline: none;
+        --draw-in: cover 27% cover 43%;
+        --power: cover 42% cover 45%;
+        --draw-out: cover 44% cover 56%;
+        --arrive: cover 52% cover 56%;
+      }
+    }
+    .flow-in,
+    .flow-out,
+    .flow-power,
+    .flow-late,
+    .flow-outcome {
+      animation: flow-draw linear both;
+      animation-timeline: --flow;
+      animation-range: var(--draw-in);
     }
     .flow-in,
     .flow-out {
       stroke-dasharray: 100 100;
-      animation: flow-draw linear both;
-      animation-timeline: --flow;
-      animation-range: cover 6% cover 24%;
     }
     .flow-out {
-      animation-range: cover 22% cover 38%;
+      animation-range: var(--draw-out);
+    }
+    .flow-power {
+      animation-name: flow-power;
+      animation-range: var(--power);
+    }
+    .flow-late {
+      animation-name: flow-late;
+      animation-range: var(--arrive);
     }
     .flow-outcome {
-      animation: flow-outcome linear both;
-      animation-timeline: --flow;
-      animation-range: cover 28% cover 38%;
+      animation-name: flow-outcome;
+      animation-range: var(--arrive);
     }
+  }
+}
+@keyframes flow-power {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes flow-late {
+  from {
+    opacity: 0;
   }
 }
 @keyframes flow-draw {

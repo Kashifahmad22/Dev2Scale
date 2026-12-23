@@ -118,7 +118,7 @@ whom and what to do next without clicking, waiting or decoding anything.
   technical teams)".
 - Seven sections: `Hero`, `BeforeAfter`, `OneSystem`, `SelectedWork`, `DemoTeaser`, `ArcDial`,
   `ContactFinale`. One process visual (the arc). No other timelines.
-- Stay short: about 5,800px tall at 1440×900 and 550 words including the form. Tags, long
+- Stay short: about 5,900px of content at 1440×900 (plus the 40vh scroll hold in `OneSystem`) and 550 words including the form. Tags, long
   disclaimers, engagement models and the trust points live on `/work/*`, `/process` and `/about`.
 - Nothing auto-advances and content never waits for motion (entrances start visible). Ambient light on the system flow and before/after lines is
   decoration; scroll drives the arc.
