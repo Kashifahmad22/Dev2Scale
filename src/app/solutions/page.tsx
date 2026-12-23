@@ -16,9 +16,9 @@ import { buildMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const metadata = buildMetadata({
-  title: "Solutions — AI Receptionist, WhatsApp & Follow-up Automation Demos",
+  title: "AI Receptionist & WhatsApp Automation Demos",
   description:
-    "Try working demonstrations of systems Dev2Scale builds: an AI receptionist, WhatsApp lead qualification, automated follow-up and website-to-CRM workflows. See which fits your business.",
+    "Try working demos of what we build: an AI receptionist, WhatsApp lead qualification, automated follow-up and website enquiries that reach your CRM.",
   path: "/solutions",
 });
 

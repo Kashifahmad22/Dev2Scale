@@ -74,6 +74,9 @@ const config: Config = {
         brand: ["var(--font-brand)", "system-ui", "sans-serif"],
       },
       fontSize: {
+        // Reading sizes run one step above Tailwind's defaults: 16px for prose, 15px and 13px for supporting text.
+        xs: ["0.8125rem", { lineHeight: "1.125rem" }],
+        sm: ["0.9375rem", { lineHeight: "1.375rem" }],
         // Fluid display scale. [size, { lineHeight, letterSpacing }]
         // display-2xl: poster-scale hero and closing statements only.
         "display-2xl": [

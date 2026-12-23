@@ -402,6 +402,18 @@ export const patnaFashion = {
   ] satisfies Figure[],
   outcomeSentence:
     "₹2 lakh+ in business-reported sales during the campaign period, alongside approximately ₹2,000 in Meta advertising spend.",
+  /**
+   * Campaign delivery figures from the founder's content brief (23 Dec 2026).
+   * 138 calls at ₹14.11 is about ₹1,950, consistent with the ≈ ₹2,000 spend.
+   * No Ads Manager export for these dates is on file, so they are not "verified".
+   */
+  campaign: {
+    figures: [
+      { value: "138", label: "customer calls from the ads", evidence: "team-reported", note: "For this campaign only.", onAbout: true },
+      { value: "₹14.11", label: "average cost per call", evidence: "team-reported", note: "Ad spend divided by calls.", onAbout: true },
+      { value: "80,000+", label: "times the ads were shown", evidence: "team-reported", note: "Reach is context, not a result.", onAbout: false },
+    ] satisfies (Figure & { onAbout: boolean })[],
+  },
   /** One-line caveat for the homepage card; the full note stays on the case study. */
   attributionShort: "Reported by the business, not independently attributed to the ads.",
   attributionNote:
@@ -513,7 +525,7 @@ export const callAgent = {
   /** Verified capabilities only. */
   capabilities: [] as string[],
   pendingNote:
-    "We’ll publish what the agent handles, how it hands over to staff, and a real call — with the customer’s details removed — once the owner has confirmed what we can share.",
+    "Built for the showroom. How it runs and any results stay private until the owner agrees to share them.",
 };
 
 /* -------------------------------------------------------------------------- */

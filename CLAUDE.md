@@ -32,7 +32,8 @@ certifications, partnerships, addresses, team members, years of experience or
 results. The only client result on record is **Patna Fashion — "₹2 lakh+ in
 business-reported sales during the campaign period, alongside approximately ₹2,000
 in Meta advertising spend"**. It is client-reported and not attributed, so never
-call it ROAS. Portfolio facts live in `src/data/work.ts`. If content needs a fact we do
+call it ROAS. The founder also supplied that campaign's delivery figures (138 calls, ₹14.11 per call,
+80,000+ impressions): show them as "Reported by Dev2Scale", and never say "in two days". Portfolio facts live in `src/data/work.ts`. If content needs a fact we do
 not have, leave the config field empty (the UI renders nothing) and list it in the
 QA report. Demos must be labelled as demonstrations. Never publish service prices. See `.claude/skills/case-study-integrity/SKILL.md`.
 
@@ -101,7 +102,7 @@ Logo: `ui/Logo` — vector mark + `font-brand` Montserrat wordmark. Never redraw
 Type: Inter Tight for everything you read (400–800; headings tracked −0.025 to −0.045em), JetBrains
 Mono for `.label` eyebrows, indices and micro-labels (12px minimum, uppercase, 0.08–0.12em).
 Headings are two-tone: second clause `text-ink-muted`. Reading scale:
-`text-lead`, `text-body`, `text-support`, `title-item`.
+`text-lead`, `text-body` (17px), `text-support` (16px), `title-item`; `text-sm` is 15px and `text-xs` 13px here.
 
 Geometry: 2–6px radii (the `rounded-*` scale is remapped), 1px hairlines, faint architectural grid.
 `rounded-full` is for primary buttons and dots only; chips, tags and secondary buttons are square-cut.
@@ -176,6 +177,10 @@ npm run typecheck   # tsc --noEmit
 npm run lint
 npm run build && npm run start
 ```
+
+The site address is `https://www.dev2scale.com` (the bare domain redirects there). `next.config.mjs` sets a
+Content-Security-Policy: add any new third-party script, image or frame host to it. The fonts are cut to the
+characters we use, and Montserrat holds only the letters of the wordmark.
 
 Environment variables: see `.env.example`. The contact form posts to `/api/contact`.
 With `RESEND_API_KEY` + `CONTACT_TO_EMAIL` (or `CONTACT_WEBHOOK_URL`) set, it is

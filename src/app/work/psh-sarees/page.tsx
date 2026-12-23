@@ -24,9 +24,9 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "PSH Sarees & Ethnic Wear — eCommerce Store Case Study",
+  title: "PSH Sarees — eCommerce Store Case Study",
   description:
-    "How Dev2Scale built the online store for PSH Sarees & Ethnic Wear: shop by occasion, fabric and budget, Razorpay checkout and a store admin, plus verified calls from PSH’s Meta ads.",
+    "How we built the online store for PSH Sarees & Ethnic Wear: shop by occasion, fabric and budget, Razorpay checkout and a simple store admin.",
   path: "/work/psh-sarees",
 });
 

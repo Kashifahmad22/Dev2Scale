@@ -11,15 +11,15 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { primaryCta, siteConfig } from "@/config/site";
+import { primaryCta } from "@/config/site";
 import { credibilityPoints } from "@/data/home";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "About Dev2Scale",
+  title: "About Kashif Ahmad and the Team",
   description:
-    "Dev2Scale is a founder-led team building connected web, automation and growth systems for D2C brands, SMEs and scaling businesses in India and beyond — combining web development, automation and performance marketing.",
+    "Dev2Scale is led by founder Kashif Ahmad. We combine AI automation, web development and performance marketing for D2C brands and growing SMEs in India.",
   path: "/about",
 });
 
@@ -43,7 +43,7 @@ export default function AboutPage() {
         eyebrow="About"
         title="We connect the parts of a business"
         accent="that usually work alone."
-        intro={`${siteConfig.name} combines web development, automation and performance marketing for D2C brands, growing SMEs and ambitious service businesses — primarily in India, and open to clients anywhere. Our view is simple: the website, the inbox and the ad account are usually built by different people who never talk to each other, and the business loses customers in between.`}
+        intro="Dev2Scale is an AI-powered growth and automation agency. We combine AI automation, performance marketing and web development for D2C brands and growing SMEs, primarily in India. Technology should do more than make a business look modern: it should make it work smarter, move faster and grow stronger."
         actions={
           <Button href="/contact" size="lg" variant="ember">
             {primaryCta.label}

@@ -2,13 +2,10 @@
  * Founder identity: the single source for the portrait card on the homepage
  * and /about (components/story/FounderPortraitCard).
  *
- * TODO (founder): fill in the empty fields. Until you do, the card shows a
- * monogram in a blueprint frame and the copy below, and hides anything empty.
- *   1. Portrait: save a 4:5 photo (at least 960 × 1200) as public/images/founder.jpg
- *      and set `portrait` to "/images/founder.jpg".
- *   2. `name`: your name as you want it shown.
- *   3. `story`: 2–3 short lines in your own words (each string is a paragraph).
- *   4. `links`: full https:// URLs. Leave a field empty to hide it.
+ * Name, portrait and story come from the founder's content brief (23 Dec 2026).
+ * The brief's "₹2 lakh in two days" is worded as in data/work.ts, because no
+ * record on file supports the two-day window. `links` still need full https://
+ * URLs; an empty field is hidden.
  * Never fill a field with invented or stock material (CLAUDE.md).
  */
 export interface FounderProfile {
@@ -16,24 +13,40 @@ export interface FounderProfile {
   role: string;
   /** Path under /public, or "" for the monogram frame. */
   portrait: string;
+  /** Square head crop for small round avatars. */
+  avatar: string;
   /** Shown in the frame until a portrait is set; initials are used once `name` is filled. */
   monogram: string;
   /** One line under the name. */
   statement: string;
   /** Founder's own story. Renders only when filled. */
   story: string[];
+  /** What the founder stands for, in one quote after the story. */
+  belief: string;
+  expertise: { title: string; body: string }[];
   /** Why Dev2Scale unifies web, automation and marketing. */
   whyUnified: { title: string; body: string[] };
   links: { linkedin: string; github: string; x: string };
 }
 
 export const founder: FounderProfile = {
-  name: "",
+  name: "Kashif Ahmad",
   role: "Founder, Dev2Scale",
-  portrait: "",
+  portrait: "/images/founder.webp",
+  avatar: "/images/founder-face.webp",
   monogram: "D2S",
-  statement: "The person who understands your business is the person building for it.",
-  story: [],
+  statement: "“I help businesses identify what’s holding them back and build the systems that move them forward.”",
+  story: [
+    "I’m Kashif, the founder of Dev2Scale. I work at the intersection of AI, automation, technology and business growth, helping businesses find operational gaps, remove repetitive work, generate better leads and build systems that support long-term growth.",
+    "My approach goes beyond giving recommendations. I believe in understanding how a business actually operates, identifying what’s holding it back, and building practical solutions with results you can measure.",
+    "My vision is simple: help businesses spend less time managing repetitive processes and more time focusing on growth.",
+  ],
+  belief: "I don’t believe in selling technology just because it’s trending. I believe in using the right technology to solve the right business problem.",
+  expertise: [
+    { title: "AI & automation", body: "Intelligent business workflows and practical automation." },
+    { title: "Business growth", body: "Lead generation, performance marketing and conversion-focused execution." },
+    { title: "Technology", body: "Digital products, websites and business systems." },
+  ],
   whyUnified: {
     title: "Why Dev2Scale unifies web, automation and marketing",
     body: [

@@ -7,7 +7,10 @@
  * with a plausible-looking placeholder (see CLAUDE.md → no fabricated claims).
  */
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://dev2scale.com").replace(/\/$/, "");
+/** The host redirects dev2scale.com to www, so canonical links always name the www address. */
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.dev2scale.com")
+  .replace(/\/$/, "")
+  .replace(/^https?:\/\/dev2scale\.com$/, "https://www.dev2scale.com");
 
 export const siteConfig = {
   name: "Dev2Scale",

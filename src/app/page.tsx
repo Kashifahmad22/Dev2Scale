@@ -5,14 +5,13 @@ import { DemoTeaser } from "@/components/sections/home/DemoTeaser";
 import { Hero } from "@/components/sections/home/Hero";
 import { OneSystem } from "@/components/sections/home/OneSystem";
 import { SelectedWork } from "@/components/sections/home/SelectedWork";
-import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: `${siteConfig.name} — Websites, Automation & Performance Marketing in India`,
+  title: "Dev2Scale — Websites, AI Automation & Ads in India",
   absoluteTitle: true,
   description:
-    "Dev2Scale builds conversion-focused websites, automates enquiries and operations with AI and WhatsApp workflows, and runs Meta Ads that bring in customers. Build. Automate. Grow.",
+    "Dev2Scale builds websites and stores, automates enquiries with AI and WhatsApp, and runs Meta Ads for D2C brands and growing SMEs in India.",
   path: "/",
 });
 

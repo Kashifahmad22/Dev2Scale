@@ -14,6 +14,7 @@ any metric/number, testimonial, logo, or anything labelled "demo".
 | --- | --- | --- |
 | `verified` | Dev2Scale holds platform data or documents and the user confirmed | "Measured in Meta Ads Manager", "from the store's order export" |
 | `client-reported` | The client told us; we have not audited it | "Reported by the client", "according to the business" |
+| `team-reported` | Dev2Scale supplied the figure; no export on file | "Reported by Dev2Scale" |
 | `estimate` | Projection or model | "Estimate", never shown as a result |
 
 Store the level in `CaseStudyMetric.evidence` and render it next to the number.
@@ -33,7 +34,10 @@ Source of truth: `src/data/work.ts`, traced in `DEV2SCALE_EVIDENCE_INVENTORY.md`
 - Always add the attribution note: "Sales were reported by the business during the
   campaign period. The full amount has not been independently attributed to
   advertising."
-- Never call it ROAS.
+- Never call it ROAS, and never say "in two days".
+- Campaign delivery, supplied by the founder on 23 Dec 2026: 138 calls, ₹14.11 per call, 80,000+
+  impressions. Evidence level `team-reported` ("Reported by Dev2Scale") until an Ads Manager export
+  for those dates is on file.
 - Verified, but for the **whole account** (7 Nov 2023 – 7 Dec 2026): 445 calls
   placed, ₹21.94 per call, 11 campaigns. Always label these as account totals.
 - The spend figure is not reconciled. The Ads Manager CSV shows ₹347.64 for one
@@ -69,7 +73,8 @@ Source of truth: `src/data/work.ts`, traced in `DEV2SCALE_EVIDENCE_INVENTORY.md`
 - Always tag it "Prototype · demonstration". Never imply that a booking or a client
   deployment happened.
 
-**Testimonials:** none exist. `src/data/testimonials.ts` is empty, and
+**Testimonials:** none approved. The 23 Dec 2026 brief holds drafts we wrote for three owners; they are not
+quotes and must not be published until each owner approves the wording. `src/data/testimonials.ts` is empty, and
 `VerifiedQuoteSlot` renders nothing. To request feedback, use
 `docs/client-feedback-request.md`.
 
