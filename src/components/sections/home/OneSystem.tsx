@@ -4,9 +4,9 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 /**
- * Scattered tools in, one connected system out. On tablets and desktops the
- * section holds still for a short scroll while the drawing completes
- * (`.flow-runway` in globals.css); phones draw it as they scroll past.
+ * Scattered tools in, one connected system out. The section
+ * holds still for a short scroll while the drawing completes, on every device
+ * (`.flow-runway` in globals.css).
  */
 export function OneSystem() {
   return (

@@ -21,7 +21,7 @@ interface Route {
 /** Seconds the light takes from the mark to the furthest outcome (`flow-spark-out`: 34% of 5s). */
 const SPARK_OUT = 1.7;
 
-/** From `md`: left to right. */
+/** Tablets up, and phones held sideways (`wide`): left to right. */
 const WIDE_ROWS = [30, 120, 210, 300];
 const WIDE: Route = {
   width: 1000,
@@ -40,7 +40,7 @@ const WIDE: Route = {
   lengths: [218, 128, 128, 218],
 };
 
-/** Phones: down the page. Wires tumble through the left margin, then one line loops back under the mark. */
+/** Phones held upright: down the page. Wires tumble through the left margin, then one line loops back under the mark. */
 const TALL_ROWS = [344, 388, 432, 476];
 const TALL: Route = {
   width: 350,
@@ -62,7 +62,7 @@ const TALL: Route = {
 /** Share of the line drawn when it reaches outcome `i`. */
 const reach = ({ lengths }: Route, i: number) => (lengths[i] / Math.max(...lengths)).toFixed(3);
 
-/** Label position for both routes; `md` switches. */
+/** Label position for both routes; `wide` switches. */
 const place = (tall: Spot, wide: Spot) =>
   ({
     "--tx": `${(tall[0] / TALL.width) * 100}%`,
@@ -71,22 +71,23 @@ const place = (tall: Spot, wide: Spot) =>
     "--wy": `${(wide[1] / WIDE.height) * 100}%`,
   }) as React.CSSProperties;
 
-const LABEL = "absolute left-[var(--tx)] top-[var(--ty)] -translate-y-1/2 whitespace-nowrap pl-3.5 md:top-[var(--wy)]";
+const LABEL = "absolute left-[var(--tx)] top-[var(--ty)] -translate-y-1/2 whitespace-nowrap pl-3.5 wide:top-[var(--wy)]";
 
 /**
  * The heading as a drawing: tools sit unevenly and their wires tangle, the
  * framed mark takes them in, and a single line leaves it to reach four outcomes
  * in order. Scroll draws it in that order (`.flow` in globals.css), then light
- * makes the trip. CSS only; complete and still with motion off.
+ * makes the trip. CSS, with
+ * `motion/ScrollDriver` where the browser needs help; complete and still with motion off.
  *
  * `--i` staggers the wires; `--at` lights each outcome as the line gets there.
  */
 export function SystemFlow() {
   return (
-    <div className="flow relative mx-auto aspect-[350/494] w-full max-w-[28rem] md:aspect-[1000/330] md:max-w-none">
+    <div className="flow relative mx-auto aspect-[350/494] w-full max-w-[28rem] wide:aspect-[1000/330] wide:max-w-none">
       <div className="flow-clock">
-        <Lines route={TALL} id="tall" className="md:hidden" />
-        <Lines route={WIDE} id="wide" className="hidden md:block" />
+        <Lines route={TALL} id="tall" className="wide:hidden" />
+        <Lines route={WIDE} id="wide" className="hidden wide:block" />
       </div>
 
       <h3 className="sr-only">What you have now</h3>
@@ -95,7 +96,7 @@ export function SystemFlow() {
           <li
             key={label}
             style={place(TALL.tools[i].at, WIDE.tools[i].at)}
-            className={cn(LABEL, "text-[1.1875rem] font-medium tracking-[-0.015em] text-ink-soft md:left-auto md:right-[calc(100%-var(--wx))] md:pl-0 md:pr-3 md:text-base lg:text-xl")}
+            className={cn(LABEL, "text-[1.1875rem] font-medium tracking-[-0.015em] text-ink-soft wide:left-auto wide:right-[calc(100%-var(--wx))] wide:pl-0 wide:pr-3 wide:max-lg:text-base lg:text-xl")}
           >
             {label}
           </li>
@@ -108,7 +109,7 @@ export function SystemFlow() {
           <li
             key={label}
             style={{ ...place(TALL.outcomes[i].at, WIDE.outcomes[i].at), "--ta": reach(TALL, i), "--wa": reach(WIDE, i) } as React.CSSProperties}
-            className={cn(LABEL, "flow-outcome [--at:var(--ta)] text-[1.375rem] font-semibold tracking-[-0.025em] text-ink md:left-[var(--wx)] md:[--at:var(--wa)] md:pl-3 md:text-[1.1875rem] lg:pl-4 lg:text-2xl xl:text-[1.6875rem]")}
+            className={cn(LABEL, "flow-outcome [--at:var(--ta)] text-[1.375rem] font-semibold tracking-[-0.025em] text-ink wide:left-[var(--wx)] wide:[--at:var(--wa)] wide:max-lg:pl-3 wide:max-lg:text-[1.1875rem] lg:pl-4 lg:text-2xl xl:text-[1.6875rem]")}
           >
             {label}
           </li>
