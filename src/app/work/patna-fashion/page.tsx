@@ -57,7 +57,6 @@ export default function PatnaFashionPage() {
     <main id="main">
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <CaseHero
-        crumbs={crumbs}
         summary={s}
         title="Patna Fashion"
         accent="A festive campaign built to make the phone ring."

@@ -127,7 +127,6 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
       />
       <PageHero
         wideAside
-        breadcrumbs={crumbs}
         eyebrow={s.hero.eyebrow}
         title={s.hero.title}
         accent={s.hero.accent}

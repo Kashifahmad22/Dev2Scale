@@ -14,7 +14,7 @@ src/app/            routes (server components by default), api/, sitemap, robots
 src/components/
   layout/           Navbar, Footer, PageHero, LegalShell — page chrome
   ui/               primitives: Button, Container, Section, SectionHeading, Reveal,
-                    Accordion, Breadcrumbs, JsonLd, Logo, DeviceFrame …
+                    Accordion, JsonLd, Logo, DeviceFrame …
   story/            slots that render nothing when their data is empty
   sections/         composed sections (home/, demos/, ContactForm, FinalCTA …)
 src/data/        typed copy & data (agency, home, services, demos) — no JSX
@@ -47,7 +47,7 @@ src/lib/            seo.ts, schema.ts, contact.ts, utils.ts
 ## Adding a page
 1. Content → `src/data/…`. 2. Route `src/app/<slug>/page.tsx` exporting
 `metadata = buildMetadata({...})`. 3. Compose `PageHero` + sections + `FinalCTA`.
-4. Add breadcrumb + relevant JSON-LD via `JsonLd`. 5. Add to `sitemap.ts` and, if
+4. Add breadcrumb + relevant JSON-LD via `JsonLd` (search engines only: no visible breadcrumb trail, founder decision). 5. Add to `sitemap.ts` and, if
 primary, `navLinks`/footer. 6. Run `npm run typecheck && npm run lint && npm run build`.
 
 ## Done criteria

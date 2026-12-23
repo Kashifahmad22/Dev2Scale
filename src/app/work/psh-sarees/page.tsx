@@ -51,7 +51,6 @@ export default function PshSareesPage() {
     <main id="main">
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <CaseHero
-        crumbs={crumbs}
         summary={s}
         title="PSH Sarees"
         accent="Browse to checkout, no DMs."

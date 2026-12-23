@@ -18,7 +18,6 @@ export default function TermsPage() {
     <LegalShell
       title="Terms of Service"
       updated="December 2026"
-      path="/terms"
       intro={
         <p>
           These terms cover your use of this website and the general basis on which {name} provides services. A signed

@@ -50,7 +50,7 @@ src/app/            routes (server components), api/contact, sitemap, robots,
 src/components/
   layout/           Navbar, Footer, PageHero, LegalShell
   ui/               Button, Container, Section, SectionHeading, Reveal, Accordion,
-                    Breadcrumbs, JsonLd, Logo, DeviceFrame (single-frame
+                    JsonLd, Logo, DeviceFrame (single-frame
                     screenshots: ScreenPair, ShotRow, CardMedia, StatusTag), TranscriptLine …
   sections/         home/*, demos/*, work/* (CaseStudy, CaseNav, ScreenGallery, ShotTabs,
                     WorkGrid, CallReplay, JourneyStrip), ContactForm, FAQSection,

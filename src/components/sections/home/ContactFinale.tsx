@@ -5,6 +5,7 @@ import { FounderSnapshot } from "@/components/story/FounderPortraitCard";
 import { Section } from "@/components/ui/Section";
 import { homeCta } from "@/data/home";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
 
 /** Who you deal with, and the enquiry card. Engagement models are on /process. */
 export function ContactFinale() {
@@ -26,15 +27,21 @@ export function ContactFinale() {
           </h2>
           <div>
             <p className="max-w-md text-support text-white/85 max-lg:hidden">{homeCta.body}</p>
-            <ul className="flex flex-wrap gap-2 lg:mt-6">
-              {channels.map(({ label, href, icon: Icon }) => (
-                <li key={label}>
+            {/* A step below the white "Send enquiry": booking leads at full width, the other two sit under it. */}
+            <ul className="grid grid-cols-[3fr_2fr] gap-2 sm:grid-cols-2 lg:mt-6 lg:max-w-md">
+              {channels.map(({ label, href, icon: Icon }, i) => (
+                <li key={label} className={cn(i === 0 && "col-span-2")}>
                   <a
                     href={href}
                     {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="inline-flex min-h-11 items-center gap-2 rounded border border-white/35 bg-void/30 px-3 sm:px-4 text-sm font-medium text-white transition-colors duration-200 hover:border-white hover:bg-void/60"
+                    className={cn(
+                      "flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded border px-3 font-semibold sm:gap-2.5 sm:px-4 text-white transition-colors duration-200",
+                      i === 0
+                        ? "border-brand-amber/70 bg-brand-orange/40 hover:border-brand-amber hover:bg-brand-orange/55"
+                        : "border-white/40 bg-white/10 text-support hover:border-white/70 hover:bg-white/20",
+                    )}
                   >
-                    <Icon size={16} aria-hidden className="max-sm:hidden" /> {label}
+                    <Icon size={18} aria-hidden className={cn("flex-none", i === 0 && "text-brand-amber")} /> {label}
                   </a>
                 </li>
               ))}

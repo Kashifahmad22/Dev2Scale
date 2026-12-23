@@ -1,4 +1,3 @@
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 
 interface LegalShellProps {
@@ -6,16 +5,14 @@ interface LegalShellProps {
   updated: string;
   intro: React.ReactNode;
   children: React.ReactNode;
-  path: string;
 }
 
 /** Shared layout for Privacy and Terms. */
-export function LegalShell({ title, updated, intro, children, path }: LegalShellProps) {
+export function LegalShell({ title, updated, intro, children }: LegalShellProps) {
   return (
-    <main id="main" className="bg-canvas pb-24 pt-[calc(var(--header-height)+2.5rem)]">
+    <main id="main" className="bg-canvas pb-24 pt-[calc(var(--header-height)+2.5rem)] lg:pt-[calc(var(--header-height)+3.5rem)]">
       <Container>
-        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: title, href: path }]} />
-        <div className="mt-10 grid gap-10 lg:grid-cols-12">
+        <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h1 className="text-display-md text-ink">{title}</h1>
             <p className="label mt-4 text-ink-muted">Last updated · {updated}</p>

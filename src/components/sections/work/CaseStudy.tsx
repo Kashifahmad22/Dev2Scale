@@ -1,5 +1,4 @@
 import { CaseNav, type ChapterLink } from "@/components/sections/work/CaseNav";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { FRAME, ShotRow, StatusTag } from "@/components/ui/DeviceFrame";
 import { Eyebrow } from "@/components/ui/SectionHeading";
@@ -9,7 +8,6 @@ import type { Decision, Figure, ProjectSummary, Shot } from "@/data/work";
 /** Shared parts of the client case studies (/work/gharbeyond, psh-sarees, patna-fashion). */
 
 export function CaseHero({
-  crumbs,
   summary,
   title,
   accent,
@@ -17,7 +15,6 @@ export function CaseHero({
   children,
   visual,
 }: {
-  crumbs: { label: string; href: string }[];
   summary: ProjectSummary;
   title: string;
   accent: string;
@@ -28,15 +25,14 @@ export function CaseHero({
   visual: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-void pb-12 pt-[calc(var(--header-height)+2rem)] lg:pb-16">
+    <section className="relative overflow-hidden bg-void pb-12 pt-[calc(var(--header-height)+2.5rem)] lg:pt-[calc(var(--header-height)+3.5rem)] lg:pb-16">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(38%_60%_at_0%_100%,rgba(250,90,30,0.16),transparent_70%),radial-gradient(45%_60%_at_100%_0%,rgba(7,87,242,0.24),transparent_70%)]"
       />
       <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
       <Container className="relative">
-        <Breadcrumbs items={crumbs} />
-        <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-6">
             <div className="flex flex-wrap items-center gap-3">
               <StatusTag status={summary.status} />

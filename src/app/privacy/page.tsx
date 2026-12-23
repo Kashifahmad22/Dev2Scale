@@ -18,7 +18,6 @@ export default function PrivacyPage() {
     <LegalShell
       title="Privacy Policy"
       updated="December 2026"
-      path="/privacy"
       intro={
         <p>
           This policy explains what information {name} (“we”, “us”) collects through this website, why, and what you can
