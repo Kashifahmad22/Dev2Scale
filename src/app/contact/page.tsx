@@ -1,6 +1,7 @@
 import { FAQSection } from "@/components/sections/FAQSection";
+import { Button } from "@/components/ui/Button";
 import { contactFaqs } from "@/data/home";
-import { CalendarDays, Facebook, Instagram, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { directChannels } from "@/components/sections/FinalCTA";
@@ -13,7 +14,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Contact — Book a Free Consultation",
   description:
-    "Talk to Dev2Scale about a website, eCommerce store, automation, AI system or performance marketing. Send an enquiry, book a free 30-minute call, or message us on WhatsApp.",
+    "Book a free 30-minute call, message us on WhatsApp or send a short enquiry about a website, online store, automation, AI system or ad campaign.",
   path: "/contact",
 });
 
@@ -37,7 +38,6 @@ export default function ContactPage() {
   ].filter((s) => s.href);
   const whatsapp = getWhatsAppUrl("Hi Dev2Scale, I’d like to discuss a project.");
   const channels = [
-    contact.calendly && { icon: CalendarDays, label: "Book a free 30-minute call", detail: "Pick a time that suits you", href: contact.calendly },
     whatsapp && { icon: MessageCircle, label: "WhatsApp", detail: contact.phone, href: whatsapp },
     contact.email && { icon: Mail, label: "Email", detail: contact.email, href: `mailto:${contact.email}` },
     contact.phone && { icon: Phone, label: "Call", detail: contact.phone, href: `tel:${contact.phoneE164}` },
@@ -51,7 +51,21 @@ export default function ContactPage() {
         eyebrow="Contact"
         title="Let’s talk about"
         accent="your project."
-        intro="Tell us what you want to build, automate or grow. A short message is enough — we’ll come back with questions or a time to talk. The first consultation is free and there’s no obligation."
+        intro="Pick a time for a free 30-minute call, or send a short message below and we’ll reply. No obligation either way."
+        actions={
+          contact.calendly ? (
+            <>
+              <Button href={contact.calendly} size="lg" variant="ember">
+                Book a free 30-minute call
+              </Button>
+              {whatsapp ? (
+                <Button href={whatsapp} size="lg" variant="outline-inverse" arrow="external">
+                  WhatsApp us
+                </Button>
+              ) : null}
+            </>
+          ) : null
+        }
       />
       <Section spacing="compact">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">

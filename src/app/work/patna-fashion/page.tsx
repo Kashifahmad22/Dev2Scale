@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 export const metadata = buildMetadata({
   title: "Patna Fashion — Durga Puja Meta Ads Case Study",
   description:
-    "A festive-season Meta “Call now” campaign for a menswear showroom in Begusarai: the creative strategy, the real ads, and a carefully qualified outcome — ₹2 lakh+ in business-reported sales alongside approximately ₹2,000 in ad spend.",
+    "A festive Meta “Call now” campaign for a menswear showroom in Begusarai: the strategy, the real ads, and a business-reported result with its caveats.",
   path: "/work/patna-fashion",
 });
 
@@ -107,8 +107,8 @@ export default function PatnaFashionPage() {
 
         <Chapter id="outcome" index={4} label="Reported outcome" title="What happened," accent="and how to read it.">
           <p className="max-w-3xl text-lead font-medium text-ink">{pf.outcomeSentence}</p>
-          <dl className="mt-5 grid gap-x-10 border-t border-ink/15 sm:grid-cols-2">
-            {pf.outcome.map((f) => (
+          <dl className="mt-5 grid gap-x-10 border-t border-ink/15 sm:grid-cols-2 xl:grid-cols-3">
+            {[...pf.outcome, ...pf.campaign.figures].map((f) => (
               <div key={f.label} className="border-b border-ink/15 py-4">
                 <dt className="font-display text-3xl font-semibold tracking-[-0.03em] text-ink">{f.value}</dt>
                 <dd>

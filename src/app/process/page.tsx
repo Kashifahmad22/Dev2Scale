@@ -15,9 +15,9 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Our Process — Discover, Design, Build, Launch, Optimize",
+  title: "How We Work: From Discovery to Launch",
   description:
-    "How a Dev2Scale project runs: a free discovery call, a written proposal with fixed scope, milestone-based build, a tested launch and ongoing optimisation.",
+    "How a Dev2Scale project runs: a free discovery call, a written proposal with fixed scope, a build in milestones, a tested launch and ongoing improvement.",
   path: "/process",
 });
 

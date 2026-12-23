@@ -17,9 +17,9 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "AI Receptionist — Clinic Workflow Demonstration",
+  title: "AI Receptionist — Clinic Call Demonstration",
   description:
-    "A prototype demonstration, built from a recorded test call: how an AI receptionist understands a caller, captures and confirms details, and ends with a clear next step — plus the rules we wrote for a dental practice.",
+    "Step through a prototype built from a recorded test call: how an AI receptionist understands a caller, confirms details and ends with a clear next step.",
   path: "/work/ai-receptionist-prototype",
 });
 

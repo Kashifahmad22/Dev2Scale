@@ -52,7 +52,7 @@ export const services: ServiceContent[] = [
     tagline: "Business websites and landing pages built to bring in enquiries.",
     metaTitle: "Business Website Development",
     metaDescription:
-      "Conversion-focused business websites and landing pages for D2C brands, SMEs and service firms: responsive, fast, trackable and built to turn visitors into enquiries.",
+      "Fast, responsive business websites and landing pages for D2C brands, SMEs and service firms, built to turn visitors into enquiries you can track.",
     hero: {
       eyebrow: "Build · Websites",
       title: "Websites that turn visitors into",
@@ -278,7 +278,7 @@ export const services: ServiceContent[] = [
     tagline: "Workflows that capture, route and follow up on every lead automatically.",
     metaTitle: "Business Process & WhatsApp Automation",
     metaDescription:
-      "Business process automation for growing SMEs, D2C brands and service firms — WhatsApp automation, lead capture, automated follow-ups, CRM integration and n8n workflows that remove repetitive work.",
+      "WhatsApp automation, lead capture, automated follow-ups and CRM integration for growing SMEs and D2C brands. Less repetitive work, fewer missed leads.",
     hero: {
       eyebrow: "Automate · Workflows",
       title: "Take the repetitive work",
@@ -394,9 +394,9 @@ export const services: ServiceContent[] = [
     pillar: "automate",
     name: "AI Systems",
     tagline: "AI receptionists, voice agents and qualification that answer customers instantly.",
-    metaTitle: "AI Receptionist, Voice Agents & AI Lead Qualification",
+    metaTitle: "AI Receptionist & Voice Agents for Business",
     metaDescription:
-      "AI receptionists, voice agents, WhatsApp AI and lead qualification for businesses — answer every call and message, qualify enquiries and book appointments, with human hand-off.",
+      "AI receptionists, voice agents and WhatsApp AI that answer every call and message, qualify enquiries and book appointments, with a human hand-off.",
     hero: {
       eyebrow: "Automate · AI systems",
       title: "An AI receptionist that answers",
@@ -523,7 +523,7 @@ export const services: ServiceContent[] = [
     tagline: "Meta and Google campaigns judged on enquiries and sales, not clicks.",
     metaTitle: "Performance Marketing & Meta Ads Management",
     metaDescription:
-      "Meta Ads and Google Ads management for D2C brands, SMEs and service firms — campaign strategy, audience and creative testing, conversion tracking and monthly reporting.",
+      "Meta Ads and Google Ads management for D2C brands, SMEs and service firms: strategy, creative testing, conversion tracking and monthly reporting.",
     hero: {
       eyebrow: "Grow · Performance marketing",
       title: "Optimise for customers,",

@@ -13,9 +13,9 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Services — Websites, eCommerce, Automation, AI & Marketing",
+  title: "Websites, Automation, AI & Ads Services",
   description:
-    "Dev2Scale services: business websites, eCommerce stores, business process and WhatsApp automation, AI receptionists, and performance marketing — connected as one growth system.",
+    "Business websites, eCommerce stores, WhatsApp automation, AI receptionists and performance marketing, connected as one growth system for your business.",
   path: "/services",
 });
 

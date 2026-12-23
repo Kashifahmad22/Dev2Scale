@@ -32,6 +32,7 @@ function Screen({ shot, sizes, priority, className }: { shot: Shot; sizes: strin
       height={shot.height}
       sizes={sizes}
       priority={priority}
+      quality={65}
       className={cn("block h-auto w-full", className)}
     />
   );

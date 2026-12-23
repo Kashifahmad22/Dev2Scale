@@ -186,7 +186,7 @@ export const engagementTerms = {
  * client-reported — the client told us; not independently audited.
  * estimate        — a projection; never shown as a result.
  */
-export type Evidence = "verified" | "client-reported" | "estimate";
+export type Evidence = "verified" | "client-reported" | "team-reported" | "estimate";
 
 export interface CaseStudyMetric {
   value: string;
@@ -247,6 +247,7 @@ export const workItems: CaseStudy[] = [
 export const evidenceLabels: Record<Evidence, string> = {
   verified: "Verified",
   "client-reported": "Client-reported",
+  "team-reported": "Reported by Dev2Scale",
   estimate: "Estimate",
 };
 

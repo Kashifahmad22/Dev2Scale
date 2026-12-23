@@ -1,3 +1,4 @@
+import { founder } from "@/data/founder";
 import { siteConfig } from "@/config/site";
 import type { FaqItem } from "@/data/home";
 import { absoluteUrl } from "@/lib/seo";
@@ -24,6 +25,7 @@ export function organizationSchema() {
     email: contact.email || undefined,
     telephone: contact.phoneE164 || undefined,
     foundingDate: company.foundedYear,
+    founder: founder.name ? { "@type": "Person", name: founder.name, jobTitle: "Founder", url: absoluteUrl("/about") } : undefined,
     areaServed: company.areaServed.map((name) =>
       name === "Worldwide" ? { "@type": "Place", name } : { "@type": "Country", name },
     ),

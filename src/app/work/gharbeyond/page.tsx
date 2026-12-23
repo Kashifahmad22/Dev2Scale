@@ -25,7 +25,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Ghar Beyond — Travel Agency Website Case Study",
   description:
-    "How Dev2Scale designed and built gharbeyond.com for a travel agency in Begusarai: destinations and packages with prices, itinerary pages, and a trip planner that sends a complete enquiry to WhatsApp.",
+    "How we designed and built gharbeyond.com, a travel agency website in Begusarai with a trip planner that sends a complete enquiry to WhatsApp.",
   path: "/work/gharbeyond",
 });
 

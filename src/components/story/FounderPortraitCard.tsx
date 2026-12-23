@@ -19,14 +19,14 @@ export function FounderPortraitCard({ className }: { className?: string }) {
 
   return (
     <figure className={cn("overflow-hidden rounded-2xl border border-ink/10 bg-card shadow-soft", className)}>
-      <div className="relative aspect-[4/5] max-h-[26rem] w-full overflow-hidden bg-night">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-night">
         {portrait ? (
           <Image
             src={portrait}
             alt={name ? `${name}, ${role}` : role}
             fill
             sizes="(min-width: 1024px) 26rem, 90vw"
-            className="object-cover"
+            className="object-cover object-top"
           />
         ) : (
           <Blueprint />
@@ -59,12 +59,12 @@ export function FounderPortraitCard({ className }: { className?: string }) {
 
 /** One line on the homepage: portrait (or monogram), role, promise, and where to read more. */
 export function FounderSnapshot() {
-  const { name, role, portrait, statement } = founder;
+  const { name, role, avatar, statement } = founder;
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
       <div className="relative grid h-16 w-16 flex-none place-items-center overflow-hidden rounded-full border border-strong bg-card">
-        {portrait ? (
-          <Image src={portrait} alt={name ? `${name}, ${role}` : role} fill sizes="64px" className="object-cover" />
+        {avatar ? (
+          <Image src={avatar} alt={name ? `${name}, ${role}` : role} fill sizes="64px" className="object-cover" />
         ) : (
           <span aria-hidden className="font-display font-semibold tracking-[-0.03em] text-ink">
             {founderMonogram}

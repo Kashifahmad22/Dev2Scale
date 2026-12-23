@@ -14,7 +14,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Work & Case Studies",
   description:
-    "Dev2Scale’s real projects, shown with their evidence: the Ghar Beyond travel website, the PSH Sarees online store, Patna Fashion’s festive Meta campaign and AI call agent, and a clearly labelled AI receptionist prototype.",
+    "Real Dev2Scale projects, shown with their evidence: a travel website, a saree store, a festive Meta campaign, and a clearly labelled AI prototype.",
   path: "/work",
 });
 

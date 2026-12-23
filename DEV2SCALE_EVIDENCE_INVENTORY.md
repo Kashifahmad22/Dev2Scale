@@ -35,6 +35,14 @@ cover campaigns outside it. The site shows the figure as given ("approximately �
 verified. **Please confirm the spend figure and the campaign dates.** The site's previous wording,
 "₹2L+ in two days", was replaced with the brief's "during the campaign period".
 
+### Founder content brief, 23 Dec 2026
+
+- **Founder:** Kashif Ahmad, portrait and story supplied by the founder. Published on `/about` and the homepage.
+- **Campaign figures:** 138 calls, ₹14.11 per call and 80,000+ impressions. 138 × ₹14.11 ≈ ₹1,950, which fits the
+  ≈ ₹2,000 spend above. Published as "Reported by Dev2Scale"; still no Ads Manager export for the dates.
+- **"In 2 days":** not published. Nothing on file supports the window; the site keeps "during the campaign period".
+- **Testimonials (3):** drafts written by us, marked in the brief as not approved. Not published.
+
 ## Inventory
 
 | # | Asset | Project | Information extracted | Public use | Required treatment |

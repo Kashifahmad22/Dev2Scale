@@ -22,6 +22,8 @@ function isActive(pathname: string, href: string) {
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  /** Phones: the booking button joins the header once the page's own hero button has scrolled away. */
+  const [showBooking, setShowBooking] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesButton = useRef<HTMLButtonElement>(null);
@@ -31,7 +33,10 @@ export function Navbar() {
   const hoverTimer = useRef<ReturnType<typeof setTimeout>>();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      setShowBooking(window.scrollY > 320);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -108,7 +113,7 @@ export function Navbar() {
       >
         Skip to content
       </a>
-      <nav aria-label="Main" className="mx-auto flex h-[var(--header-height)] max-w-container items-center justify-between gap-6 px-5 sm:px-8 lg:px-10">
+      <nav aria-label="Main" className="mx-auto flex h-[var(--header-height)] max-w-container items-center justify-between gap-3 px-5 sm:px-8 lg:px-10">
         <Logo tone="inverse" />
 
         {/* Desktop */}
@@ -191,18 +196,29 @@ export function Navbar() {
           </Button>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          ref={mobileToggle}
-          type="button"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-menu"
-          className="-mr-2 flex h-11 w-11 items-center justify-center rounded text-white lg:hidden"
-        >
-          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        {/* Mobile booking + toggle */}
+        <div className="flex flex-none items-center gap-1.5 max-[359px]:gap-0 lg:hidden">
+          <Button
+            href={siteConfig.contact.calendly || primaryCta.href}
+            size="sm"
+            variant="ember"
+            arrow={false}
+            className={cn("h-11 transition-opacity max-[359px]:px-2.5", showBooking && !mobileOpen ? "opacity-100" : "invisible opacity-0")}
+          >
+            Book a call
+          </Button>
+          <button
+            ref={mobileToggle}
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded text-white"
+          >
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile sheet */}
