@@ -40,7 +40,6 @@ export default function AboutPage() {
     <main id="main">
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero
-        breadcrumbs={crumbs}
         eyebrow="About"
         title="We connect the parts of a business"
         accent="that usually work alone."

@@ -35,7 +35,6 @@ export default function WorkPage() {
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero
         compact
-        breadcrumbs={crumbs}
         eyebrow="Work"
         title="Real businesses, real work."
         accent="Shown with its evidence."

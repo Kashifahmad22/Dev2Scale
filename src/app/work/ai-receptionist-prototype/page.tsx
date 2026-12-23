@@ -2,7 +2,6 @@ import { Check, Wrench } from "lucide-react";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { CallReplay } from "@/components/sections/work/CallReplay";
 import { JourneyStrip } from "@/components/sections/work/JourneyStrip";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button, TextLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { StatusTag } from "@/components/ui/DeviceFrame";
@@ -41,11 +40,10 @@ export default function ReceptionistPrototypePage() {
     <main id="main">
       <JsonLd data={breadcrumbSchema(crumbs)} />
 
-      <section className="relative overflow-hidden bg-night pb-12 pt-[calc(var(--header-height)+2.5rem)] text-white lg:pb-16">
+      <section className="relative overflow-hidden bg-night pb-12 pt-[calc(var(--header-height)+2.5rem)] lg:pt-[calc(var(--header-height)+3.5rem)] text-white lg:pb-16">
         <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_70%_at_70%_30%,black,transparent_85%)]" />
         <Container className="relative">
-          <Breadcrumbs items={crumbs} />
-          <div className="mt-10 grid gap-10 sm:mt-14 lg:grid-cols-12 lg:items-end">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-3">
                 <StatusTag status="prototype" />

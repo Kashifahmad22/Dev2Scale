@@ -40,7 +40,6 @@ export default function SolutionsPage() {
       <PageHero
         wideAside
         aside={<EnquiryJourney />}
-        breadcrumbs={crumbs}
         eyebrow="Solutions"
         title="Problems we solve,"
         accent="and how the fix works."

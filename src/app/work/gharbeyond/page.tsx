@@ -49,7 +49,6 @@ export default function GharBeyondPage() {
     <main id="main">
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <CaseHero
-        crumbs={crumbs}
         summary={s}
         title="Ghar Beyond"
         accent="Browsing, turned into a planned enquiry."

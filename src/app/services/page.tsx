@@ -29,7 +29,6 @@ export default function ServicesPage() {
     <main id="main">
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero
-        breadcrumbs={crumbs}
         eyebrow="Services"
         title="Everything between a visitor and a customer,"
         accent="built and connected."

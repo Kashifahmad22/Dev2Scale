@@ -38,7 +38,6 @@ export default function ProcessPage() {
     <main id="main">
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero
-        breadcrumbs={crumbs}
         eyebrow="Process"
         title="Five steps from first call"
         accent="to a working system."

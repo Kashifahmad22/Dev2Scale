@@ -1,10 +1,8 @@
-import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/utils";
 
 interface PageHeroProps {
-  breadcrumbs?: Crumb[];
   eyebrow: string;
   title: string;
   accent?: string;
@@ -21,9 +19,8 @@ interface PageHeroProps {
   className?: string;
 }
 
-/** Inner-page hero: breadcrumbs, indexed eyebrow, display h1 and intro. */
+/** Inner-page hero: indexed eyebrow, display h1 and intro. */
 export function PageHero({
-  breadcrumbs,
   eyebrow,
   title,
   accent,
@@ -38,7 +35,7 @@ export function PageHero({
   return (
     <section
       className={cn(
-        "relative overflow-hidden pt-[calc(var(--header-height)+2rem)]",
+        "relative overflow-hidden pt-[calc(var(--header-height)+2.5rem)] lg:pt-[calc(var(--header-height)+3.5rem)]",
         compact ? "pb-10 lg:pb-14" : "pb-14 lg:pb-[4.5rem]",
         className,
       )}
@@ -46,8 +43,7 @@ export function PageHero({
       <div aria-hidden className="grid-paper-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_70%_at_70%_40%,black,transparent_85%)]" />
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(38%_60%_at_0%_100%,rgba(250,90,30,0.16),transparent_70%),radial-gradient(45%_60%_at_100%_0%,rgba(7,87,242,0.24),transparent_70%)]" />
       <Container className="relative">
-        {breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
-        <div className={cn(compact ? "mt-7" : "mt-8 sm:mt-10", aside ? "lg:grid lg:grid-cols-12 lg:items-center lg:gap-12" : null)}>
+        <div className={cn(aside ? "lg:grid lg:grid-cols-12 lg:items-center lg:gap-12" : null)}>
           <div className={cn(aside ? (wideAside ? "lg:col-span-6" : "lg:col-span-7") : "max-w-4xl")}>
             <Eyebrow>{eyebrow}</Eyebrow>
             <h1 className={cn("mt-6", compact ? "max-w-[24ch] text-display-md" : aside ? "text-display-lg" : "max-w-[18ch] text-display-xl", "text-ink")}>
