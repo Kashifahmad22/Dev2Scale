@@ -328,9 +328,9 @@
 }
 
 /*
- * System flow. Scroll draws the tangle, then the single line out of the mark.
- * After that light makes the trip on one 5s clock: in along every wire, a beat
- * in the mark, out along the one line to all four outcomes.
+ * System flow. Scroll tells it in order: the wires emerge one by one and plug
+ * into the framed mark, the frame lights, one line leaves and lights each
+ * outcome as it gets there. Then light makes the same trip on a 5s clock.
  */
 .flow-spark-in {
   stroke-dasharray: 9 300;
@@ -358,35 +358,131 @@
     animation: flow-node 5s ease-out infinite;
   }
   @supports (animation-timeline: view()) {
+    /*
+     * All in % of the section's trip through the screen (`cover`).
+     * Wire i draws from in + i * step for `in-run`; the line out draws from
+     * `out` for `out-run` at one speed, reaching an outcome at `--at` of it.
+     *
+     * Phones: the drawing runs down the page, so it draws as it scrolls past.
+     */
     .flow {
       view-timeline: --flow;
+      --in: 12%;
+      --in-step: 2.5%;
+      --in-run: 15%;
+      --out: 36%;
+      --out-run: 20%;
+    }
+    /* Wider and tall enough: hold the section still, centred under the header, while it draws. */
+    @media (min-width: 768px) and (min-height: 640px) {
+      .flow-runway {
+        view-timeline: --flow;
+      }
+      .flow-runway::after {
+        content: "";
+        display: block;
+        height: 36vh;
+      }
+      .flow-stage {
+        position: sticky;
+        top: calc(50vh - 9rem);
+      }
+      .flow {
+        view-timeline: none;
+        --in: 25%;
+        --in-step: 2%;
+        --in-run: 11%;
+        --out: 43%;
+        --out-run: 12%;
+      }
+    }
+    @media (min-width: 1024px) and (min-height: 640px) {
+      .flow-stage {
+        top: calc(50vh - 12.75rem);
+      }
     }
     .flow-in,
-    .flow-out {
-      stroke-dasharray: 100 100;
+    .flow-port,
+    .flow-power,
+    .flow-out,
+    .flow-arrive,
+    .flow-outcome,
+    .flow-late {
       animation: flow-draw linear both;
       animation-timeline: --flow;
-      animation-range: cover 6% cover 24%;
+    }
+    .flow-in {
+      --run: 100;
+      stroke-dasharray: 100;
+      animation-range: cover calc(var(--in) + var(--i) * var(--in-step))
+        cover calc(var(--in) + var(--i) * var(--in-step) + var(--in-run));
+    }
+    .flow-port {
+      animation-name: flow-dim;
+      animation-range: cover calc(var(--in) + var(--i) * var(--in-step) + var(--in-run) - 1%)
+        cover calc(var(--in) + var(--i) * var(--in-step) + var(--in-run));
+    }
+    .flow-power {
+      animation-name: flow-power;
+      animation-range: cover calc(var(--out) - 2%) cover calc(var(--out) + 1%);
     }
     .flow-out {
-      animation-range: cover 22% cover 38%;
+      stroke-dasharray: var(--run);
+      animation-range: cover var(--out) cover calc(var(--out) + var(--out-run));
     }
+    .flow-arrive,
     .flow-outcome {
-      animation: flow-outcome linear both;
-      animation-timeline: --flow;
-      animation-range: cover 28% cover 38%;
+      animation-name: flow-dim;
+      animation-range: cover calc(var(--out) + var(--at) * var(--out-run) - 1.5%)
+        cover calc(var(--out) + var(--at) * var(--out-run));
     }
+    .flow-late {
+      animation-name: flow-power;
+      animation-range: cover calc(var(--out) + var(--out-run) - 0.5%) cover calc(var(--out) + var(--out-run));
+    }
+
+    /* Hold the light until everything is connected, so its first trip starts at the tools. */
+    .flow-clock {
+      animation: flow-clock linear both;
+      animation-timeline: --flow;
+      animation-range: cover calc(var(--out) + var(--out-run)) cover 100%;
+    }
+    @container style(--flow-live: 0) {
+      .flow-spark-in,
+      .flow-spark-out,
+      .flow-mark,
+      .flow-node {
+        animation-name: none;
+      }
+    }
+  }
+}
+@keyframes flow-clock {
+  from {
+    --flow-live: 0;
+  }
+  0.1%,
+  99.9% {
+    --flow-live: 1;
+  }
+  to {
+    --flow-live: 0;
+  }
+}
+@keyframes flow-power {
+  from {
+    opacity: 0;
   }
 }
 @keyframes flow-draw {
   from {
-    stroke-dashoffset: 100;
+    stroke-dashoffset: var(--run);
   }
   to {
     stroke-dashoffset: 0;
   }
 }
-@keyframes flow-outcome {
+@keyframes flow-dim {
   from {
     opacity: 0.55; /* stays above AA contrast */
   }
@@ -413,7 +509,7 @@
   }
   80%,
   to {
-    stroke-dashoffset: var(--run);
+    stroke-dashoffset: calc(var(--run) * -1);
   }
 }
 @keyframes flow-node {

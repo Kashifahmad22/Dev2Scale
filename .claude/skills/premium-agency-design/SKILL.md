@@ -80,7 +80,7 @@ Defined in `src/app/globals.css`:
 | --- | --- | --- |
 | Poster type over the glass mark | Home hero | `home/Hero`, `home/HeroStage` |
 | Open list: struck-out problem, one line, large fix (no boxes) | Home | `home/BeforeAfter` |
-| Tangled wires → bare mark → one branching line (no boxes; phones get their own vertical route) | Home | `home/SystemFlow` |
+| Tangled wires → framed mark → one branching line (no boxes; phones get their own vertical route) | Home | `home/SystemFlow` |
 | Scroll-turned arc of numbered cards | Home process | `home/ArcDial` |
 | Split contact card | Home close | `home/ContactFinale` |
 | Product-visual hero (half width) | Service pages | `PageHero` + `services/ServiceHeroVisual` |

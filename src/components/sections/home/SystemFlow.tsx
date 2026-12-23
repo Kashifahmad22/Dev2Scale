@@ -8,56 +8,59 @@ interface Route {
   /** SVG units; the stage keeps this ratio, so labels placed in % stay on their lines. */
   width: number;
   height: number;
-  /** The mark, placed so the wires meet the tips of its chevrons. */
-  mark: { x: number; y: number; width: number };
-  /** Where each tool's wire starts, and its tangled way to the left tip. */
-  tools: { at: Spot; path: string }[];
-  /** The one line out of the right tip, once per outcome: shared trunk, then its own branch. */
+  /** The framed mark. Wires plug into its left edge; one line leaves its right edge. */
+  core: { x: number; y: number; width: number; height: number };
+  /** Where each tool's wire starts, its tangled way in, and the height it plugs in at. */
+  tools: { at: Spot; path: string; port: number }[];
+  /** The one line out, once per outcome: shared trunk, then its own branch. */
   outcomes: { at: Spot; path: string }[];
-  /** Path length of each outcome, in SVG units: light keeps one speed, so it leaves as one and splits at the branches. */
+  /** Path length of each outcome, in SVG units: line and light keep one speed, so they leave as one and split at the branches. */
   lengths: number[];
 }
 
 /** Seconds the light takes from the mark to the furthest outcome (`flow-spark-out`: 34% of 5s). */
 const SPARK_OUT = 1.7;
 
-/** Desktop: left to right. */
-const WIDE_ROWS = [30, 107, 183, 260];
+/** From `md`: left to right. */
+const WIDE_ROWS = [30, 120, 210, 300];
 const WIDE: Route = {
   width: 1000,
-  height: 290,
-  mark: { x: 422.6, y: 100.4, width: 150 },
+  height: 330,
+  core: { x: 404, y: 100, width: 192, height: 130 },
   tools: [
-    { at: [230, 30], path: "M230 30C385 30 318 232 372 218S398 145 425 145" },
-    { at: [300, 105], path: "M300 105C350 105 322 36 364 50S396 145 425 145" },
-    { at: [245, 180], path: "M245 180C330 180 308 76 356 88S396 145 425 145" },
-    { at: [315, 255], path: "M315 255C372 255 322 150 368 172S404 145 425 145" },
+    { at: [230, 30], port: 195, path: "M230 30C376 30 304 272 354 255S376 195 404 195" },
+    { at: [300, 118], port: 135, path: "M300 118C348 118 314 38 352 54S376 135 404 135" },
+    { at: [245, 206], port: 155, path: "M245 206C330 206 298 88 346 101S378 155 404 155" },
+    { at: [315, 294], port: 175, path: "M315 294C366 294 316 178 354 197S380 175 404 175" },
   ],
   outcomes: WIDE_ROWS.map((y) => {
-    const turn = y < 145 ? 14 : -14;
-    return { at: [690, y], path: `M570 145H636Q650 145 650 ${145 - turn}V${y + turn}Q650 ${y} 664 ${y}H690` };
+    const turn = y < 165 ? 14 : -14;
+    return { at: [690, y], path: `M596 165H636Q650 165 650 ${165 - turn}V${y + turn}Q650 ${y} 664 ${y}H690` };
   }),
-  lengths: [224, 147, 147, 224],
+  lengths: [218, 128, 128, 218],
 };
 
 /** Phones: down the page. Wires tumble through the left margin, then one line loops back under the mark. */
-const TALL_ROWS = [334, 378, 422, 466];
+const TALL_ROWS = [344, 388, 432, 476];
 const TALL: Route = {
   width: 350,
-  height: 484,
-  mark: { x: 115, y: 186.3, width: 120 },
+  height: 494,
+  core: { x: 100, y: 180, width: 150, height: 90 },
   tools: [
-    { at: [105, 18], path: "M105 18C10 18 70 92 34 122S36 222 117 222" },
-    { at: [150, 62], path: "M150 62C60 62 4 66 10 132S62 222 117 222" },
-    { at: [84, 106], path: "M84 106C24 106 72 146 52 176S84 222 117 222" },
-    { at: [96, 150], path: "M96 150C44 150 6 158 20 190S72 222 117 222" },
+    { at: [105, 18], port: 240, path: "M105 18C10 18 70 92 34 124S40 240 100 240" },
+    { at: [150, 62], port: 220, path: "M150 62C60 62 4 66 10 134S50 220 100 220" },
+    { at: [84, 106], port: 210, path: "M84 106C24 106 72 146 52 174S70 210 100 210" },
+    { at: [96, 150], port: 230, path: "M96 150C44 150 6 158 18 190S60 230 100 230" },
   ],
   outcomes: TALL_ROWS.map((y) => ({
     at: [38, y],
-    path: `M233 222H304Q330 222 330 248V262Q330 288 304 288H28Q12 288 12 304V${y - 12}Q12 ${y} 24 ${y}H38`,
+    path: `M250 225H304Q330 225 330 251V272Q330 298 304 298H28Q12 298 12 314V${y - 12}Q12 ${y} 24 ${y}H38`,
   })),
-  lengths: [523, 567, 611, 655],
+  lengths: [513, 557, 601, 645],
 };
+
+/** Share of the line drawn when it reaches outcome `i`. */
+const reach = ({ lengths }: Route, i: number) => (lengths[i] / Math.max(...lengths)).toFixed(3);
 
 /** Label position for both routes; `md` switches. */
 const place = (tall: Spot, wide: Spot) =>
@@ -72,15 +75,19 @@ const LABEL = "absolute left-[var(--tx)] top-[var(--ty)] -translate-y-1/2 whites
 
 /**
  * The heading as a drawing: tools sit unevenly and their wires tangle, the
- * mark pulls them in at one tip, and a single line leaves the other to reach
- * four outcomes in order. Scroll draws the lines, then light makes the trip
- * (`.flow` in globals.css). CSS only; complete and still with motion off.
+ * framed mark takes them in, and a single line leaves it to reach four outcomes
+ * in order. Scroll draws it in that order (`.flow` in globals.css), then light
+ * makes the trip. CSS only; complete and still with motion off.
+ *
+ * `--i` staggers the wires; `--at` lights each outcome as the line gets there.
  */
 export function SystemFlow() {
   return (
-    <div className="flow relative mx-auto aspect-[350/484] w-full max-w-[28rem] md:aspect-[1000/290] md:max-w-none">
-      <Lines route={TALL} id="tall" className="md:hidden" />
-      <Lines route={WIDE} id="wide" className="hidden md:block" />
+    <div className="flow relative mx-auto aspect-[350/494] w-full max-w-[28rem] md:aspect-[1000/330] md:max-w-none">
+      <div className="flow-clock">
+        <Lines route={TALL} id="tall" className="md:hidden" />
+        <Lines route={WIDE} id="wide" className="hidden md:block" />
+      </div>
 
       <h3 className="sr-only">What you have now</h3>
       <ul>
@@ -100,8 +107,8 @@ export function SystemFlow() {
         {systemFlow.outputs.map((label, i) => (
           <li
             key={label}
-            style={place(TALL.outcomes[i].at, WIDE.outcomes[i].at)}
-            className={cn(LABEL, "flow-outcome text-[1.375rem] font-semibold tracking-[-0.025em] text-ink md:left-[var(--wx)] md:pl-3 md:text-[1.1875rem] lg:pl-4 lg:text-2xl xl:text-[1.6875rem]")}
+            style={{ ...place(TALL.outcomes[i].at, WIDE.outcomes[i].at), "--ta": reach(TALL, i), "--wa": reach(WIDE, i) } as React.CSSProperties}
+            className={cn(LABEL, "flow-outcome [--at:var(--ta)] text-[1.375rem] font-semibold tracking-[-0.025em] text-ink md:left-[var(--wx)] md:[--at:var(--wa)] md:pl-3 md:text-[1.1875rem] lg:pl-4 lg:text-2xl xl:text-[1.6875rem]")}
           >
             {label}
           </li>
@@ -112,36 +119,74 @@ export function SystemFlow() {
 }
 
 function Lines({ route, id, className }: { route: Route; id: string; className?: string }) {
-  const { width, height, mark, tools, outcomes, lengths } = route;
+  const { width, height, core, tools, outcomes, lengths } = route;
   const longest = Math.max(...lengths);
+  const right = core.x + core.width;
   const [ember, blue] = [`flow-ember-${id}`, `flow-blue-${id}`];
   return (
     <div aria-hidden className={cn("absolute inset-0", className)}>
-      <svg viewBox={`0 0 ${width} ${height}`} fill="none" className="h-full w-full overflow-visible">
+      <div
+        className="absolute rounded-2xl bg-line p-px"
+        style={{
+          left: `${(core.x / width) * 100}%`,
+          top: `${(core.y / height) * 100}%`,
+          width: `${(core.width / width) * 100}%`,
+          height: `${(core.height / height) * 100}%`,
+        }}
+      >
+        <span className="flow-power absolute inset-0 rounded-2xl bg-gradient-to-r from-brand-orange via-white/15 to-brand-sky" />
+        <div className="relative flex h-full items-center justify-center rounded-[5px] bg-card">
+          <div className="flow-mark w-[60%] flex-none">
+            <LogoMark className="h-auto w-full" />
+          </div>
+        </div>
+      </div>
+
+      <svg viewBox={`0 0 ${width} ${height}`} fill="none" className="absolute inset-0 h-full w-full overflow-visible">
         <defs>
-          <linearGradient id={ember} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={mark.x} y2={mark.y}>
+          <linearGradient id={ember} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={core.x} y2={core.y}>
             <stop offset="0.3" stopColor="#FFA81F" />
             <stop offset="1" stopColor="#FA5A1E" />
           </linearGradient>
-          <linearGradient id={blue} gradientUnits="userSpaceOnUse" x1={mark.x + mark.width} y1="0" x2={mark.x + mark.width * 1.6} y2={height}>
+          <linearGradient id={blue} gradientUnits="userSpaceOnUse" x1={right} y1="0" x2={right + core.width * 0.6} y2={height}>
             <stop offset="0" stopColor="#0757F2" />
             <stop offset="0.6" stopColor="#1C93FF" />
           </linearGradient>
         </defs>
 
-        {tools.map(({ at, path }, i) => (
-          <g key={path} stroke={`url(#${ember})`}>
-            <path d={path} pathLength={100} strokeWidth={1.5} strokeOpacity={0.6} className="flow-in" />
-            <path d={path} pathLength={100} strokeWidth={3} style={{ animationDelay: `${[0, 0.3, 0.12, 0.42][i]}s` }} className="flow-spark-in" />
-            <circle cx={at[0]} cy={at[1]} r={3.5} fill="#FA5A1E" stroke="none" />
+        {tools.map(({ at, path, port }, i) => (
+          <g key={path} style={{ "--i": i } as React.CSSProperties}>
+            <path d={path} pathLength={100} strokeWidth={1.75} strokeOpacity={0.75} stroke={`url(#${ember})`} className="flow-in" />
+            <circle cx={at[0]} cy={at[1]} r={3.5} fill="#FA5A1E" />
+            <rect x={core.x - 2} y={port - 3} width={4} height={6} fill="#FA5A1E" className="flow-port" />
           </g>
         ))}
-        {outcomes.map(({ path }) => (
-          <path key={path} d={path} pathLength={100} strokeWidth={2} stroke={`url(#${blue})`} className="flow-out" />
-        ))}
+        <g style={{ "--run": longest } as React.CSSProperties}>
+          {outcomes.map(({ path }) => (
+            <path key={path} d={path} strokeWidth={2} stroke={`url(#${blue})`} className="flow-out" />
+          ))}
+        </g>
+        <rect x={right - 2} y={core.y + core.height / 2 - 4} width={4} height={8} fill="#1C93FF" className="flow-power" />
+
+        {/* Light: starts once the lines are drawn. */}
+        <g className="flow-late">
+          {tools.map(({ path }, i) => (
+            <path
+              key={path}
+              d={path}
+              pathLength={100}
+              strokeWidth={3}
+              stroke={`url(#${ember})`}
+              style={{ animationDelay: `${[0, 0.3, 0.12, 0.42][i]}s` }}
+              className="flow-spark-in"
+            />
+          ))}
+          {outcomes.map(({ path }) => (
+            <path key={path} d={path} strokeWidth={3.5} stroke="#CFE6FF" style={{ "--run": longest } as React.CSSProperties} className="flow-spark-out" />
+          ))}
+        </g>
         {outcomes.map(({ at, path }, i) => (
-          <g key={path}>
-            <path d={path} strokeWidth={3.5} stroke="#CFE6FF" style={{ "--run": -longest } as React.CSSProperties} className="flow-spark-out" />
+          <g key={path} style={{ "--at": reach(route, i) } as React.CSSProperties} className="flow-arrive">
             <rect
               x={at[0] - 3.5}
               y={at[1] - 3.5}
@@ -154,12 +199,6 @@ function Lines({ route, id, className }: { route: Route; id: string; className?:
           </g>
         ))}
       </svg>
-      <div
-        className="flow-mark absolute"
-        style={{ left: `${(mark.x / width) * 100}%`, top: `${(mark.y / height) * 100}%`, width: `${(mark.width / width) * 100}%` }}
-      >
-        <LogoMark className="h-auto w-full" />
-      </div>
     </div>
   );
 }
