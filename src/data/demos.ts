@@ -1,12 +1,12 @@
 /**
- * Interactive demonstration scripts. All businesses, people and numbers here
- * are fictional and the demos run entirely in the browser — nothing is sent
+ * Interactive demonstration scripts (the voice agent's recorded call is in
+ * voice-demo.ts). All businesses, people and numbers here are fictional and the demos run entirely in the browser — nothing is sent
  * anywhere. Every demo surface must show DEMO_LABEL.
  */
 
 export const DEMO_LABEL = "Demonstration · fictional business, illustrative data";
 
-export type DemoId = "receptionist" | "whatsapp" | "follow-up" | "crm";
+export type DemoId = "voice-agent" | "whatsapp" | "follow-up" | "crm";
 
 export interface DemoMeta {
   id: DemoId;
@@ -22,11 +22,11 @@ export const OPEN_DEMO_EVENT = "dev2scale:open-demo";
 
 export const demoMeta: DemoMeta[] = [
   {
-    id: "receptionist",
-    tab: "AI receptionist",
-    title: "An after-hours call, answered and booked.",
+    id: "voice-agent",
+    tab: "AI voice agent",
+    title: "A property enquiry, called back by AI.",
     summary:
-      "A caller rings a clinic at 8:40pm. The AI receptionist answers, understands the request, checks a slot and books it — then sends the team a summary.",
+      "Listen to a recorded Hindi call. The agent asks what the buyer needs, notes budget and timeline, and agrees a visit time for the sales team.",
     serviceHref: "/services/ai-systems",
     serviceLabel: "AI Systems",
   },
@@ -58,42 +58,6 @@ export const demoMeta: DemoMeta[] = [
     serviceLabel: "Automation",
   },
 ];
-
-/* ---------------------------- AI receptionist ----------------------------- */
-
-export interface CallLine {
-  speaker: "caller" | "agent" | "system";
-  text: string;
-  /** Field captured at this point in the call. */
-  capture?: { field: string; value: string };
-}
-
-export const receptionistScript = {
-  business: "Lakeside Dental Care (fictional)",
-  time: "8:40 pm · after hours",
-  lines: [
-    { speaker: "agent", text: "Good evening, Lakeside Dental Care. This is the clinic’s virtual assistant — how can I help?" },
-    { speaker: "caller", text: "Hi, I’ve had a toothache since yesterday. Can I see someone tomorrow?" },
-    {
-      speaker: "agent",
-      text: "I’m sorry to hear that. I can book you with the dentist tomorrow. May I have your name?",
-      capture: { field: "Reason", value: "Toothache · 1 day" },
-    },
-    { speaker: "caller", text: "Riya Mehta.", capture: { field: "Name", value: "Riya Mehta" } },
-    {
-      speaker: "agent",
-      text: "Thank you, Riya. Tomorrow I have 10:30 am or 4:15 pm. Which suits you?",
-    },
-    { speaker: "caller", text: "10:30 works.", capture: { field: "Slot", value: "Tomorrow · 10:30 am" } },
-    {
-      speaker: "agent",
-      text: "Booked for 10:30 am tomorrow. I’ll send the confirmation and directions to this number on WhatsApp. Anything else?",
-      capture: { field: "Status", value: "Booked" },
-    },
-    { speaker: "caller", text: "No, that’s all. Thanks!" },
-    { speaker: "system", text: "Booking added to calendar · WhatsApp confirmation sent · Front desk notified with call summary" },
-  ] satisfies CallLine[],
-};
 
 /* ------------------------- WhatsApp qualification ------------------------- */
 

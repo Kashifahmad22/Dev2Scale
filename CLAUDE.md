@@ -54,7 +54,7 @@ src/components/
                     JsonLd, Logo, DeviceFrame (single-frame
                     screenshots: ScreenPair, ShotRow, CardMedia, StatusTag), TranscriptLine …
   sections/         home/*, demos/*, work/* (CaseStudy, CaseNav, ScreenGallery, ShotTabs,
-                    WorkGrid, CallReplay, JourneyStrip), ContactForm, FAQSection,
+                    WorkGrid, JourneyStrip), ContactForm, FAQSection,
                     FinalCTA, EngagementModels, OwnershipTable, ServicePage …
   story/            SystemDiagramSlot, DualLensShowcase, VideoWalkthroughFrame,
                     VerifiedQuoteSlot, ClientLogoStripSlot, BeforeAfterCompare,
@@ -62,12 +62,14 @@ src/components/
   motion/           ScrollProgress, ScrollDriver (see motion-system skill)
   visuals/          MarkPoster + MarkScene (the logo as lit glass: SVG and Three.js) and product
                     illustrations with fictional businesses: EnquiryJourney, WebsiteMock,
-                    StoreMock, WorkflowCanvas, CallConsole, CampaignBoard
+                    StoreMock, WorkflowCanvas, CampaignBoard
 src/data/           agency.ts (engagement models, work, process, terms), home.ts,
                     founder.ts (portrait + bio), systems.ts (diagrams), media.ts
                     (Loom links, client logos, before/after), ownership.ts,
                     services.ts, demos.ts, work.ts (portfolio + case studies),
                     testimonials.ts (permission-gated) — typed data, no JSX
+                    voice-demo.ts (the voice agent films, transcript and captured details)
+public/videos/      self-hosted films, versioned names (-v1), cached for a year; play on click only
 src/config/site.ts  identity, contact channels, nav, footer
 src/lib/            seo.ts, schema.ts, contact.ts, utils.ts
 ```

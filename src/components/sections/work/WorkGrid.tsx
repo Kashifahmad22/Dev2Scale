@@ -17,6 +17,9 @@ export function WorkGrid({ cards }: { cards: WorkCard[] }) {
   const [filter, setFilter] = useState<Filter>("All");
   const shown = cards.filter((c) => filter === "All" || c.filters.includes(filter));
 
+  // Text-only cards take a full row, so they never stretch beside a tall one.
+  const withShots = shown.filter((c) => c.shots);
+
   return (
     <div>
       <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
@@ -44,7 +47,7 @@ export function WorkGrid({ cards }: { cards: WorkCard[] }) {
 
       <ul className="mt-6 grid gap-5 lg:grid-cols-2 lg:gap-6">
         {shown.map((c) => (
-          <Card key={c.project.slug} card={c} wide={shown.length % 2 === 1 && c === shown[0] && shown.length > 1} />
+          <Card key={c.project.slug} card={c} wide={shown.length > 1 && (!c.shots || (withShots.length % 2 === 1 && c === withShots[0]))} />
         ))}
       </ul>
     </div>
@@ -59,7 +62,8 @@ function Card({ card, wide }: { card: WorkCard; wide: boolean }) {
       className={cn(
         "group relative flex flex-col overflow-hidden rounded border bg-card transition-colors duration-200 hover:border-ink/40",
         prototype ? "border-dashed border-ink/35" : "border-line",
-        wide && shots && "lg:col-span-2 lg:flex-row",
+        wide && "lg:col-span-2",
+        wide && shots && "lg:flex-row",
       )}
     >
       {shots ? (

@@ -6,14 +6,14 @@ import { DualLensShowcase } from "@/components/story/DualLensShowcase";
 import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
 import { demoMeta, OPEN_DEMO_EVENT, type DemoId } from "@/data/demos";
 import { TextLink } from "@/components/ui/Button";
-import { ReceptionistDemo } from "@/components/sections/demos/ReceptionistDemo";
+import { VoiceAgentDemo } from "@/components/sections/demos/VoiceAgentDemo";
 import { WhatsAppDemo } from "@/components/sections/demos/WhatsAppDemo";
 import { FollowUpDemo } from "@/components/sections/demos/FollowUpDemo";
 import { CrmDemo } from "@/components/sections/demos/CrmDemo";
 import { cn } from "@/lib/utils";
 
 const WIDGETS: Record<DemoId, React.ComponentType> = {
-  receptionist: ReceptionistDemo,
+  "voice-agent": VoiceAgentDemo,
   whatsapp: WhatsAppDemo,
   "follow-up": FollowUpDemo,
   crm: CrmDemo,
@@ -38,7 +38,9 @@ export function InteractiveDemos({
   const Widget = WIDGETS[meta.id];
 
   useEffect(() => {
-    const wanted = demoMeta.find((d) => d.id === new URLSearchParams(window.location.search).get("demo"));
+    const asked = new URLSearchParams(window.location.search).get("demo");
+    // Older links still say "receptionist".
+    const wanted = demoMeta.find((d) => d.id === (asked === "receptionist" ? "voice-agent" : asked));
     if (wanted && (!ids || ids.includes(wanted.id))) setActive(wanted.id);
     const onOpen = (e: Event) => setActive((e as CustomEvent<DemoId>).detail);
     window.addEventListener(OPEN_DEMO_EVENT, onOpen);

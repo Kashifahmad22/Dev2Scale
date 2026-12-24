@@ -529,137 +529,27 @@ export const callAgent = {
 };
 
 /* -------------------------------------------------------------------------- */
-/* AI receptionist — clinic workflow prototype                                */
+/* AI voice agent for real estate — recorded demo call                        */
 /* -------------------------------------------------------------------------- */
 
-export type Speaker = "caller" | "agent";
-
-export interface CallLine {
-  speaker: Speaker;
-  text: string;
-}
-
-export interface CallMoment {
-  id: string;
-  step: string;
-  title: string;
-  insight: string;
-  lines: CallLine[];
-  /** Fields that become known at this moment. */
-  captured: { label: string; value: string; confirmed?: boolean }[];
-}
-
-/**
- * Lines are quoted from a recorded test call with a template assistant for a
- * fictional clinic ("Wellness Partners", primary care). Trimmed for length;
- * the caller's real name, date of birth and number are replaced with
- * placeholders. No line is invented.
- */
-export const receptionist = {
+/** The films, transcript and captured details are in data/voice-demo.ts. */
+export const voiceAgent = {
   summary: {
-    slug: "ai-receptionist-prototype",
-    href: "/work/ai-receptionist-prototype",
-    client: "Clinic front desk",
-    category: "AI receptionist",
+    slug: "real-estate-voice-agent",
+    href: "/work/real-estate-voice-agent",
+    client: "Real estate voice agent",
+    category: "AI voice agent",
     status: "prototype",
-    headline: "What an AI receptionist does with one phone call — moment by moment.",
-    dek: "A workflow demonstration built from a recorded test call, plus the configuration we wrote for a dental practice. Not a client deployment.",
+    headline: "A property enquiry, called back and qualified by AI. In Hindi.",
+    dek: "Priya, our AI calling agent, phones someone who enquired about a home. She finds out what they want, their budget and when they can visit, so your sales team starts with a lead that’s ready to talk.",
     touchpoints: ["Enquire", "Reply", "Record", "Follow up"],
-    capabilities: ["Voice agent design", "Conversation design", "Data capture", "Escalation rules"],
+    capabilities: ["Voice agent design", "Conversation design", "Lead qualification", "Hindi calls"],
     ctaHref: "/contact?need=ai-systems",
   } satisfies ProjectSummary,
-  source:
-    "Built from a recorded test call with a template voice assistant for a fictional clinic, run on Vapi. Lines are quoted from the transcript and trimmed; the caller’s personal details are replaced with placeholders. This was a test: no real appointment or reminder was created.",
-  moments: [
-    {
-      id: "intent",
-      step: "01 · Understands",
-      title: "It works out what the caller needs",
-      insight: "The caller is vague. The assistant offers concrete options instead of making them guess the right words.",
-      lines: [
-        { speaker: "agent", text: "Thank you for calling Wellness Partners. This is Riley, your scheduling assistant. May I help you today?" },
-        { speaker: "caller", text: "I wanted to book an appointment for myself." },
-        { speaker: "agent", text: "I’d be happy to help you with scheduling. … What type of appointment are you looking to schedule today? For example, is this for a primary care visit? A specialist consultation, diagnostic testing, or something else?" },
-        { speaker: "caller", text: "It’s just a primary care visit." },
-      ],
-      captured: [{ label: "Reason for call", value: "Book an appointment — primary care visit" }],
-    },
-    {
-      id: "urgency",
-      step: "02 · Adapts",
-      title: "It picks up urgency and new-patient status",
-      insight: "“I’m in a hurry” changes the goal to the first available slot — and it checks whether this is a first visit, which changes what happens next.",
-      lines: [
-        { speaker: "caller", text: "Actually, I’m in a hurry. So I would like to have the first available appointment." },
-        { speaker: "agent", text: "Understood. You’d like the first available primary care appointment? Have you visited our clinic before? Or will this be your first appointment with us?" },
-        { speaker: "caller", text: "This is the first appointment." },
-      ],
-      captured: [
-        { label: "Preference", value: "First available slot" },
-        { label: "Patient", value: "New patient" },
-      ],
-    },
-    {
-      id: "capture",
-      step: "03 · Captures",
-      title: "It collects details — and reads them back",
-      insight: "Names and numbers are easy to mishear on a call. Reading them back before moving on is what makes the record usable.",
-      lines: [
-        { speaker: "agent", text: "I’ll need to collect some basic information to get you set up. Could I have your full name, date of birth, and a phone number where we can reach you?" },
-        { speaker: "caller", text: "[name], [date of birth], [phone number]." },
-        { speaker: "agent", text: "Just to confirm, your full name is [name], your date of birth is [date of birth], and your phone number is [phone number]. Is that all correct?" },
-        { speaker: "caller", text: "Yeah." },
-      ],
-      captured: [
-        { label: "Name", value: "Captured", confirmed: true },
-        { label: "Date of birth", value: "Captured", confirmed: true },
-        { label: "Phone", value: "Captured", confirmed: true },
-      ],
-    },
-    {
-      id: "next",
-      step: "04 · Moves forward",
-      title: "It ends with a next step, not a dead end",
-      insight: "Two concrete options, one choice, clear instructions for a first visit — and the caller asks for a reminder call, which becomes a follow-up task.",
-      lines: [
-        { speaker: "agent", text: "I see we have an opening on Thursday, June thirteenth at 10 AM. Or Friday, June fourteenth at 9:30 AM. Would either of those times work for you?" },
-        { speaker: "caller", text: "Could go for Friday." },
-        { speaker: "agent", text: "Since this is your first visit, please arrive 20 minutes early to complete new patient forms. Be sure to bring your insurance card, a photo ID, and a list of any current medication." },
-        { speaker: "caller", text: "Just give me a reminder call before the meeting." },
-      ],
-      captured: [
-        { label: "Chosen slot", value: "Friday, 9:30 AM" },
-        { label: "Follow-up", value: "Reminder call requested" },
-      ],
-    },
-  ] satisfies CallMoment[],
-  /** What the record looks like at the end — and what a real build does next. */
-  nextActions: [
-    { label: "Appointment request ready for the front desk to confirm", detail: "Or booked directly, if the assistant is connected to the practice calendar." },
-    { label: "Reminder call scheduled before the visit", detail: "The caller asked for it; a real build turns that into a follow-up task." },
-    { label: "Call summary saved", detail: "Reason, patient type, contact details and chosen slot — in the sheet, CRM or WhatsApp the team already uses." },
-  ],
-  lessons: {
-    worked: [
-      "Turned a vague request into a specific appointment type by offering options.",
-      "Read every detail back before relying on it.",
-      "Ended with a choice of two slots and clear first-visit instructions.",
-    ],
-    fixed: [
-      "It asked for name, date of birth and phone in one breath. Our dental configuration asks one question at a time.",
-      "It repeated a question after a one-word answer. Short spoken turns and a clear script order prevent that.",
-      "It said “reserved” in a test with no live calendar. In a client build it either books for real or says the team will confirm.",
-    ],
-  },
-  /** From the receptionist configuration Dev2Scale wrote for a dental practice. */
-  dentalRules: [
-    { title: "One question at a time", body: "Short spoken turns — one or two sentences — then stop and listen." },
-    { title: "Spell it back", body: "Names letter by letter, phone numbers digit by digit, emails character by character. Corrections are repeated once more." },
-    { title: "Summarise before booking", body: "Name, phone, email, date, time and reason, confirmed in one final summary." },
-    { title: "Emergencies first", body: "Life-threatening symptoms → call emergency services now. Toothache, broken tooth or abscess → the earliest emergency appointment." },
-    { title: "Never diagnose", body: "No diagnoses, no medication advice, no promised outcomes — “the best next step is having the dentist take a look.”" },
-    { title: "Hand over when unsure", body: "Insurance is never guaranteed, and anything the assistant can’t answer accurately goes to the office team." },
-  ],
+  shots: [
+    { src: "/images/work/voice-agent/reel-poster.webp", alt: "Demo film: the buyer gives a budget of 80 to 85 lakh while the agent lists the details below", width: 720, height: 1280 },
+    { src: "/images/work/voice-agent/call-poster.webp", alt: "Live Hindi transcript of the same call between the AI agent and a buyer", width: 720, height: 1280 },
+  ] satisfies Shot[],
 };
 
 /* -------------------------------------------------------------------------- */
@@ -707,15 +597,16 @@ export const workCards: WorkCard[] = [
     link: "Read the case study",
   },
   {
+    project: voiceAgent.summary,
+    filters: ["Automation & AI"],
+    shots: voiceAgent.shots,
+    note: "Our own recorded demo call. No client results are claimed.",
+    link: "Watch the call",
+  },
+  {
     project: callAgent.summary,
     filters: ["Automation & AI"],
     note: callAgent.pendingNote,
     link: "Where the calls come from",
-  },
-  {
-    project: receptionist.summary,
-    filters: ["Automation & AI"],
-    note: "Not a client deployment. No results are claimed.",
-    link: "Step through the call",
   },
 ];

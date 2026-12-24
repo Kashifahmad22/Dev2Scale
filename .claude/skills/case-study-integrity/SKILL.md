@@ -67,11 +67,13 @@ Source of truth: `src/data/work.ts`, traced in `DEV2SCALE_EVIDENCE_INVENTORY.md`
   and `status` stays `null`.
 - Do not describe what it does.
 
-**AI receptionist — prototype**
-- A Vapi template test call for a fictional clinic, plus our dental configuration
-  rules.
-- Always tag it "Prototype · demonstration". Never imply that a booking or a client
-  deployment happened.
+**Real estate voice agent — demo call (`/work/real-estate-voice-agent`)**
+- Our own recorded Hindi test call on Vapi (24 Dec 2026), as an edited film and a
+  cropped full recording. The answers are sample answers.
+- Always tag it as a demo. Never say real estate agents or builders use it, and
+  never name the business heard in the original recording.
+- Never publish the uncropped recording: it shows account details, browser tabs
+  and the agent's private instructions.
 
 **Testimonials:** none approved. The 23 Dec 2026 brief holds drafts we wrote for three owners; they are not
 quotes and must not be published until each owner approves the wording. `src/data/testimonials.ts` is empty, and

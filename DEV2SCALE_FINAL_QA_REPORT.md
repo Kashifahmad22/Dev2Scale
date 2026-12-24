@@ -6,6 +6,12 @@ Related documents: [DEV2SCALE_WEBSITE_AUDIT.md](DEV2SCALE_WEBSITE_AUDIT.md) (the
 starting state) and [DEV2SCALE_IMPLEMENTATION_PLAN.md](DEV2SCALE_IMPLEMENTATION_PLAN.md)
 (decisions).
 
+## Update, 24 December 2026: recorded voice agent demo
+
+The scripted dental call and the clinic prototype page were replaced by a recorded Hindi demo call for real
+estate, on the homepage, `/solutions`, `/services/ai-systems`, `/work` and the new `/work/real-estate-voice-agent`
+(the old address redirects there). Films are self-hosted and load only on play. No client use or results are claimed.
+
 ## 1. Summary
 
 The site has been rebuilt from a single-offer WhatsApp-automation landing page

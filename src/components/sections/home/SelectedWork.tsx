@@ -4,7 +4,7 @@ import { TextLink } from "@/components/ui/Button";
 import { CardMedia, StatusTag } from "@/components/ui/DeviceFrame";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { gharbeyond, patnaFashion, receptionist, type ProjectSummary, type Shot } from "@/data/work";
+import { gharbeyond, patnaFashion, voiceAgent, type ProjectSummary, type Shot } from "@/data/work";
 
 /**
  * Two real projects: one line on the outcome, one line of caveat. The full
@@ -38,8 +38,8 @@ export function SelectedWork() {
         />
       </div>
 
-      <TextLink href={receptionist.summary.href} className="mt-3 min-h-11 text-support lg:mt-4">
-        See our AI receptionist prototype take a call
+      <TextLink href={voiceAgent.summary.href} className="mt-3 min-h-11 text-support lg:mt-4">
+        See our AI voice agent for real estate
       </TextLink>
     </Section>
   );

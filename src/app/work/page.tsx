@@ -14,7 +14,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Work & Case Studies",
   description:
-    "Real Dev2Scale projects, shown with their evidence: a travel website, a saree store, a festive Meta campaign, and a clearly labelled AI prototype.",
+    "Real Dev2Scale projects, shown with their evidence: a travel website, a saree store, a festive Meta campaign, and an AI voice agent demo.",
   path: "/work",
 });
 
@@ -38,7 +38,7 @@ export default function WorkPage() {
         eyebrow="Work"
         title="Real businesses, real work."
         accent="Shown with its evidence."
-        intro="A travel agency’s website, a saree store and the festive campaign we ran for its owner’s menswear showroom, the calls that campaign produced, and a prototype we’re open about being a prototype. Each one closes a different gap in the same customer journey."
+        intro="A travel agency’s website, a saree store and the festive campaign we ran for its owner’s menswear showroom, the calls that campaign produced, and an AI voice agent you can listen to. Each one closes a different gap in the same customer journey."
       />
 
       <Section spacing="compact" id="projects">

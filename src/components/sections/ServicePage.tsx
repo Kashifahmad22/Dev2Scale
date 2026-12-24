@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { InteractiveDemos } from "@/components/sections/demos/InteractiveDemos";
+import { VoiceAgentDemo } from "@/components/sections/demos/VoiceAgentDemo";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { SystemDiagramSlot } from "@/components/story/SystemDiagramSlot";
@@ -137,7 +138,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
               {primaryCta.label}
             </Button>
             <Button href={isDemo ? "#demo" : "#scope"} size="lg" variant="outline-inverse">
-              {isDemo ? "Try the demo" : "See what’s included"}
+              {s.feature === "demo-voice" ? "See the full call" : isDemo ? "Try the demo" : "See what’s included"}
             </Button>
           </>
         }
@@ -243,19 +244,23 @@ function Feature({ service, index }: { service: ServiceContent; index: string })
         </Section>
       );
 
-    case "demo-receptionist":
+    case "demo-voice":
       return (
         <Section spacing="compact" id="demo">
           <SectionHeading size="compact"
             index={index}
             eyebrow="Demonstration"
-            title="Hear how an AI agent"
-            accent="handles the conversation."
-            description="Step through an after-hours call, or play the customer in a WhatsApp qualification flow. Fictional businesses; runs in your browser."
+            title="One call, uncut,"
+            accent="from hello to visit time."
+            description="Our AI agent phones a property enquiry in Hindi. Watch the live transcript as it asks, listens and notes the answers."
           />
-          <InteractiveDemos ids={["receptionist", "whatsapp"]} />
+          <VoiceAgentDemo start="call" />
+          <div className="mt-12 border-t border-line pt-10">
+            <p className="label mb-6 text-ink-muted">Then WhatsApp takes over</p>
+            <InteractiveDemos ids={["whatsapp"]} />
+          </div>
           {service.assurances ? <Assurances items={service.assurances} /> : null}
-          <TechnicalDiagram diagram={demoSystems.receptionist} />
+          <TechnicalDiagram diagram={demoSystems["voice-agent"]} />
           <div className="mt-10 grid gap-8 border-t border-line-dark pt-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="label text-white/70">Recorded walkthrough</p>

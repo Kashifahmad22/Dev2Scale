@@ -94,6 +94,7 @@ export const footerContent = {
         { label: "eCommerce", href: "/services/ecommerce" },
         { label: "Automation", href: "/services/automation" },
         { label: "AI Systems", href: "/services/ai-systems" },
+        { label: "AI Voice Agent Demo", href: "/work/real-estate-voice-agent" },
         { label: "Performance Marketing", href: "/services/performance-marketing" },
       ],
     },

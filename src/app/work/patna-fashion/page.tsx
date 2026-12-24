@@ -16,7 +16,7 @@ import { EvidenceShot, FRAME, ShotRow } from "@/components/ui/DeviceFrame";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { evidenceLabels } from "@/data/agency";
 import { callsSystem } from "@/data/systems";
-import { callAgent, patnaFashion as pf, pshStore, receptionist } from "@/data/work";
+import { callAgent, patnaFashion as pf, pshStore, voiceAgent } from "@/data/work";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -158,10 +158,10 @@ export default function PatnaFashionPage() {
           <SystemDiagramSlot diagram={callsSystem} className="mt-5" />
           <p className="mt-3 text-sm text-ink-muted">A general pattern for handling ad calls, not a description of the Patna Fashion agent.</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Button href={receptionist.summary.href} variant="secondary">
-              Watch the call workflow
+            <Button href={voiceAgent.summary.href} variant="secondary">
+              Watch our voice agent demo
             </Button>
-            <p className="text-sm text-ink-muted">A labelled prototype, not the Patna Fashion agent.</p>
+            <p className="text-sm text-ink-muted">A separate demo call, not the Patna Fashion agent.</p>
           </div>
         </Chapter>
 

@@ -16,9 +16,9 @@ import { buildMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const metadata = buildMetadata({
-  title: "AI Receptionist & WhatsApp Automation Demos",
+  title: "AI Voice Agent & WhatsApp Automation Demos",
   description:
-    "Try working demos of what we build: an AI receptionist, WhatsApp lead qualification, automated follow-up and website enquiries that reach your CRM.",
+    "Try working demos of what we build: an AI voice agent, WhatsApp lead qualification, automated follow-up and website enquiries that reach your CRM.",
   path: "/solutions",
 });
 
@@ -43,7 +43,7 @@ export default function SolutionsPage() {
         eyebrow="Solutions"
         title="Problems we solve,"
         accent="and how the fix works."
-        intro="Start from the problem you recognise, then try a working demonstration of the system we’d build. Built for brands and teams whose enquiries are outgrowing their inbox. Every demo uses a fictional business and runs in your browser."
+        intro="Start from the problem you recognise, then try a working demonstration of the system we’d build. Built for brands and teams whose enquiries are outgrowing their inbox. The voice agent is a recorded demo call; the others use fictional businesses and run in your browser."
         actions={
           <>
             <Button href="#demos" size="lg" variant="inverse">
@@ -83,9 +83,9 @@ export default function SolutionsPage() {
         <SectionHeading size="compact"
           index="02"
           eyebrow="Interactive lab"
-          title="Click through the systems"
+          title="Try the systems"
           accent="we build."
-          description="Illustrative versions of real workflows, running in your browser and not connected to any client. Technical teams can switch to see how each one is wired."
+          description="Demos of real workflows, not connected to any client. Technical teams can switch to see how each one is wired."
         />
         <InteractiveDemos lens />
       </Section>
