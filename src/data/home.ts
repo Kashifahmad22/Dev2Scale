@@ -164,9 +164,16 @@ export const industries: Industry[] = [
     service: { label: "eCommerce stores", href: "/services/ecommerce" },
   },
   {
-    name: "Growing SMEs",
-    need: "Sales, operations and marketing that keep up as enquiries climb.",
-    typical: ["CRM and workflow automation", "Conversion-focused website", "Lead generation"],
+    name: "Real estate & builders",
+    need: "Every enquiry called back, qualified and booked for a visit.",
+    typical: ["AI voice agent", "WhatsApp follow-up", "Lead generation"],
+    demo: "voice-agent",
+    service: { label: "AI systems", href: "/services/ai-systems" },
+  },
+  {
+    name: "Startups & growing SMEs",
+    need: "Launch fast, then keep sales and operations up as enquiries climb.",
+    typical: ["Landing pages and MVPs", "CRM and workflow automation", "Lead generation"],
     demo: "crm",
     service: { label: "Automation", href: "/services/automation" },
   },
@@ -185,17 +192,10 @@ export const industries: Industry[] = [
     service: { label: "Performance marketing", href: "/services/performance-marketing" },
   },
   {
-    name: "Startups",
-    need: "Launch fast, learn what converts, automate before hiring.",
-    typical: ["Landing pages", "Web app MVPs", "n8n operations"],
-    demo: "crm",
-    service: { label: "Websites", href: "/services/websites" },
-  },
-  {
     name: "Local showrooms & clinics",
     need: "Found on Google, easy to call, never missing an enquiry.",
     typical: ["Business website", "AI receptionist", "Local lead generation"],
-    demo: "receptionist",
+    demo: "voice-agent",
     service: { label: "AI systems", href: "/services/ai-systems" },
   },
 ];

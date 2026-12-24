@@ -19,7 +19,7 @@ export type ServiceFeature =
   | "website-proof"
   | "ecommerce-proof"
   | "demo-follow-up"
-  | "demo-receptionist"
+  | "demo-voice"
   | "performance";
 
 export interface ServiceContent {
@@ -394,15 +394,15 @@ export const services: ServiceContent[] = [
     pillar: "automate",
     name: "AI Systems",
     tagline: "AI receptionists, voice agents and qualification that answer customers instantly.",
-    metaTitle: "AI Receptionist & Voice Agents for Business",
+    metaTitle: "AI Voice Agents & Receptionists for Business",
     metaDescription:
-      "AI receptionists, voice agents and WhatsApp AI that answer every call and message, qualify enquiries and book appointments, with a human hand-off.",
+      "AI voice agents that answer calls, ring enquiries back in Hindi or English, qualify leads and book visits, with a human hand-off. Watch a real demo call.",
     hero: {
       eyebrow: "Automate · AI systems",
-      title: "An AI receptionist that answers",
+      title: "An AI voice agent that answers",
       accent: "when your team can’t.",
       intro:
-        "We build AI agents that answer calls and messages, understand what the customer needs, ask the right qualifying questions, book appointments and hand the conversation to your team with full context.",
+        "We build AI agents that answer calls, ring new enquiries back, reply on WhatsApp, understand what the customer needs, ask the right qualifying questions, book appointments and hand the conversation to your team with full context.",
     },
     problem: {
       title: "Customers expect an answer now. Your team can’t always give one.",
@@ -435,8 +435,8 @@ export const services: ServiceContent[] = [
           body: "Replies to WhatsApp enquiries instantly, shares the right information and qualifies interest.",
         },
         {
-          title: "Lead qualification",
-          body: "Asks your qualifying questions — need, budget, timeline — and scores the lead.",
+          title: "AI calling agent",
+          body: "Calls new enquiries back, asks about need, budget and timeline, and agrees a time for your team.",
         },
         {
           title: "Booking & hand-off",
@@ -469,8 +469,8 @@ export const services: ServiceContent[] = [
     useCases: {
       title: "Good fits for AI",
       items: [
+        { who: "Real estate & builders", what: "Call every enquiry back, then qualify budget, location and timeline before a site visit." },
         { who: "Clinics & salons", what: "Answer calls, check availability and book appointments 24/7." },
-        { who: "Real estate & interiors", what: "Qualify budget, location and timeline before a site visit." },
         { who: "Education & coaching", what: "Answer course questions and book counselling calls." },
         { who: "Retail & wholesale", what: "Handle stock, price and bulk-order enquiries on WhatsApp." },
       ],
@@ -485,8 +485,18 @@ export const services: ServiceContent[] = [
         { title: "Review transcripts", body: "Real conversations reviewed after launch to improve answers." },
       ],
     },
-    feature: "demo-receptionist",
+    feature: "demo-voice",
     faqs: [
+      {
+        question: "Can the AI voice agent speak Hindi?",
+        answer:
+          "Yes. The demo call on this page is in Hindi. That agent is also set up to switch to Marathi if the customer does. For any language, we test real conversations with you before it speaks to a customer.",
+      },
+      {
+        question: "Can it call people who enquired online?",
+        answer:
+          "Yes. When someone fills in your form or ad, the agent can call them back, ask your questions and pass the answers to your team. We set it up to call people who have enquired with you, not cold lists.",
+      },
       {
         question: "Will customers know they are talking to AI?",
         answer:

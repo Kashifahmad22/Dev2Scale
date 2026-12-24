@@ -68,27 +68,21 @@ function flow(
 }
 
 export const demoSystems: Record<DemoId, SystemDiagram> = {
-  receptionist: {
-    title: "AI receptionist",
-    basis: "typical",
-    ownershipBadge: OWNED,
-    tradeOffNote: "Why the calendar is checked during the call: offering a slot that has gone is worse than offering none.",
-    nodes: [
-      { id: "call", lane: "trigger", title: "Inbound call", detail: "Telephony number, forwarded after hours or when busy" },
-      { id: "stt", lane: "logic", title: "Speech to text", detail: "Streaming transcript of the caller" },
-      { id: "router", lane: "logic", title: "LLM router", detail: "Understands intent, asks for what’s missing" },
-      { id: "calendar", lane: "data", title: "Calendar check", detail: "Live slots, held while the caller decides" },
-      { id: "summary", lane: "data", title: "Summary webhook", detail: "Reason, name, slot and transcript to your team" },
-      { id: "human", lane: "fallback", title: "Human escalation", detail: "Emergency, complaint or unsure: transfer or call back" },
+  "voice-agent": flow(
+    {
+      title: "AI voice agent",
+      basis: "typical",
+      ownershipBadge: OWNED,
+      tradeOffNote: "Why one short question at a time: people answer the last thing they heard, so two questions in one breath lose an answer.",
+    },
+    [
+      ["New enquiry", "Ad form, website or property portal"],
+      ["AI calls back", "Need, area, size, budget, timeline and visit time"],
+      ["Lead record", "Answers saved as fields, with the transcript"],
+      ["Your sales team", "Confirms the visit; takes over when the buyer asks for a person"],
     ],
-    edges: [
-      { from: "call", to: "stt", label: "audio" },
-      { from: "stt", to: "router", label: "text" },
-      { from: "router", to: "calendar", label: "find a slot" },
-      { from: "router", to: "summary", label: "call ends" },
-      { from: "router", to: "human", label: "out of scope", exception: true },
-    ],
-  },
+    ["starts the call", "save answers", "visit agreed, or asks for a person"],
+  ),
   whatsapp: flow(
     {
       title: "WhatsApp qualification",
@@ -182,13 +176,13 @@ export const attributionSystem: SystemDiagram = {
   ],
 };
 
-/** /work/ai-receptionist-prototype. Labelled a prototype wherever it renders. */
-export const prototypeSystem: SystemDiagram = {
-  ...demoSystems.receptionist,
-  title: "How one call moves through the system",
+/** /work/real-estate-voice-agent. Labelled a prototype wherever it renders. */
+export const voiceAgentSystem: SystemDiagram = {
+  ...demoSystems["voice-agent"],
+  title: "How one enquiry moves through the system",
   basis: "prototype",
   ownershipBadge: "Designed for client-owned telephony and API keys",
-  tradeOffNote: "Why details are read back before moving on: names and numbers are easy to mishear on a call.",
+  lanes: { trigger: "Enquiry", logic: "AI call", data: "Record", fallback: "Your team" },
 };
 
 /** /work/gharbeyond. Facts from `gharbeyond` in data/work.ts. */

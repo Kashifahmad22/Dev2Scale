@@ -1,6 +1,7 @@
 import { founder } from "@/data/founder";
 import { siteConfig } from "@/config/site";
 import type { FaqItem } from "@/data/home";
+import { VOICE_DEMO_DATE, type Film } from "@/data/voice-demo";
 import { absoluteUrl } from "@/lib/seo";
 
 /**
@@ -35,6 +36,7 @@ export function organizationSchema() {
       "eCommerce development",
       "Business process automation",
       "WhatsApp automation",
+      "AI voice agents",
       "AI receptionists",
       "Performance marketing",
       "Meta Ads",
@@ -86,6 +88,22 @@ export function breadcrumbSchema(items: { label: string; href: string }[]) {
       name: item.label,
       item: absoluteUrl(item.href),
     })),
+  };
+}
+
+/** Only for a film that plays on the same page. */
+export function videoSchema(film: Film) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: `AI voice agent for real estate, Hindi demo call: ${film.tab.toLowerCase()}`,
+    description: `${film.title} ${film.note}`,
+    thumbnailUrl: absoluteUrl(film.poster),
+    contentUrl: absoluteUrl(film.src),
+    uploadDate: `${VOICE_DEMO_DATE}T00:00:00+05:30`,
+    duration: `PT${film.seconds}S`,
+    inLanguage: "hi",
+    publisher: { "@id": orgId },
   };
 }
 

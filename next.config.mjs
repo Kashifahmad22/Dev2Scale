@@ -38,12 +38,18 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/pricing", destination: "/contact", permanent: true },
+      { source: "/work/ai-receptionist-prototype", destination: "/work/real-estate-voice-agent", permanent: true },
+      { source: "/case-studies/ai-receptionist-prototype", destination: "/work/real-estate-voice-agent", permanent: true },
       { source: "/case-studies", destination: "/work", permanent: true },
       { source: "/case-studies/:slug", destination: "/work/:slug", permanent: true },
     ];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Films carry a version in their name (-v1), so browsers may keep them.
+      { source: "/videos/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
   },
 };
 
