@@ -4,7 +4,7 @@
  *
  * Name, portrait and story come from the founder's content brief (23 Dec 2026).
  * The brief's "₹2 lakh in two days" is worded as in data/work.ts, because no
- * record on file supports the two-day window. `links` still need full https://
+ * record on file supports the two-day window. `links` need full https://
  * URLs; an empty field is hidden.
  * Never fill a field with invented or stock material (CLAUDE.md).
  */
@@ -32,8 +32,8 @@ export interface FounderProfile {
 export const founder: FounderProfile = {
   name: "Kashif Ahmad",
   role: "Founder, Dev2Scale",
-  portrait: "/images/founder.webp",
-  avatar: "/images/founder-face.webp",
+  portrait: "/images/founder-v2.webp",
+  avatar: "/images/founder-face-v2.webp",
   monogram: "D2S",
   statement: "“I help businesses identify what’s holding them back and build the systems that move them forward.”",
   story: [
@@ -54,7 +54,7 @@ export const founder: FounderProfile = {
       "So we plan them as one journey: the campaign, the page it lands on, and the reply that follows.",
     ],
   },
-  links: { linkedin: "", github: "", x: "" },
+  links: { linkedin: "https://www.linkedin.com/in/kashif-ahmad-1404b8145/", github: "", x: "" },
 };
 
 /** Initials once a name exists, otherwise the brand monogram. */

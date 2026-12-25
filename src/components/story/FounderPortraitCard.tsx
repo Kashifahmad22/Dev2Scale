@@ -1,25 +1,27 @@
 import Image from "next/image";
 import { Github, Linkedin, Twitter } from "lucide-react";
 import { founder, founderMonogram } from "@/data/founder";
+import { siteConfig } from "@/config/site";
 import { TextLink } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 /**
  * Founder portrait with name, role and links, all from data/founder.ts.
  * Before a photo is set it draws a monogram inside a blueprint frame (corner
- * marks, 4:5 construction lines), so the slot reads as designed, not missing.
+ * marks, construction lines), so the slot reads as designed, not missing.
  */
 export function FounderPortraitCard({ className }: { className?: string }) {
   const { name, role, portrait, statement, links } = founder;
   const socials = [
-    { href: links.linkedin, icon: Linkedin, label: "LinkedIn" },
+    { href: links.linkedin, icon: Linkedin, label: `${name.split(" ")[0] || "Founder"} on LinkedIn` },
+    { href: siteConfig.social.linkedin, icon: Linkedin, label: "Dev2Scale on LinkedIn" },
     { href: links.github, icon: Github, label: "GitHub" },
     { href: links.x, icon: Twitter, label: "X" },
   ].filter((s) => s.href);
 
   return (
     <figure className={cn("overflow-hidden rounded-2xl border border-ink/10 bg-card shadow-soft", className)}>
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-night">
+      <div className="relative aspect-square w-full overflow-hidden bg-night">
         {portrait ? (
           <Image
             src={portrait}
@@ -37,7 +39,7 @@ export function FounderPortraitCard({ className }: { className?: string }) {
         {name ? <p className="mt-0.5 text-sm text-ink-muted">{role}</p> : null}
         <p className="mt-2 text-support text-ink-soft">{statement}</p>
         {socials.length ? (
-          <ul className="mt-3 flex gap-4">
+          <ul className="mt-3 flex flex-wrap gap-x-5">
             {socials.map(({ href, icon: Icon, label }) => (
               <li key={label}>
                 <a
