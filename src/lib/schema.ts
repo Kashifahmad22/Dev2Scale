@@ -26,7 +26,7 @@ export function organizationSchema() {
     email: contact.email || undefined,
     telephone: contact.phoneE164 || undefined,
     foundingDate: company.foundedYear,
-    founder: founder.name ? { "@type": "Person", name: founder.name, jobTitle: "Founder", url: absoluteUrl("/about") } : undefined,
+    founder: founder.name ? { "@type": "Person", name: founder.name, jobTitle: "Founder", url: absoluteUrl("/about"), sameAs: Object.values(founder.links).filter(Boolean) } : undefined,
     areaServed: company.areaServed.map((name) =>
       name === "Worldwide" ? { "@type": "Place", name } : { "@type": "Country", name },
     ),
